@@ -3,15 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=./Sejarah%20website/index.html">
+<meta name="theme-color" content="#244b3b">
+<meta name="description" content="Form 4 KSSM Sejarah study dashboard: chapter notes, key terms, quizzes and a study planner.">
 <title>Form 4 Sejarah Dashboard</title>
-<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#f4f3ed;color:#20251f;font-family:Georgia,"Times New Roman",serif;text-align:center}a{color:#244b3b;font-family:"Segoe UI",Arial,sans-serif;font-size:.9rem}</style>
-<script>location.replace('./Sejarah%20website/index.html');</script>
+<style>
+:root{--green:#244b3b;--green-d:#183428;--lime:#c6e091;--sand:#e8dec9;--orange:#cf7147;--paper:#fffefa;--muted:#cfd9cb}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--green);color:var(--paper);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.hero{position:relative;overflow:hidden;height:100svh;min-height:580px;background:radial-gradient(ellipse at 50% 40%,#2f5d49 0%,var(--green) 45%,var(--green-d) 100%)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px)}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:.8rem;letter-spacing:.12em;line-height:1.15}
+.brand small{display:block;margin-top:3px;font-size:.62rem;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--lime);color:var(--green);font-size:.85rem;letter-spacing:0}
+.tagpill{font-size:.72rem;font-weight:700;letter-spacing:.1em;border:1.5px solid #ffffff44;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.copy{position:absolute;z-index:2;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:clamp(24px,5vh,56px);max-width:38rem;pointer-events:none}
+.copy a{pointer-events:auto}
+.tag{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 .6rem}
+.sub{font-size:1.02rem;line-height:1.5;color:var(--muted);margin:0 0 1.1rem;max-width:34rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.3rem;padding:0;list-style:none}
+.chips li{font-size:.85rem;font-weight:600;padding:5px 11px;border:1.5px solid #ffffff44;border-radius:999px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-weight:800;font-size:1rem;padding:13px 22px;border-radius:12px;border:2px solid var(--lime);transition:transform .15s ease}
+.btn.fill{background:var(--lime);color:var(--green)}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.hint{position:absolute;z-index:2;right:clamp(20px,4vw,48px);bottom:clamp(24px,5vh,56px);max-width:14rem;text-align:right;font-size:.9rem;color:var(--muted);pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.hint{display:none}.tagpill{display:none}.copy{bottom:20px}.sub{font-size:.96rem}}
+@media (max-height:620px) and (min-width:761px){.tag{font-size:1.45rem}.sub{font-size:.92rem}}
+</style>
 </head>
 <body>
-<main>
-<p>Opening the Sejarah study dashboard…</p>
-<p><a href="./Sejarah%20website/index.html">Continue to the dashboard</a></p>
+<main class="hero">
+  <header class="top">
+    <a class="brand" href="./Sejarah%20website/index.html" aria-label="Sejarah dashboard"><span class="mark">S4</span><span>SEJARAH<small>TINGKATAN 4</small></span></a>
+    <span class="tagpill">KSSM &middot; FORM 4</span>
+  </header>
+  <h1 class="sr">Form 4 Sejarah study dashboard</h1>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="copy">
+    <p class="tag">Break history into pieces, then put it back together.</p>
+    <p class="sub">Form 4 KSSM Sejarah in one place. Chapter notes, key terms, quizzes and a study planner. No sign-in, and it works offline.</p>
+    <ul class="chips" aria-label="What is inside">
+      <li>10 chapters</li><li>60 key terms</li><li>80 MCQs</li><li>20 structured questions</li>
+    </ul>
+    <div class="cta">
+      <a class="btn fill" href="./Sejarah%20website/index.html">Enter the dashboard</a>
+      <a class="btn" href="./Sejarah%20website/chapters.html">Browse chapters</a>
+    </div>
+  </div>
+  <p class="hint">Sweep the cursor through the letters. Click to smash them.</p>
+  <noscript><p class="copy" style="top:40%;bottom:auto"><a class="btn fill" href="./Sejarah%20website/index.html">Enter the dashboard</a></p></noscript>
 </main>
+
+<script>
+(function(){
+  var TEXT = "Sejarah";
+  var PAL = ["#c6e091", "#e8dec9", "#cf7147", "#fffefa"];
+  var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W, H, dpr, P = [], box = {x:0,y:0,w:0,h:0};
+  var ptr = {x:-9999, y:-9999};
+  var start = 0, lastAuto = 0, played = false;
+
+  function build(skipIntro){
+    W = cv.clientWidth; H = cv.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var off = document.createElement("canvas");
+    off.width = W; off.height = H;
+    var o = off.getContext("2d", {willReadFrequently:true});
+    var narrow = W < 760;
+    var fs = Math.min(W * 0.34, H * 0.4, 400);
+    var font = function(s){ return '800 ' + s + 'px "Segoe UI", system-ui, sans-serif'; };
+    o.font = font(fs);
+    var tw = o.measureText(TEXT).width;
+    if (tw > W * 0.88){ fs *= (W * 0.88) / tw; o.font = font(fs); tw = o.measureText(TEXT).width; }
+    o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#000";
+    var cy = H * (narrow ? 0.32 : 0.38);
+    o.fillText(TEXT, W / 2, cy);
+    box = {x:W/2 - tw/2, y:cy - fs/2, w:tw, h:fs};
+
+    var gap = Math.max(4, Math.round(fs / 36));
+    var data = o.getImageData(0, 0, W, H).data;
+    P = [];
+    var maxR = Math.max(W, H);
+    for (var y = 0; y < H; y += gap){
+      for (var x = 0; x < W; x += gap){
+        var jx = x + (Math.random() - .5) * gap, jy = y + (Math.random() - .5) * gap;
+        var ix = Math.min(W - 1, Math.max(0, jx | 0)), iy = Math.min(H - 1, Math.max(0, jy | 0));
+        if (data[(iy * W + ix) * 4 + 3] < 128) continue;
+        var a = Math.random() * 6.283, r = maxR * (0.55 + Math.random() * 0.7);
+        var ci = (Math.random() * 4) | 0;
+        var p = {
+          hx:jx, hy:jy, ci:ci, c:PAL[ci],
+          s:gap * (0.85 + Math.random() * 0.9),
+          hr:Math.random() * 6.283, r:Math.random() * 6.283, sp:(Math.random() - .5) * 8,
+          e:0, d:Math.random() * 1.1 + (jx / W) * 0.7
+        };
+        if (skipIntro || reduce){
+          p.x = jx; p.y = jy; p.vx = 0; p.vy = 0; p.r = p.hr; p.sp = 0; p.d = 0;
+        } else {
+          p.x = W / 2 + Math.cos(a) * r; p.y = H / 2 + Math.sin(a) * r;
+          var sp = 120 + Math.random() * 220;
+          p.vx = -Math.sin(a) * sp; p.vy = Math.cos(a) * sp;
+        }
+        P.push(p);
+      }
+    }
+    P.sort(function(a, b){ return a.ci - b.ci; });
+    start = performance.now() / 1000; lastAuto = start + 3.4;
+    if (skipIntro) played = true;
+    if (reduce) draw();
+  }
+
+  function smash(cx, cy, power){
+    for (var i = 0; i < P.length; i++){
+      var p = P[i], dx = p.x - cx, dy = p.y - cy;
+      var d = Math.sqrt(dx * dx + dy * dy) + 24;
+      var fall = Math.max(0.25, 1.15 - d / (Math.max(W, H) * 0.7));
+      var k = power * (0.35 + Math.random() * 0.9) * fall;
+      p.vx += (dx / d) * k + (Math.random() - .5) * power * 0.25;
+      p.vy += (dy / d) * k + (Math.random() - .5) * power * 0.25 - power * 0.05;
+      p.e = 1; p.sp = (Math.random() - .5) * 38;
+    }
+  }
+
+  var R = 130;
+  function stepAll(dt, now){
+    var spring = 34, damp = Math.exp(-dt * 4.2), eDecay = Math.exp(-dt * 1.7), spDecay = Math.exp(-dt * 2.6);
+    var rl = 1 - Math.exp(-dt * 3.5);
+    for (var i = 0; i < P.length; i++){
+      var p = P[i];
+      if (now - start < p.d){
+        p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.sp * dt;
+        continue;
+      }
+      var dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+      if (d2 < R * R){
+        var d = Math.sqrt(d2) + 0.001, f = 1 - d / R;
+        p.vx += (dx / d) * f * f * 3200 * dt;
+        p.vy += (dy / d) * f * f * 3200 * dt;
+        if (f > p.e) p.e = f;
+        p.sp += (Math.random() - .5) * 60 * f;
+      }
+      p.vx += (p.hx - p.x) * spring * dt;
+      p.vy += (p.hy - p.y) * spring * dt;
+      p.vx *= damp; p.vy *= damp;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.e > 0.02){
+        p.x += (Math.random() - .5) * p.e * 7;
+        p.y += (Math.random() - .5) * p.e * 7;
+      }
+      p.e *= eDecay; p.sp *= spDecay;
+      p.r += p.sp * dt;
+      if (p.e < 0.15) p.r += (p.hr - p.r) * rl;
+    }
+    if (!played && now - start > 3) played = true;
+    if (played && now > lastAuto){
+      lastAuto = now + 6.5;
+      smash(box.x + Math.random() * box.w, box.y + box.h * (0.25 + Math.random() * 0.5), 760);
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var last = -1;
+    for (var i = 0; i < P.length; i++){
+      var p = P[i];
+      if (p.ci !== last){ ctx.fillStyle = p.c; last = p.ci; }
+      var s = p.s, r = p.r;
+      ctx.beginPath();
+      ctx.moveTo(p.x + Math.cos(r) * s, p.y + Math.sin(r) * s);
+      ctx.lineTo(p.x + Math.cos(r + 2.3) * s, p.y + Math.sin(r + 2.3) * s);
+      ctx.lineTo(p.x + Math.cos(r + 4.1) * s * 0.8, p.y + Math.sin(r + 4.1) * s * 0.8);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  var prev = 0;
+  function loop(t){
+    var now = t / 1000, dt = Math.min(0.033, prev ? now - prev : 0.016);
+    prev = now;
+    stepAll(dt, now); draw();
+    requestAnimationFrame(loop);
+  }
+
+  function setPtr(e){
+    var b = cv.getBoundingClientRect();
+    ptr.x = e.clientX - b.left; ptr.y = e.clientY - b.top;
+  }
+  window.addEventListener("pointermove", setPtr, {passive:true});
+  window.addEventListener("pointerdown", function(e){
+    if (reduce || e.target.closest("a")) return;
+    setPtr(e); smash(ptr.x, ptr.y, 1100);
+  });
+  window.addEventListener("pointerup", function(e){ if (e.pointerType === "touch"){ ptr.x = ptr.y = -9999; } });
+  document.addEventListener("pointerleave", function(){ ptr.x = ptr.y = -9999; });
+
+  var rt;
+  window.addEventListener("resize", function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ build(true); }, 180);
+  });
+
+  var fired = false;
+  function once(){ if (fired) return; fired = true; build(false); if (!reduce) requestAnimationFrame(loop); }
+  if (document.fonts && document.fonts.load){
+    document.fonts.load('800 100px "Segoe UI"').then(once, once);
+    setTimeout(once, 1500);
+  } else { once(); }
+})();
+</script>
 </body>
 </html>

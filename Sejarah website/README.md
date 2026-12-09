@@ -29,7 +29,7 @@ Open `index.html` in a browser. No server is required. If a browser restricts lo
 
 **Live site:** https://afiffahim-coding.github.io/FORM-4-DASHBOARD/
 
-The repository root contains a small redirect page because all website files live in the `Sejarah website` folder.
+The repository root contains an animated hero landing page because all dashboard pages live in the `Sejarah website` folder.
 
 1. Commit and push this folder to the repository's `main` branch.
 2. In the repository, open **Settings → Pages**.

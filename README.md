@@ -6,7 +6,7 @@ A self-contained Form 4 KSSM Sejarah study website. The site lives in the `Sejar
 
 **https://afiffahim-coding.github.io/FORM-4-DASHBOARD/**
 
-GitHub Pages serves the repository root. The root `index.html` redirects to `Sejarah website/index.html`.
+GitHub Pages serves the repository root. `index.html` is an animated hero landing page; its buttons open the dashboard in `Sejarah website/`.
 
 ## Pages
 
