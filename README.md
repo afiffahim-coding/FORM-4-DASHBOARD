@@ -2,11 +2,11 @@
 
 A self-contained Form 4 KSSM Sejarah study website. The site lives in the `Sejarah website` folder and includes original chapter notes, key terms, quizzes and structured-question practice.
 
-## Published site
+## Live site
 
-GitHub Pages is served from the repository root. The root `index.html` redirects to:
+**https://afiffahim-coding.github.io/FORM-4-DASHBOARD/**
 
-`Sejarah website/index.html`
+GitHub Pages serves the repository root. The root `index.html` redirects to `Sejarah website/index.html`.
 
 ## Pages
 
