@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -6,19 +6,20 @@
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TEXT = 'Sejarah';
-  const FONT = '800 %spx "Segoe UI", system-ui, sans-serif';
+  const FONT = '800 %spx "HYPMokGak-Bold", "HYPMokGak B", "Segoe UI", system-ui, sans-serif';
   const POINTER_RADIUS = 130;
   const AUTO_SMASH_MS = 6500;
   const colors = () => {
     const styles = getComputedStyle(document.documentElement);
     const read = name => styles.getPropertyValue(name).trim();
-    return [read('--lime') || '#c6e091', read('--sand') || '#e8dec9', read('--orange') || '#cf7147', '#fffefa'];
+    return [read('--lime') || '#86ece7', read('--sand') || '#bcefeb', read('--orange') || '#ff9a9c', '#fbffff'];
   };
 
   let W = 0;
   let H = 0;
   let dpr = 1;
   let particles = [];
+  let jellySprites = [];
   let textBox = { x: 0, y: 0, w: 0, h: 0 };
   let start = 0;
   let lastAuto = 0;
@@ -26,6 +27,25 @@
   let frame = 0;
   let previous = 0;
   const pointer = { x: -9999, y: -9999 };
+
+  function makeJellySprite(color) {
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 96;
+    const gel = sprite.getContext('2d');
+    const shine = gel.createRadialGradient(27, 21, 2, 48, 48, 47);
+    shine.addColorStop(0, '#ffffff');
+    shine.addColorStop(0.12, '#f1ffff');
+    shine.addColorStop(0.3, color);
+    shine.addColorStop(0.72, color);
+    shine.addColorStop(1, '#075267');
+    gel.fillStyle = shine;
+    gel.beginPath(); gel.ellipse(48, 48, 45, 42, 0, 0, Math.PI * 2); gel.fill();
+    gel.fillStyle = 'rgba(255,255,255,.78)';
+    gel.beginPath(); gel.ellipse(34, 29, 16, 6, -0.42, 0, Math.PI * 2); gel.fill();
+    gel.fillStyle = 'rgba(255,255,255,.96)';
+    gel.beginPath(); gel.ellipse(27, 23, 3.5, 2, -0.42, 0, Math.PI * 2); gel.fill();
+    return sprite;
+  }
 
   function build(skipIntro) {
     W = canvas.clientWidth;
@@ -37,6 +57,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const palette = colors();
+    jellySprites = palette.map(makeJellySprite);
     const offscreen = document.createElement('canvas');
     offscreen.width = W;
     offscreen.height = H;
@@ -112,7 +133,7 @@
     if (reduce) draw();
   }
 
-  function smash(cx, cy, power) {
+  function jiggle(cx, cy, power) {
     for (const particle of particles) {
       const dx = particle.x - cx;
       const dy = particle.y - cy;
@@ -127,8 +148,8 @@
   }
 
   function update(dt, now) {
-    const spring = 34;
-    const damping = Math.exp(-dt * 4.2);
+    const spring = 28;
+    const damping = Math.exp(-dt * 4.6);
     const energyDecay = Math.exp(-dt * 1.7);
     const spinDecay = Math.exp(-dt * 2.6);
     const rotationEase = 1 - Math.exp(-dt * 3.5);
@@ -146,8 +167,8 @@
       if (distanceSquared < POINTER_RADIUS * POINTER_RADIUS) {
         const distance = Math.sqrt(distanceSquared) + 0.001;
         const force = 1 - distance / POINTER_RADIUS;
-        particle.vx += (dx / distance) * force * force * 3200 * dt;
-        particle.vy += (dy / distance) * force * force * 3200 * dt;
+        particle.vx += (dx / distance) * force * force * 2300 * dt;
+        particle.vy += (dy / distance) * force * force * 2300 * dt;
         if (force > particle.energy) particle.energy = force;
         particle.spin += (Math.random() - 0.5) * 60 * force;
       }
@@ -170,26 +191,21 @@
     if (!played && now - start > 3) played = true;
     if (played && now > lastAuto) {
       lastAuto = now + AUTO_SMASH_MS / 1000;
-      smash(textBox.x + Math.random() * textBox.w, textBox.y + textBox.h * (0.25 + Math.random() * 0.5), 760);
+      jiggle(textBox.x + Math.random() * textBox.w, textBox.y + textBox.h * (0.25 + Math.random() * 0.5), 500);
     }
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    let lastColor = -1;
     for (const particle of particles) {
-      if (particle.colorIndex !== lastColor) {
-        ctx.fillStyle = particle.color;
-        lastColor = particle.colorIndex;
-      }
-      const size = particle.size;
-      const rotation = particle.rotation;
-      ctx.beginPath();
-      ctx.moveTo(particle.x + Math.cos(rotation) * size, particle.y + Math.sin(rotation) * size);
-      ctx.lineTo(particle.x + Math.cos(rotation + 2.3) * size, particle.y + Math.sin(rotation + 2.3) * size);
-      ctx.lineTo(particle.x + Math.cos(rotation + 4.1) * size * 0.8, particle.y + Math.sin(rotation + 4.1) * size * 0.8);
-      ctx.closePath();
-      ctx.fill();
+      const stretch = Math.min(0.32, (Math.abs(particle.vx) + Math.abs(particle.vy)) / 2200);
+      const radius = particle.size * 0.92;
+      ctx.save();
+      ctx.translate(particle.x, particle.y);
+      ctx.rotate(Math.atan2(particle.vy, particle.vx));
+      ctx.scale(1 + stretch, 1 - stretch * 0.58);
+      ctx.drawImage(jellySprites[particle.colorIndex], -radius, -radius, radius * 2, radius * 2);
+      ctx.restore();
     }
   }
 
@@ -214,7 +230,7 @@
     const bounds = canvas.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return;
     setPointer(event);
-    smash(pointer.x, pointer.y, 1100);
+    jiggle(pointer.x, pointer.y, 700);
   });
   window.addEventListener('pointerup', event => {
     if (event.pointerType === 'touch') pointer.x = pointer.y = -9999;
@@ -244,3 +260,4 @@
   if (document.readyState === 'complete') startHero();
   else window.addEventListener('load', startHero, { once: true });
 })();
+
