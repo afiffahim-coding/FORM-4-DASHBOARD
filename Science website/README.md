@@ -15,6 +15,7 @@ A self-contained study site for KSSM Sains Tingkatan 4. The whole site is plain 
 - 24 multiple-choice questions with explanations, two for each chapter
 - A textbook page reader for Chapters 1–6
 - Progress, flashcard reviews and quiz scores saved in the visitor's browser
+- A review filter that shows only chapters missed in the quiz
 
 ## Textbook pages
 
