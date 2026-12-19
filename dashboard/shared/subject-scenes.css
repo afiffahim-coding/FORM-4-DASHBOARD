@@ -1,0 +1,106 @@
+/* Each subject owns its paper, ink, accent and cover. The tools keep their positions. */
+body[data-subject] {
+  --bg: #101b28;
+  --surface: #182637;
+  --line: #3e5368;
+  --ink: #f6f5ed;
+  --muted: #c2cddb;
+  --accent: #ffae86;
+  --cover: #0c263e;
+  --cover-ink: #fff6e7;
+  --cover-rule: #8197ab;
+  --on-accent: #1d1b21;
+  --title-font: 'Segoe UI', sans-serif;
+  padding: clamp(12px, 2.4vw, 32px);
+}
+body[data-subject="sejarah"] {
+  --bg: #1d202b; --surface: #282b38; --line: #59545d; --muted: #d3c8c1;
+  --accent: #f6bd8b; --cover: #fad6ac; --cover-ink: #412b35; --cover-rule: #926e68;
+  --title-font: Georgia, serif;
+}
+body[data-subject="science"] {
+  --bg: #142821; --surface: #1e352b; --line: #4d6655; --muted: #cad8c4;
+  --accent: #c9df94; --cover: #c5d7ae; --cover-ink: #193b30; --cover-rule: #65806a;
+  --title-font: Georgia, serif;
+}
+body[data-subject="bahasa melayu"] {
+  --bg: #2b1d27; --surface: #392735; --line: #745467; --muted: #e3cdda;
+  --accent: #f2b9ce; --cover: #eccad6; --cover-ink: #482237; --cover-rule: #946779;
+  --title-font: Georgia, serif;
+}
+body[data-subject="physics"] {
+  --bg: #171e32; --surface: #202c46; --line: #526786; --muted: #cdd6e3;
+  --accent: #ffbd80; --cover: #202945; --cover-ink: #fff3dc; --cover-rule: #77869f;
+}
+body[data-subject="maths"] {
+  --bg: #211f23; --surface: #302c2b; --line: #6b6053; --muted: #d6cbbc;
+  --accent: #f6ca89; --cover: #f2dbab; --cover-ink: #4a342c; --cover-rule: #9b8261;
+}
+body[data-subject="add maths"] {
+  --bg: #201b2e; --surface: #2e2540; --line: #695678; --muted: #d5ccdf;
+  --accent: #e5befa; --cover: #362849; --cover-ink: #f8ebff; --cover-rule: #9680a6;
+}
+body[data-subject="pendidikan islam"] {
+  --bg: #0e2424; --surface: #193533; --line: #536d65; --muted: #cedbcf;
+  --accent: #efcf8d; --cover: #103f3d; --cover-ink: #f5e6bd; --cover-rule: #809b85;
+  --title-font: Georgia, serif;
+}
+body[data-subject="sains komputer"] {
+  --bg: #142124; --surface: #203135; --line: #4c6767; --muted: #ccdad8;
+  --accent: #c2e7a9; --cover: #193236; --cover-ink: #daf3c6; --cover-rule: #799a88;
+  --title-font: Consolas, monospace;
+}
+.subject-cover {
+  max-width: 1400px; margin: 0 auto; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  background: var(--cover); color: var(--cover-ink); border-radius: 6px;
+}
+.cover-heading { padding: clamp(18px,3.4vw,54px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.course { font: 600 .85rem/1.5 'Segoe UI',sans-serif; }
+.cover-heading h1 {
+  font: 600 clamp(2.5rem,6vw,5.8rem)/1.02 var(--title-font);
+  letter-spacing: -.045em; margin: .26em 0 .55em; overflow-wrap: anywhere;
+}
+.study-link { color: inherit; font-weight: 600; text-decoration: none; padding: .65rem 0; border-bottom: 1px solid var(--cover-rule); }
+.study-link span { padding-left: 1em; }
+.motion-plate { position: relative; margin: 0; min-width: 0; display: grid; align-content: center; }
+.motion-plate canvas { width: 100%; height: clamp(190px,30vh,380px); display: block; }
+.motion-plate figcaption {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 3px clamp(10px,1.5vw,22px); min-height: 44px;
+  border-top: 1px solid var(--cover-rule); font: 500 clamp(.77rem,1.1vw,.95rem)/1.4 'Segoe UI',sans-serif;
+}
+#motion-control { font: inherit; font-weight: 600; min-height: 40px; padding: 6px 4px; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: .22em; }
+.legacy-row { max-width: 1400px; margin: 0 auto; text-align: right; font-size: .82rem; }
+.legacy-row a { display: inline-block; padding: 10px 0; color: var(--muted); }
+.legacy-row a[hidden] { display: none; }
+.legacy-row:empty, .legacy-row:has(a[hidden]) { height: 16px; }
+.layout { min-width: 0; }
+.workspace, .chapters { min-width: 0; border-radius: 7px; }
+.workspace { border-top: 3px solid var(--accent); }
+.chapter-head h2 { font-family: var(--title-font); }
+body #chapters button.active, body .tools button.active {
+  background: var(--accent); color: var(--on-accent); font-weight: 650;
+}
+#chapters button.active span { color: inherit; }
+body #chapters button:hover:not(.active), .content button:hover {
+  background: color-mix(in srgb,var(--accent) 19%,var(--surface));
+}
+.content button { background: var(--surface); border-color: var(--line); }
+.tools { flex-wrap: wrap; gap: 4px; padding: 8px 16px; border-block: 1px solid var(--line); }
+.tools button { border-radius: 5px; border: 0; min-height: 44px; padding: 8px 12px; }
+.tools button:hover { text-decoration: underline; }
+@media(max-width:750px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .tools { padding: 8px; }
+  .cover-heading h1 { font-size: clamp(2.3rem,6vw,3.2rem); }
+}
+@media(max-width:500px) {
+  .subject-cover { grid-template-columns: minmax(0,1fr); }
+  .cover-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1px 12px; padding: 13px 16px; }
+  .course { grid-column: 1/-1; font-size: .76rem; }
+  .cover-heading h1 { margin: 0; font-size: clamp(1.85rem,7vw,2.8rem); }
+  .study-link { font-size: .85rem; padding: 5px 0; }
+  .motion-plate canvas { height: clamp(174px,27vh,230px); }
+  .tools button { font-size: .84rem; padding-inline: 9px; }
+}
