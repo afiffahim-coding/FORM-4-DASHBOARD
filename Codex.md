@@ -24,12 +24,23 @@ Build a friendly, polished learning hub for a Malaysian Form 4 student studying 
 - Keep large textbook PDFs local and out of public Git commits. The scanned page images used by the current readers remain with their dashboard modules.
 - Preserve existing lesson content and learning interactions when reorganizing or redesigning a module.
 
+## Homepage gallery
+
+The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illustrations for all nine subjects. Use the same artwork in each subject’s frame and opening scene so the student can recognize it in both places.
+
+- In **Galeri**, the student can drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
+- With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
+- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, and Science appear as illustrated books. The other six appear in the directory with their material availability marked.
+- Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
+
 ## Learning features to retain or build
 
 - Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then the same tools in order: Ringkasan, Nota, Kad imbas, Kuiz, Betul atau salah, Isi tempat kosong, Buku teks, Petua, Soalan lazim.
 - All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
 - Betul atau salah and Isi tempat kosong currently reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.
+- Start each subject with an illustrated scene that can be paused, followed by chapter navigation. Keep **Pilih bab** within reach for students who want to go straight to the lesson.
+- Give chapter and tool buttons a visible current state and keyboard focus outline. Keep focus on the chosen chapter after the lesson updates. Mark the selected quiz answer alongside written feedback.
 - Chapter/topic navigation that stays easy to reach.
 - Textbook reading with page selection and page-turn motion where page images are available; avoid exposing a browser PDF outline as the reading interface.
 - Flashcards and quizzes with clear feedback.
@@ -60,6 +71,7 @@ Form 4 Subject/
 
 ## Working notes
 
+- Keep this guide and the [HTML blueprint](dashboard-blueprint.html) in sync when the homepage navigation or shared study controls change.
 - The current hub is a lightweight static HTML/CSS/JavaScript site so it can be opened locally and hosted on GitHub Pages without a build step.
 - Existing subject dashboards are preserved as modules and opened from the hub. The new visual system belongs to the hub; each module can keep a distinct subject style.
 - Do not publish or push changes until the user asks for that specific release.
@@ -67,4 +79,6 @@ Form 4 Subject/
 
 ## Installed design skills for future work
 
-The user asked to review and install the Codex-relevant skills from `mukhrizizraf/ai-learning-dashboard`. These were installed for future Codex turns under the user's Codex skills directory: `frontend-design`, `impeccable`, `modern-web-guidance`, `ui-ux-pro-max`, and `gsap-core`. Their instructions become available to future turns after restart/reload.
+The gallery redesign used **Genjutsu Design Pack** for the subject artwork direction, **MotionSites Web Builder** for the gallery interaction, and **Apple-style Design** for button states and motion. Their installed skill entries are `genjutsu:cast`, `motionsites-web-builder`, and `apple-design`.
+
+Other installed design skills include `frontend-design`, `impeccable`, `modern-web-guidance`, `ui-ux-pro-max`, and `gsap-core`.
