@@ -26,8 +26,9 @@ Build a friendly, polished learning hub for a Malaysian Form 4 student studying 
 
 ## Learning features to retain or build
 
-- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then the same primary tools in order: Nota ringkas, Kad imbas, Kuiz, Buku teks, Latihan tambahan. Subject-specific extras follow these tools.
-- Latihan tambahan provides correct/incorrect answer judgments and a written-answer exercise based on the chapter's existing multiple-choice questions. These are practice formats, not a substitute for independently authored true/false and fill-in-the-blank question banks.
+- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then the same tools in order: Ringkasan, Nota, Kad imbas, Kuiz, Betul atau salah, Isi tempat kosong, Buku teks, Petua, Soalan lazim.
+- All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
+- Betul atau salah and Isi tempat kosong currently reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.
 - Chapter/topic navigation that stays easy to reach.
 - Textbook reading with page selection and page-turn motion where page images are available; avoid exposing a browser PDF outline as the reading interface.
