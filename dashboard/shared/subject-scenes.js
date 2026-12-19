@@ -50,6 +50,7 @@
 
   function syncPlayback() {
     timeline.paused(paused || !onScreen || document.hidden);
+    button.dataset.paused = String(paused);
     button.textContent = paused ? 'Mainkan' : 'Jeda';
     button.setAttribute('aria-label', paused ? 'Mainkan animasi' : 'Jeda animasi');
   }

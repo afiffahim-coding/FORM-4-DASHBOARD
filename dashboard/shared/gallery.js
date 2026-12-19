@@ -1,0 +1,291 @@
+/* A small curved exhibition hall. Posters are drawn from the same original
+   illustrations as the subject covers, so the gallery also works offline. */
+window.createSubjectGallery = function createSubjectGallery(subjects) {
+  const stage = document.querySelector('#hall-stage');
+  const previous = document.querySelector('#hall-prev');
+  const next = document.querySelector('#hall-next');
+  const open = document.querySelector('#hall-open');
+  const hint = document.querySelector('.hall-help');
+  const walkHint = hint.textContent;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const turn = 2 * Math.PI;
+  const count = subjects.length;
+  const slot = turn / (count * 2);
+  const offset = 0.245;
+  const wrap = number => ((number % count) + count) % count;
+  const selectedAt = angle => wrap(Math.round((offset - angle) / slot));
+  let selected = -1;
+  let visible = true;
+  let inView = true;
+  let focused = null;
+  let renderer, scene, camera, frameRequest = 0;
+  let fallback, drag;
+  const surfaces = [];
+  const walls = [];
+  const pose = { angle: offset, radius: 15.2, yaw: -.12, height: 2.04, pitch: -.05 };
+  const target = { ...pose };
+  const posters = subjects.map(makePoster);
+
+  function makePoster(subject) {
+    const page = document.createElement('canvas');
+    page.width = 640;
+    page.height = 736;
+    const c = page.getContext('2d');
+    const dark = subject.chapters ? subject.color : '#252c38';
+    const light = subject.chapters ? subject.ink : subject.color;
+    c.fillStyle = dark;
+    c.fillRect(0, 0, 640, 736);
+    c.fillStyle = light;
+    c.font = '24px Georgia';
+    c.fillText('Tingkatan 4', 32, 60);
+    const titleSize = subject.name.length > 13 ? 54 : subject.name.length > 8 ? 69 : 92;
+    c.font = '500 ' + titleSize + 'px Georgia';
+    c.fillText(subject.name, 28, 178, 584);
+    const [draw, caption] = window.SubjectArt[subject.name.toLowerCase()];
+    c.save();
+    c.translate(0, 217);
+    c.scale(640 / 560, 640 / 560);
+    c.beginPath();
+    c.rect(0, 0, 560, 312);
+    c.clip();
+    draw(c, .11);
+    c.restore();
+    c.fillStyle = light;
+    c.font = '25px Georgia';
+    c.fillText(caption, 32, 634, 576);
+    c.fillRect(32, 663, 576, 1);
+    c.font = '19px sans-serif';
+    c.fillText(subject.chapters ? subject.chapters + ' bab' : 'Ruang belajar', 32, 709);
+    c.textAlign = 'right';
+    c.fillText('KSSM', 605, 709);
+    return page;
+  }
+
+  function select(index) {
+    index = wrap(index);
+    if (selected === index) return;
+    selected = index;
+    const s = subjects[index];
+    document.querySelector('#hall-name').textContent = s.name;
+    document.querySelector('#hall-info').textContent = s.chapters ? s.chapters + ' bab tersedia' : 'Bahan belum ditambah';
+    open.href = '#' + encodeURIComponent(s.name);
+    open.setAttribute('aria-label', 'Buka ' + s.name);
+    if (fallback) {
+      fallback.href = open.href;
+      fallback.setAttribute('aria-label', 'Buka ' + s.name);
+      fallback.firstChild.src = posters[index].toDataURL();
+    }
+  }
+
+  function useFlatGallery() {
+    if (frameRequest) cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
+    renderer?.dispose();
+    renderer = null;
+    fallback = document.createElement('a');
+    fallback.className = 'flat-room';
+    const image = new Image();
+    image.alt = '';
+    fallback.append(image);
+    stage.replaceChildren(fallback);
+    hint.textContent = 'Gunakan anak panah untuk menukar subjek, atau pilih Senarai.';
+    const index = Math.max(0, selected);
+    selected = -1;
+    select(index);
+  }
+
+  function makeRoom() {
+    const T = window.THREE;
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.domElement.setAttribute('aria-hidden', 'true');
+    renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); useFlatGallery(); }, {once:true});
+    stage.append(renderer.domElement);
+    scene = new T.Scene();
+    scene.background = new T.Color('#272530');
+    scene.fog = new T.Fog('#282530', 10, 37);
+    camera = new T.PerspectiveCamera(58, 1, .05, 80);
+
+    function material(color, extra = {}) { return new T.MeshBasicMaterial({color, ...extra}); }
+    function mesh(geometry, mat, parent = scene) {
+      const piece = new T.Mesh(geometry, mat);
+      parent.add(piece);
+      return piece;
+    }
+    function texture(canvas) {
+      const map = new T.CanvasTexture(canvas);
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      return map;
+    }
+    function wall(radius, inner) {
+      const paper = document.createElement('canvas');
+      paper.width = 256;
+      paper.height = 512;
+      const c = paper.getContext('2d');
+      const g = c.createLinearGradient(0, 0, 0, 512);
+      [[0,'#242630'],[.15,'#59505b'],[.54,'#4b404b'],[.78,'#342c3a'],[.79,'#50434a'],[1,'#282a33']].forEach(([n,color])=>g.addColorStop(n,color));
+      c.fillStyle = g; c.fillRect(0,0,256,512);
+      c.strokeStyle = '#39323c'; c.lineWidth = 2; c.strokeRect(9,420,238,73);
+      c.strokeStyle = '#84736d'; c.lineWidth = 1; c.strokeRect(12,423,232,67);
+      const map = texture(paper);
+      map.wrapS = T.RepeatWrapping; map.repeat.x = 54;
+      const surface = mesh(new T.CylinderGeometry(radius, radius, 5.3, 144, 1, true),
+        material('#ffffff',{map, side:inner ? T.FrontSide : T.BackSide}));
+      surface.position.y = 2.65;
+      walls.push(surface);
+    }
+    wall(18,false); wall(12.1,true);
+    const floor = mesh(new T.RingGeometry(12,18.1,144),material('#454048',{side:T.DoubleSide}));
+    floor.rotation.x = -Math.PI / 2;
+    const ceiling = mesh(new T.CircleGeometry(18.1,144),material('#25242e',{side:T.DoubleSide}));
+    ceiling.rotation.x = Math.PI / 2; ceiling.position.y = 5.3;
+
+    function inlay(radius,width,y,color) {
+      const band = mesh(new T.RingGeometry(radius,radius+width,144),material(color,{side:T.DoubleSide}));
+      band.rotation.x=-Math.PI/2; band.position.y=y;
+    }
+    [12.35,12.47,15,17.59,17.72].forEach(radius=>inlay(radius,.026,.013,'#9e8972'));
+    [12.25,17.70].forEach(radius=>inlay(radius,.07,5.27,'#b29a77'));
+    const seamMat=material('#585057');
+    for(let j=0;j<72;j++){
+      const a=j*turn/72;
+      const seam=mesh(new T.BoxGeometry(5.8,.008,.018),seamMat);
+      seam.position.set(15.05*Math.cos(a),.008,15.05*Math.sin(a));
+      seam.rotation.y=-a;
+    }
+
+    const haloTex=document.createElement('canvas');
+    haloTex.width=256;haloTex.height=384;
+    const hc=haloTex.getContext('2d');
+    hc.scale(1,1.5);
+    const glow=hc.createRadialGradient(128,100,3,128,120,129);
+    glow.addColorStop(0,'rgba(255,207,136,.68)');
+    glow.addColorStop(.52,'rgba(255,186,118,.23)');
+    glow.addColorStop(1,'rgba(255,194,119,0)');
+    hc.fillStyle=glow;hc.fillRect(0,0,256,256);
+    const halo=material('#ffffff',{map:texture(haloTex),transparent:true,depthWrite:false});
+    const bronze=material('#b99a6c'), moulding=material('#403a39'), mat=material('#ded1b7'), lamp=material('#ffe7b7');
+    const artMaterials=posters.map(p=>material('#ffffff',{map:texture(p)}));
+    const frameBox=new T.BoxGeometry(1.79,2.06,.07);
+    const rim=new T.PlaneGeometry(1.74,2.01),mount=new T.PlaneGeometry(1.68,1.95),print=new T.PlaneGeometry(1.57,1.81);
+    const lightBar = new T.BoxGeometry(.74,.036,.08);
+    function exhibit(angle,inner,index) {
+      const group=new T.Group(), r=inner?12.17:17.92;
+      group.position.set(r*Math.cos(angle),2.21,r*Math.sin(angle));
+      group.rotation.y= Math.PI/2-angle+(inner?0:Math.PI);
+      scene.add(group);
+      const aura=mesh(new T.PlaneGeometry(3.06,3.95),halo,group);
+      aura.position.set(0,.23,.07);
+      mesh(frameBox,bronze,group).position.z=.16;
+      mesh(rim,moulding,group).position.z=.20;
+      mesh(mount,mat,group).position.z=.21;
+      const poster=mesh(print,artMaterials[index],group);poster.position.z=.22;
+      mesh(lightBar,lamp,group).position.set(0,1.23,.23);
+      poster.userData={angle,inner,index};
+      surfaces.push(poster);
+    }
+    for(let j=0;j<count*2;j++) {
+      exhibit(-j*slot,false,j%count);
+      exhibit(-(j+.35)*slot,true,(j+4)%count);
+    }
+  }
+
+  function render(now) {
+    frameRequest=0;
+    if(!renderer || !visible || !inView || document.hidden) return;
+    const elapsed=Math.min(80,now-(render.last || now-16));
+    render.last=now;
+    const blend=reduceMotion.matches?1:1-Math.exp(-elapsed/145);
+    let unsettled=false;
+    for(const key of Object.keys(pose)){
+      const diff=target[key]-pose[key];
+      if(Math.abs(diff)>.00012){pose[key]+=diff*blend;unsettled=true;}
+      else pose[key]=target[key];
+    }
+    const a=pose.angle;
+    const normalX=Math.cos(a),normalZ=Math.sin(a);
+    camera.position.set(pose.radius*normalX,pose.height,pose.radius*normalZ);
+    const directionX=normalZ*Math.cos(pose.yaw)+normalX*Math.sin(pose.yaw);
+    const directionZ=-normalX*Math.cos(pose.yaw)+normalZ*Math.sin(pose.yaw);
+    camera.lookAt(camera.position.x+directionX,pose.height+pose.pitch,camera.position.z+directionZ);
+    renderer.render(scene,camera);
+    if(unsettled) schedule();
+  }
+  function schedule() {
+    if(renderer && visible && inView && !document.hidden && !frameRequest) frameRequest=requestAnimationFrame(render);
+  }
+  function resize() {
+    if(!renderer || !stage.clientWidth || !stage.clientHeight) return;
+    renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+    camera.aspect=stage.clientWidth/stage.clientHeight;
+    if (!focused) target.yaw = walkingYaw();
+    camera.fov=camera.aspect<1.4?68:52;camera.updateProjectionMatrix();schedule();
+  }
+  function walkingYaw() {
+    return stage.clientWidth / stage.clientHeight < 1.4 ? .18 : -.12;
+  }
+  function walk(angle) {
+    if (focused) hint.textContent = walkHint;
+    focused=null;
+    Object.assign(target,{angle,radius:15.2,yaw:walkingYaw(),height:2.04,pitch:-.05});
+    select(selectedAt(angle));schedule();
+  }
+  function step(direction) {
+    if(!renderer) {select(selected+direction);return;}
+    const ideal = offset - wrap(selected + direction) * slot;
+    const period = count * slot;
+    walk(ideal + Math.round((target.angle - ideal) / period) * period);
+  }
+  function pick(event) {
+    const rect=stage.getBoundingClientRect();
+    const cursor=new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height);
+    const ray=new THREE.Raycaster();ray.setFromCamera(cursor,camera);
+    const hit=ray.intersectObjects(surfaces,false)[0];
+    const wallHit = ray.intersectObjects(walls,false)[0];
+    if(!hit || (wallHit && wallHit.distance < hit.distance)) {if(focused) walk(focused.angle+offset);return;}
+    if(focused===hit.object.userData){open.click();return;}
+    focused=hit.object.userData;
+    hint.textContent = 'Pilih bingkai sekali lagi untuk membuka subjek. Tekan Esc untuk kembali ke galeri.';
+    const delta=focused.angle-pose.angle;
+    Object.assign(target,{angle:pose.angle+Math.atan2(Math.sin(delta),Math.cos(delta)),radius:focused.inner?15.1:15.0,
+      yaw:focused.inner?-Math.PI/2:Math.PI/2,height:2.2,pitch:0});
+    select(focused.index);schedule();
+  }
+
+  previous.onclick=()=>step(-1);next.onclick=()=>step(1);
+  stage.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}
+    if(e.key==='Enter' && e.target===stage) open.click();
+    if(e.key==='Escape' && focused)walk(focused.angle+offset);
+  };
+  stage.addEventListener('pointerdown',e=>{
+    if(!renderer || e.button!==0 || !e.isPrimary)return;
+    stage.setPointerCapture(e.pointerId);
+    drag={x:e.clientX,angle:target.angle,moved:false};
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag || !e.isPrimary)return;
+    const dx=e.clientX-drag.x;
+    if(Math.abs(dx)>6)drag.moved=true;
+    if(drag.moved)walk(drag.angle+dx*slot/170);
+  });
+  stage.addEventListener('pointerup',e=>{
+    if(!drag || !e.isPrimary)return;
+    if(!drag.moved)pick(e);
+    drag=null;
+  });
+  stage.onpointercancel=stage.onlostpointercapture=()=>{drag=null;};
+  stage.addEventListener('wheel',e=>{
+    if(!renderer || e.ctrlKey)return;
+    const amount=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    e.preventDefault();walk(target.angle-amount*(e.deltaMode===1?16:1)*slot/420);
+  },{passive:false});
+  if (!reduceMotion.matches) pose.angle += .055;
+  try {makeRoom();select(0);resize();} catch {useFlatGallery();}
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule();}).observe(stage);
+  document.addEventListener('visibilitychange',schedule);
+  reduceMotion.addEventListener('change',schedule);
+  return {setVisible(value){visible=value;if(value)resize();}};
+};
