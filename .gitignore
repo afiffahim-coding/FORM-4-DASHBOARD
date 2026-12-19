@@ -1,9 +1,8 @@
-﻿# Do not publish the textbook PDF without permission
-Buku-Teks-Sejarah-Form-4.pdf
+# Keep local textbooks and large source documents out of the public web repository.
+*.pdf
 
-# Old local link lists: keep on disk but out of the offline site
-Sejarah website/Sejarah Tingkatan 4 Dashboard.md
-Sejarah website/Sejarah Tingkatan 4 KSSM Study Links.md
-
-# Local design source; not published
-motion resources/
+# Operating-system and editor files.
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
