@@ -8,7 +8,7 @@
     { name: 'Maths', code: 'Ma', chapters: 10, color: '#524037', ink: '#f6d5a2' },
     { name: 'Add Maths', code: '∫', color: '#d6b7e9' },
     { name: 'Pendidikan Islam', code: 'Pi', color: '#a6d9c8' },
-    { name: 'Sains Komputer', code: '01', color: '#bedb9c' }
+    { name: 'Sains Komputer', code: '01', chapters: 3, color: '#173939', ink: '#d5efae' }
   ];
   const nav = document.querySelector('#nav');
   const shelf = document.querySelector('#books');
