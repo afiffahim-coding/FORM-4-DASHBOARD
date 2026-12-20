@@ -1,6 +1,6 @@
 # Form 4 Learning Hub
 
-Open [`index.html`](index.html) in a modern browser to use the dashboard. The home view links to the Kimia, Sejarah, and Science dashboards; the other subject spaces are prepared for their materials.
+Open [`index.html`](index.html) in a modern browser to use the dashboard. The home view links to the Kimia, Sejarah, Science, and [Maths](index.html#Maths) dashboards; the other subject spaces are prepared for their materials.
 
 See [`Codex.md`](Codex.md) for the project organization and [`dashboard-blueprint.html`](dashboard-blueprint.html) for the interface plan.
 

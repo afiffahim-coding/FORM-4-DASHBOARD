@@ -30,14 +30,14 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 
 - In **Galeri**, the student can drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
 - With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
-- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, and Science appear as illustrated books. The other six appear in the directory with their material availability marked.
+- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, and Maths appear as illustrated books. The other five appear in the directory with their material availability marked.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
 
 ## Learning features to retain or build
 
 - Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then the same tools in order: Ringkasan, Nota, Kad imbas, Kuiz, Betul atau salah, Isi tempat kosong, Buku teks, Petua, Soalan lazim.
 - All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
-- Betul atau salah and Isi tempat kosong currently reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
+- Maths has dedicated true/false and fill-in questions. In the existing Kimia, Science, and Sejarah workspaces, Betul atau salah and Isi tempat kosong reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.
 - Start each subject with an illustrated scene that can be paused, followed by chapter navigation. Keep **Pilih bab** within reach for students who want to go straight to the lesson.
 - Give chapter and tool buttons a visible current state and keyboard focus outline. Keep focus on the chosen chapter after the lesson updates. Mark the selected quiz answer alongside written feedback.
@@ -48,6 +48,12 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 - Smooth transitions with reduced-motion support.
 - Subject-specific visual identities. Kimia should keep its chemistry-inspired character rather than copying the Sejarah or Science dashboard styling.
 - Keep question content in the dashboard itself when it is available and appropriate to reproduce; a list of external links is not a substitute for questions.
+
+## Maths materials
+
+The [Maths workspace](index.html#Maths) has ten Form 4 chapters. Each chapter includes a summary, worked examples, flashcards, practice with feedback, a tip and a FAQ. The Nota and Kuiz tabs also open the supplied chapter notes and topical exercise sheets.
+
+Under **Buku teks**, the student can choose either textbook language, the answer key or any of the 58 supplied resources. Both textbook editions open at the selected chapter. Page numbers in the reader count from the start of each file. The web copies, resource catalogue and chapter data live in `dashboard/maths/`. Keep the source documents in `Maths/`.
 
 ## Current structure
 
@@ -61,12 +67,14 @@ Form 4 Subject/
 │   ├── kimia/       # Kimia dashboard and scanned textbook pages
 │   ├── science/     # Science dashboard and scanned textbook pages
 │   ├── sejarah/     # Sejarah dashboard and assets
+│   ├── maths/       # Chapter activities, resource catalogue and reader pages
 │   ├── shared/
 │   └── archive/     # Preserved legacy copies
 ├── Kimia/           # Local textbook and study materials
 ├── Science/         # Local textbook and study materials
 ├── Sejarah/         # Local textbook and study materials
-└── [six remaining subject folders]
+├── Maths/           # Local source documents
+└── [five remaining subject folders]
 ```
 
 ## Working notes

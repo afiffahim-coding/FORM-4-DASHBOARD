@@ -5,7 +5,7 @@
     { name: 'Science', code: 'Sc', chapters: 12, color: '#254b3e', ink: '#dfedb9' },
     { name: 'Bahasa Melayu', code: 'Bm', color: '#d9aab9' },
     { name: 'Physics', code: 'Ph', color: '#b7bde5' },
-    { name: 'Maths', code: 'Ma', color: '#eac699' },
+    { name: 'Maths', code: 'Ma', chapters: 10, color: '#524037', ink: '#f6d5a2' },
     { name: 'Add Maths', code: '∫', color: '#d6b7e9' },
     { name: 'Pendidikan Islam', code: 'Pi', color: '#a6d9c8' },
     { name: 'Sains Komputer', code: '01', color: '#bedb9c' }
@@ -54,7 +54,7 @@
     const context = canvas.getContext('2d');
     if (context && window.SubjectArt) {
       const [draw] = window.SubjectArt[subject.name.toLowerCase()];
-      draw(context, [0.055, 0.10, 0.20][index]);
+      draw(context, [0.055, 0.10, 0.20][index] ?? 0.15);
     }
   });
 

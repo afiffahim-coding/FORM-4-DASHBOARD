@@ -8,30 +8,87 @@
   document.body.dataset.subject=name.toLowerCase(); $('#subject').textContent=name; document.title=name+' · Form 4';
   if(legacy[name]){const a=$('#legacy');a.hidden=false;a.href=legacy[name]}
   $('#tools').innerHTML=tabs.map(([key,label])=>`<button type="button" data-tab="${key}">${label}</button>`).join('');
-  function load(){if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),cards:x.terms.map(y=>[y.term,y.meaning]),quiz:x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
+  function loadMathsFile(file) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '../maths/' + file;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+  function load(){
+    if (name === 'Maths') {
+      Promise.all(['chapters.js', 'library.js', 'reader.js'].map(loadMathsFile)).then(() => {
+        chapters = window.SUBJECT_DATA;
+        render();
+      }).catch(() => {
+        $('#content').textContent = 'Bahan Matematik gagal dimuatkan. Muat semula halaman untuk mencuba lagi.';
+      });
+      return;
+    }
+    if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),cards:x.terms.map(y=>[y.term,y.meaning]),quiz:x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
   function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});draw()}
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];
     if(tab==='summary'){host.innerHTML=`<h3>Ringkasan bab</h3><div class="note"><h4>Idea utama</h4><p>${esc(c.summary||c.desc)}</p></div>${c.topics?.length?`<h4>Topik utama</h4><ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;return}
-    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;return}
+    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;if(c.bookStart)window.MathsReader.shortcuts(host,c,'notes');return}
     if(tab==='cards'){if(!cards.length){host.innerHTML=empty('Kad imbas untuk bab ini belum ditambah.');return}const item=cards[card%cards.length];host.innerHTML=`<h3>Kad imbas</h3><p class="count">${card+1} / ${cards.length}</p><details class="note"><summary>${esc(item[0])}</summary><p>${esc(item[1])}</p></details><div class="controls"><button data-card="-1">Sebelum</button><button data-card="1">Seterusnya</button></div>`;host.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{card=(card+Number(b.dataset.card)+cards.length)%cards.length;draw()});return}
+    if(tab==='book' && c.bookStart){window.MathsReader.reader(host, c);return}
     if(tab==='book'){if(!c.print){host.innerHTML=empty('Halaman buku teks bagi bab ini belum tersedia.');return}page=Math.max(c.print[0],Math.min(c.print[1],page));const img=name==='Kimia'?`../kimia/pages/page-${String(page+10).padStart(3,'0')}.jpg`:name==='Science'?`../science/pages/bab-${String(c.n).padStart(2,'0')}/halaman-${String(page).padStart(3,'0')}.jpg`:`../sejarah/pages/page-${String(page).padStart(3,'0')}.jpg`;host.innerHTML=`<h3>Buku teks</h3><div class="controls"><button data-page="-1" ${page<=c.print[0]?'disabled':''}>← Sebelum</button><label>Halaman <input id="page" type="number" min="${c.print[0]}" max="${c.print[1]}" value="${page}"></label><span> / ${c.print[1]}</span><button data-page="1" ${page>=c.print[1]?'disabled':''}>Seterusnya →</button></div><img src="${img}" alt="Halaman ${page} buku teks ${esc(name)}">`;host.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);draw()});host.querySelector('#page').onchange=e=>{page=Number(e.target.value)||c.print[0];draw()};return}
     if(tab==='tips'){host.innerHTML=c.tip?`<h3>Petua belajar</h3><div class="note"><p>${esc(c.tip)}</p></div>`:empty('Petua untuk bab ini belum ditambah.');return}
-    if(tab==='faq'){host.innerHTML=cards.length?`<h3>Soalan untuk ulang kaji</h3><p>Gunakan soalan ini untuk menyemak perkara penting dalam bab.</p>${cards.slice(0,6).map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}`:empty('Soalan untuk bab ini belum ditambah.');return}
-    if(!qs.length){host.innerHTML=empty('Soalan untuk bab ini belum ditambah.');return}const q=qs[question%qs.length],correct=q[1][q[2]];const checkAnswer=(right,additional='')=>{host.querySelector('#feedback').innerHTML=`<div class="feedback"><strong>${right?'Betul':'Semak jawapan anda'}</strong><p>Jawapan contoh: ${esc(correct)}. ${esc(q[3]||'')} ${additional}</p></div>`};
-    let body='';if(tab==='quiz')body=`<div class="choices">${q[1].map((x,i)=>`<button aria-pressed="false" data-choice="${i}">${esc(x)}</button>`).join('')}</div>`;if(tab==='practice'){let candidate=question%2===0?q[2]:(q[2]+1)%q[1].length;body=`<p>Cadangan jawapan: <strong>${esc(q[1][candidate])}</strong></p><p>Adakah jawapan ini betul?</p><div class="controls"><button aria-pressed="false" data-judge="true">Betul</button><button aria-pressed="false" data-judge="false">Salah</button></div>`;host.dataset.candidate=candidate}if(tab==='fill')body=`<p>Lengkapkan jawapan berdasarkan soalan.</p><label>Jawapan: <input id="answer" type="text" autocomplete="off"></label><div class="controls"><button id="check">Semak</button></div><p>Perkataan perlu sepadan dengan jawapan contoh. Bandingkan maksud jika jawapan anda berbeza.</p>`;
-    host.innerHTML=`<h3>${tabs.find(x=>x[0]===tab)[1]}</h3><p class="count">Soalan ${question+1} / ${qs.length}</p><h4>${esc(q[0])}</h4>${body}<div id="feedback" role="status"></div><div class="controls"><button id="next">Soalan seterusnya</button></div>`;
+    if(tab==='faq'){const entries=c.faq || cards.slice(0,6);host.innerHTML=entries.length?`<h3>Soalan untuk ulang kaji</h3><p>Gunakan soalan ini untuk menyemak perkara penting dalam bab.</p>${entries.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}`:empty('Soalan untuk bab ini belum ditambah.');return}
+    const authoredJudge = tab === 'practice' && c.judge;
+    const authoredFill = tab === 'fill' && c.fill;
+    const bank = authoredJudge || authoredFill || qs;
+    if (!bank.length) { host.innerHTML = empty('Soalan untuk bab ini belum ditambah.'); return; }
+    const item = bank[question % bank.length];
+    let expected = authoredJudge ? (item[1] ? 'Betul' : 'Salah') : authoredFill ? item[1] : item[1][item[2]];
+    const explanation = authoredJudge || authoredFill ? item[2] : item[3];
+    let body, correctJudgement;
+    if (tab === 'quiz') {
+      body = '<div class="choices">' + item[1].map((option, i) =>
+        '<button aria-pressed="false" data-choice="' + i + '">' + esc(option) + '</button>').join('') + '</div>';
+    } else if (tab === 'practice') {
+      correctJudgement = authoredJudge ? item[1] : question % 2 === 0;
+      const candidate = authoredJudge ? '' : '<p>Cadangan jawapan: <strong>' +
+        esc(item[1][correctJudgement ? item[2] : (item[2] + 1) % item[1].length]) + '</strong></p><p>Adakah jawapan ini betul?</p>';
+      body = candidate + '<div class="controls"><button aria-pressed="false" data-judge="true">Betul</button><button aria-pressed="false" data-judge="false">Salah</button></div>';
+    } else {
+      body = '<form><label>Jawapan <input id="answer" type="text" autocomplete="off"></label><div class="controls"><button id="check">Semak</button></div></form>';
+    }
+    host.innerHTML = '<h3>' + tabs.find(x=>x[0]===tab)[1] + '</h3><p class="count">Soalan ' + (question+1) + ' / ' + bank.length +
+      '</p><h4>' + esc(item[0]) + '</h4>' + body + '<div id="feedback" role="status"></div><div class="controls"><button id="next">Soalan seterusnya</button></div>';
+    const feedback = host.querySelector('#feedback');
+    function checkAnswer(right) {
+      feedback.innerHTML = '<div class="feedback"><strong>' + (right ? 'Betul' : 'Semak jawapan anda') +
+        '</strong><p>Jawapan contoh: ' + esc(expected) + '. ' + esc(explanation || '') +
+        (tab === 'fill' && !authoredFill ? ' Bandingkan maksud jika jawapan anda berbeza.' : '') + '</p></div>';
+    }
     const answers = host.querySelectorAll('[data-choice], [data-judge]');
     for (const button of answers) {
       button.onclick = () => {
         for (const option of answers) option.setAttribute('aria-pressed', String(option === button));
-        const right = button.hasAttribute('data-choice')
-          ? Number(button.dataset.choice) === q[2]
-          : (button.dataset.judge === 'true') === (Number(host.dataset.candidate) === q[2]);
+        checkAnswer(tab === 'quiz' ? Number(button.dataset.choice) === item[2] : (button.dataset.judge === 'true') === correctJudgement);
+      };
+    }
+    if (tab === 'fill') {
+      host.querySelector('form').onsubmit = e => {
+        e.preventDefault();
+        const value = host.querySelector('#answer').value.trim().toLowerCase();
+        if (!value) { feedback.textContent = 'Tulis jawapan dahulu.'; return; }
+        const normal = text => String(text).toLowerCase().replace(/[.!?]+$/, '');
+        let right = normal(value) === normal(expected);
+        if (authoredFill && !right && /^-?\d+(?:\.\d+)?$/.test(expected)) {
+          const normalized = value.replace(',', '.');
+          const match = /^(-?\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?$/.exec(normalized);
+          if (match) right = Number(match[1]) / Number(match[2] || 1) === Number(expected);
+        }
         checkAnswer(right);
       };
     }
-    if(tab==='fill')host.querySelector('#check').onclick=()=>{let value=host.querySelector('#answer').value.trim();if(!value){host.querySelector('#feedback').textContent='Tulis jawapan dahulu.';return}checkAnswer(value.toLocaleLowerCase().replace(/[.!?]+$/,'')===String(correct).trim().toLocaleLowerCase().replace(/[.!?]+$/,''),'Jawapan yang berlainan perkataan mungkin juga betul.')};host.querySelector('#next').onclick=()=>{question=(question+1)%qs.length;draw()};
+    host.querySelector('#next').onclick = () => { question = (question + 1) % bank.length; draw(); };
+    if (c.bookStart && tab === 'quiz') window.MathsReader.shortcuts(host,c,'quiz');
   }
   $('#chapters').onclick=e=>{let b=e.target.closest('[data-chapter]');if(!b)return;current=+b.dataset.chapter;card=question=0;page=chapters[current]?.print?.[0]||1;render();$('#chapters [aria-current]').focus({preventScroll:true})};$('#tools').onclick=e=>{let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;question=card=0;render()};load();
 })();
