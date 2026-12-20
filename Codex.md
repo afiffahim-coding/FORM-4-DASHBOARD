@@ -30,7 +30,7 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 
 - In **Galeri**, the student can drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
 - With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
-- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Physics, and Sains Komputer appear as illustrated books. The other three appear in the directory with their material availability marked.
+- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Add Maths, Physics, and Sains Komputer appear as illustrated books. The other two appear in the directory with their material availability marked.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
 
 ## Learning features to retain or build
@@ -63,6 +63,10 @@ The [Physics workspace](index.html#Physics) follows the six chapters in the supp
 
 The [Sains Komputer workspace](index.html#Sains%20Komputer) follows the three chapters in the supplied BM Form 4 textbook. Each chapter has a summary, notes, flashcards, interactive questions, tips and a textbook reader that starts at the selected chapter. The reader contains all 355 physical PDF pages as optimized page images. The source PDF and curated resource files stay in `Sains Komputer/`. The supplemental catalogue is available under Nota.
 
+## Add Maths materials
+
+The [Add Maths workspace](index.html#Add%20Maths) follows the ten chapters in the supplied BM Form 4 textbook. It includes chapter notes, worked examples, flashcards, quizzes, tips and a textbook reader. The reader starts at the selected chapter and contains all 320 physical PDF pages as optimized images. The source PDF and resource catalogue stay in `Add Maths/`. The supplemental catalogue appears under Nota.
+
 ## Current structure
 
 ```text
@@ -78,6 +82,7 @@ Form 4 Subject/
 │   ├── maths/       # Chapter activities, resource catalogue and reader pages
 │   ├── physics/     # Physics lessons and textbook pages
 │   ├── sains-komputer/ # Sains Komputer lessons and textbook pages
+│   ├── add-maths/    # Add Maths lessons and textbook pages
 │   ├── shared/
 │   └── archive/     # Preserved legacy copies
 ├── Kimia/           # Local textbook and study materials
