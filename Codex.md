@@ -30,7 +30,7 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 
 - In **Galeri**, the student can drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
 - With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
-- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, and Maths appear as illustrated books. The other five appear in the directory with their material availability marked.
+- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, and Physics appear as illustrated books. The other four appear in the directory with their material availability marked.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
 
 ## Learning features to retain or build
@@ -55,6 +55,10 @@ The [Maths workspace](index.html#Maths) has ten Form 4 chapters. Each chapter in
 
 Under **Buku teks**, the student can choose either textbook language, the answer key or any of the 58 supplied resources. Both textbook editions open at the selected chapter. Page numbers in the reader count from the start of each file. The web copies, resource catalogue and chapter data live in `dashboard/maths/`. Keep the source documents in `Maths/`.
 
+## Physics materials
+
+The [Physics workspace](index.html#Physics) follows the six chapters in the supplied BM Form 4 textbook. It includes chapter summaries, notes, flashcards, quizzes, tips and an in-dashboard reader. The reader starts at the selected chapter and offers all 298 PDF pages as optimized images. The source PDF stays in the local `Physics/` folder. The resource catalogue contains supplementary links.
+
 ## Current structure
 
 ```text
@@ -68,6 +72,7 @@ Form 4 Subject/
 │   ├── science/     # Science dashboard and scanned textbook pages
 │   ├── sejarah/     # Sejarah dashboard and assets
 │   ├── maths/       # Chapter activities, resource catalogue and reader pages
+│   ├── physics/     # Physics lessons and textbook pages
 │   ├── shared/
 │   └── archive/     # Preserved legacy copies
 ├── Kimia/           # Local textbook and study materials

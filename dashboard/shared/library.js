@@ -4,7 +4,7 @@
     { name: 'Sejarah', code: 'Sj', chapters: 10, color: '#653b47', ink: '#ffe2b5' },
     { name: 'Science', code: 'Sc', chapters: 12, color: '#254b3e', ink: '#dfedb9' },
     { name: 'Bahasa Melayu', code: 'Bm', color: '#d9aab9' },
-    { name: 'Physics', code: 'Ph', color: '#b7bde5' },
+    { name: 'Physics', code: 'Ph', chapters: 6, color: '#1a3552', ink: '#b7e0fa' },
     { name: 'Maths', code: 'Ma', chapters: 10, color: '#524037', ink: '#f6d5a2' },
     { name: 'Add Maths', code: '∫', color: '#d6b7e9' },
     { name: 'Pendidikan Islam', code: 'Pi', color: '#a6d9c8' },

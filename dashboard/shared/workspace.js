@@ -18,6 +18,18 @@
     });
   }
   function load(){
+    if (name === 'Physics') {
+      Promise.all(['chapters.js', 'resources.js', 'reader.js'].map(file => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '../physics/' + file;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      }))).then(() => { chapters = window.SUBJECT_DATA; render(); }).catch(() => {
+        $('#content').textContent = 'Bahan Fizik gagal dimuatkan. Muat semula halaman untuk mencuba lagi.';
+      });
+      return;
+    }
     if (name === 'Maths') {
       Promise.all(['chapters.js', 'library.js', 'reader.js'].map(loadMathsFile)).then(() => {
         chapters = window.SUBJECT_DATA;
@@ -32,8 +44,9 @@
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];
     if(tab==='summary'){host.innerHTML=`<h3>Ringkasan bab</h3><div class="note"><h4>Idea utama</h4><p>${esc(c.summary||c.desc)}</p></div>${c.topics?.length?`<h4>Topik utama</h4><ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;return}
-    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;if(c.bookStart)window.MathsReader.shortcuts(host,c,'notes');return}
+    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;if(c.bookStart)window.MathsReader.shortcuts(host,c,'notes');if(name==='Physics')window.PhysicsReader.shortcuts(host);return}
     if(tab==='cards'){if(!cards.length){host.innerHTML=empty('Kad imbas untuk bab ini belum ditambah.');return}const item=cards[card%cards.length];host.innerHTML=`<h3>Kad imbas</h3><p class="count">${card+1} / ${cards.length}</p><details class="note"><summary>${esc(item[0])}</summary><p>${esc(item[1])}</p></details><div class="controls"><button data-card="-1">Sebelum</button><button data-card="1">Seterusnya</button></div>`;host.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{card=(card+Number(b.dataset.card)+cards.length)%cards.length;draw()});return}
+    if(tab==='book' && name==='Physics'){window.PhysicsReader.reader(host,c);return}
     if(tab==='book' && c.bookStart){window.MathsReader.reader(host, c);return}
     if(tab==='book'){if(!c.print){host.innerHTML=empty('Halaman buku teks bagi bab ini belum tersedia.');return}page=Math.max(c.print[0],Math.min(c.print[1],page));const img=name==='Kimia'?`../kimia/pages/page-${String(page+10).padStart(3,'0')}.jpg`:name==='Science'?`../science/pages/bab-${String(c.n).padStart(2,'0')}/halaman-${String(page).padStart(3,'0')}.jpg`:`../sejarah/pages/page-${String(page).padStart(3,'0')}.jpg`;host.innerHTML=`<h3>Buku teks</h3><div class="controls"><button data-page="-1" ${page<=c.print[0]?'disabled':''}>← Sebelum</button><label>Halaman <input id="page" type="number" min="${c.print[0]}" max="${c.print[1]}" value="${page}"></label><span> / ${c.print[1]}</span><button data-page="1" ${page>=c.print[1]?'disabled':''}>Seterusnya →</button></div><img src="${img}" alt="Halaman ${page} buku teks ${esc(name)}">`;host.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);draw()});host.querySelector('#page').onchange=e=>{page=Number(e.target.value)||c.print[0];draw()};return}
     if(tab==='tips'){host.innerHTML=c.tip?`<h3>Petua belajar</h3><div class="note"><p>${esc(c.tip)}</p></div>`:empty('Petua untuk bab ini belum ditambah.');return}

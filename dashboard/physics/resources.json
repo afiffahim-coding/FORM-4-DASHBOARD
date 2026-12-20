@@ -1,0 +1,158 @@
+﻿{
+    "schemaVersion":  1,
+    "subject":  "Physics",
+    "country":  "Malaysia",
+    "curriculum":  "KSSM",
+    "level":  "Form 4",
+    "checkedAt":  "2026-12-20",
+    "notes":  [
+                  "The KPM textbook is copyrighted; use an authorized school or DELIMa copy.",
+                  "Confirm the current textbook edition and chapter wording with the school.",
+                  "KPM/DELIMa resources may require a school account; availability of specific materials can vary.",
+                  "International and community resources are supplements, not KSSM-aligned course materials.",
+                  "No public directory can include every teacher\u0027s private classroom materials; ask the school for assigned resources."
+              ],
+    "chapters":  [
+                     {
+                         "number":  1,
+                         "title":  "Pengukuran"
+                     },
+                     {
+                         "number":  2,
+                         "title":  "Daya dan Gerakan I"
+                     },
+                     {
+                         "number":  3,
+                         "title":  "Kegravitian"
+                     },
+                     {
+                         "number":  4,
+                         "title":  "Haba"
+                     },
+                     {
+                         "number":  5,
+                         "title":  "Gelombang"
+                     },
+                     {
+                         "number":  6,
+                         "title":  "Cahaya dan Optik"
+                     }
+                 ],
+    "resources":  [
+                      {
+                          "id":  "delima",
+                          "title":  "DELIMa learning platform",
+                          "provider":  "Ministry of Education Malaysia",
+                          "kind":  "official-textbook-access",
+                          "alignment":  "KPM school access; account may be required",
+                          "license":  "Access and reuse subject to KPM terms",
+                          "url":  "https://delima.moe-dl.edu.my/",
+                          "dashboardUse":  "Link to authorized textbook and assigned learning content"
+                      },
+                      {
+                          "id":  "delima-account-guide",
+                          "title":  "DELIMa user ID guide",
+                          "provider":  "Ministry of Education Malaysia",
+                          "kind":  "official-guide",
+                          "alignment":  "Official platform information",
+                          "url":  "https://www.moe.gov.my/lima-jenis-id-dalam-delima",
+                          "dashboardUse":  "Explain student sign-in and platform access"
+                      },
+                      {
+                          "id":  "sumberku",
+                          "title":  "SumberKU",
+                          "provider":  "Ministry of Education Malaysia",
+                          "kind":  "official-learning-resource-portal",
+                          "alignment":  "Browse official support materials and confirm each item matches Form 4 Physics",
+                          "url":  "https://sumberku.moe-dl.edu.my/",
+                          "dashboardUse":  "Find KPM learning-resource and curriculum-support materials"
+                      },
+                      {
+                          "id":  "bpk-repository",
+                          "title":  "BPK Curriculum Repository",
+                          "provider":  "Bahagian Pembangunan Kurikulum, Ministry of Education Malaysia",
+                          "kind":  "official-curriculum-repository",
+                          "alignment":  "Official curriculum and support documents; use repository navigation to locate current Physics materials",
+                          "url":  "https://repositori.bpk.moe-dl.edu.my/utama",
+                          "dashboardUse":  "Link to official curriculum and support documents"
+                      },
+                      {
+                          "id":  "bpk",
+                          "title":  "Bahagian Pembangunan Kurikulum",
+                          "provider":  "Ministry of Education Malaysia",
+                          "kind":  "official-curriculum-updates",
+                          "alignment":  "Official curriculum division information and announcements",
+                          "url":  "https://bpk.moe.gov.my/",
+                          "dashboardUse":  "Check curriculum announcements and current syllabus information"
+                      },
+                      {
+                          "id":  "kpm",
+                          "title":  "Ministry of Education Malaysia",
+                          "provider":  "Ministry of Education Malaysia",
+                          "kind":  "official-updates",
+                          "alignment":  "Official curriculum and textbook announcements",
+                          "url":  "https://www.moe.gov.my/",
+                          "dashboardUse":  "Check for current curriculum or textbook changes"
+                      },
+                      {
+                          "id":  "physics-classroom",
+                          "title":  "The Physics Classroom tutorials",
+                          "provider":  "The Physics Classroom",
+                          "kind":  "lessons-and-practice",
+                          "alignment":  "High-school supplement; not KSSM-specific",
+                          "license":  "Free online access; check site terms before reuse",
+                          "url":  "https://www.physicsclassroom.com/tutorial",
+                          "dashboardUse":  "Link relevant explanations and practice for matching topics"
+                      },
+                      {
+                          "id":  "phet-physics",
+                          "title":  "PhET Physics simulations",
+                          "provider":  "University of Colorado Boulder",
+                          "kind":  "interactive-simulations",
+                          "alignment":  "Concept supplement; select simulations by topic",
+                          "license":  "Check current PhET terms before embedding or redistributing",
+                          "url":  "https://phet.colorado.edu/en/simulations/filter?subjects=physics",
+                          "dashboardUse":  "Link topic-matched simulations"
+                      },
+                      {
+                          "id":  "khan-academy-physics",
+                          "title":  "Khan Academy Physics",
+                          "provider":  "Khan Academy",
+                          "kind":  "lessons-and-practice",
+                          "alignment":  "School-level topic supplement; sequence and depth may differ from KSSM",
+                          "url":  "https://www.khanacademy.org/science/physics",
+                          "dashboardUse":  "Link topic-matched explanations and practice"
+                      },
+                      {
+                          "id":  "ck12-physics",
+                          "title":  "CK-12 Physics",
+                          "provider":  "CK-12 Foundation",
+                          "kind":  "lessons-and-interactive-study",
+                          "alignment":  "General physics supplement; select only topics matching the KSSM chapter",
+                          "url":  "https://www.ck12.org/physics/",
+                          "dashboardUse":  "Link supplementary topic explanations and activities"
+                      },
+                      {
+                          "id":  "youtube-kssm-search",
+                          "title":  "YouTube search: Fizik Tingkatan 4 KSSM",
+                          "provider":  "YouTube creators",
+                          "kind":  "community-video-search",
+                          "alignment":  "Search results vary; verify creator, accuracy, and alignment with the current textbook",
+                          "url":  "https://www.youtube.com/results?search_query=Fizik+Tingkatan+4+KSSM",
+                          "dashboardUse":  "Discover topic videos and revision explanations"
+                      },
+                      {
+                          "id":  "openstax-college-physics-2e",
+                          "title":  "College Physics 2e",
+                          "provider":  "OpenStax, Rice University",
+                          "kind":  "open-textbook",
+                          "alignment":  "College-level supplement; not a KSSM Form 4 textbook",
+                          "license":  "CC BY-NC-SA 4.0; attribution required, non-commercial reuse, share adaptations alike",
+                          "url":  "https://openstax.org/books/college-physics-2e/pages/index",
+                          "pdfUrl":  "https://assets.openstax.org/oscms-prodcms/media/documents/College_Physics_2e-WEB.pdf",
+                          "localPath":  "College_Physics_2e-WEB.pdf",
+                          "pdfSizeBytes":  280400364,
+                          "dashboardUse":  "Link selected explanations and examples; the PDF is large"
+                      }
+                  ]
+}
