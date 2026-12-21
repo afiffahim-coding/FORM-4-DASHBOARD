@@ -79,6 +79,10 @@
       if (!moved) setZoom(zoom + 25);
       moved = false;
     };
+    image.addEventListener('contextmenu', event => {
+      event.preventDefault();
+      setZoom(zoom - 25);
+    });
     setZoom(bookActive ? zoom : 100);
   }
 

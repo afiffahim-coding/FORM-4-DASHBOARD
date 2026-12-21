@@ -77,7 +77,7 @@ The Bahasa Melayu workspace contains five study areas adapted from the local res
 
 ## Textbook zoom
 
-Textbook pages provide zoom in, zoom out, click-to-enlarge and reset controls. The magnified page scrolls within its reader, and the zoom level is retained when turning pages. Mouse users can drag the page to pan in either direction.
+Textbook pages provide zoom in, zoom out, click-to-enlarge and reset controls. A right-click on the page zooms out. The magnified page scrolls within its reader, and the zoom level is retained when turning pages. Mouse users can drag the page to pan in either direction.
 
 ## Current structure
 
