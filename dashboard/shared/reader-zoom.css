@@ -1,0 +1,5 @@
+.reader-zoom-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.reader-zoom-controls output { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
+.reader-zoom-paper { max-height: 75vh; overflow: auto; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.content .reader-zoom-paper img, .content .maths-paper.reader-zoom-paper img { display: block; width: var(--reader-width, 100%); max-width: none; max-height: none; height: auto; margin: 0 auto; cursor: zoom-in; }
+.reader-zoom-paper:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

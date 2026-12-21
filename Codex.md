@@ -30,7 +30,7 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 
 - In **Galeri**, the student can drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
 - With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
-- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Add Maths, Physics, Sains Komputer, and Pendidikan Islam appear as illustrated books. Bahasa Melayu remains in the directory with its material availability marked.
+- **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Add Maths, Physics, Sains Komputer, and Pendidikan Islam appear as illustrated books. Bahasa Melayu is also available as an illustrated book.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
 
 ## Learning features to retain or build
@@ -70,6 +70,14 @@ The [Add Maths workspace](index.html#Add%20Maths) follows the ten chapters in th
 ## Pendidikan Islam materials
 
 The [Pendidikan Islam workspace](index.html#Pendidikan%20Islam) follows 25 lessons in six fields from the supplied BM/Jawi Form 4 textbook. The lesson pages are the primary source. Short Malay study prompts, flashcards and checks help students navigate and recall the content. The reader offers all 224 physical PDF pages, opening at each lesson. The original PDF and supplemental catalogue stay in `Pendidikan Islam/`. The supplemental resources are available under Nota.
+
+## Bahasa Melayu materials
+
+The Bahasa Melayu workspace contains five study areas adapted from the local resource guide, with notes, flashcards and practice. The complete guide and its source links are accessible from Nota. The book reader shows an empty state until a textbook is supplied.
+
+## Textbook zoom
+
+Textbook pages provide zoom in, zoom out, click-to-enlarge and reset controls. The magnified page scrolls within its reader, and the zoom level is retained when turning pages.
 
 ## Current structure
 
