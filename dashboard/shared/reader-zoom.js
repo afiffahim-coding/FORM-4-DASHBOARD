@@ -25,7 +25,7 @@
     paper.classList.add('reader-zoom-paper');
     paper.tabIndex = 0;
     paper.setAttribute('role', 'region');
-    paper.setAttribute('aria-label', 'Halaman buku teks. Tatal untuk melihat bahagian yang dibesarkan.');
+    paper.setAttribute('aria-label', 'Halaman buku teks. Seret dengan tetikus atau tatal untuk melihat bahagian yang dibesarkan.');
 
     const controls = document.createElement('div');
     controls.className = 'reader-zoom-controls';
@@ -47,7 +47,38 @@
       if (action === 'out') setZoom(zoom - 25);
       if (action === 'reset') setZoom(100);
     };
-    image.onclick = () => setZoom(zoom + 25);
+    let drag = null;
+    let moved = false;
+    image.draggable = false;
+    image.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        left: paper.scrollLeft, top: paper.scrollTop };
+      moved = false;
+      image.setPointerCapture(event.pointerId);
+    });
+    image.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true;
+      paper.classList.add('is-dragging');
+      paper.scrollLeft = drag.left - dx;
+      paper.scrollTop = drag.top - dy;
+    });
+    function finishDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      drag = null;
+      paper.classList.remove('is-dragging');
+    }
+    image.addEventListener('pointerup', finishDrag);
+    image.addEventListener('pointercancel', finishDrag);
+    image.addEventListener('lostpointercapture', finishDrag);
+    image.onclick = () => {
+      if (!moved) setZoom(zoom + 25);
+      moved = false;
+    };
     setZoom(bookActive ? zoom : 100);
   }
 
