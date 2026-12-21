@@ -18,6 +18,18 @@
     });
   }
   function load(){
+    if (name === 'Pendidikan Islam') {
+      Promise.all(['chapters.js', 'resources.js', 'reader.js'].map(file => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '../pendidikan-islam/' + file;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      }))).then(() => { chapters = window.SUBJECT_DATA; render(); }).catch(() => {
+        $('#content').textContent = 'Bahan Pendidikan Islam gagal dimuatkan. Muat semula halaman untuk mencuba lagi.';
+      });
+      return;
+    }
     if (name === 'Add Maths') {
       Promise.all(['chapters.js', 'resources.js', 'reader.js'].map(file => new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -68,8 +80,9 @@
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];
     if(tab==='summary'){host.innerHTML=`<h3>Ringkasan bab</h3><div class="note"><h4>Idea utama</h4><p>${esc(c.summary||c.desc)}</p></div>${c.topics?.length?`<h4>Topik utama</h4><ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;return}
-    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;if(c.bookStart)window.MathsReader.shortcuts(host,c,'notes');if(name==='Physics')window.PhysicsReader.shortcuts(host);if(name==='Sains Komputer')window.ComputerScienceReader.shortcuts(host);if(name==='Add Maths')window.AddMathsReader.shortcuts(host);return}
+    if(tab==='notes'){let notes=c.notes||[];host.innerHTML=notes.length?`<h3>Nota mengikut topik</h3>${notes.map(n=>`<article class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></article>`).join('')}`:`<h3>Nota mengikut bab</h3><div class="note"><p>${esc(c.summary||c.desc)}</p>${c.topics?.length?`<ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;if(c.bookStart)window.MathsReader.shortcuts(host,c,'notes');if(name==='Physics')window.PhysicsReader.shortcuts(host);if(name==='Sains Komputer')window.ComputerScienceReader.shortcuts(host);if(name==='Add Maths')window.AddMathsReader.shortcuts(host);if(name==='Pendidikan Islam')window.IslamReader.shortcuts(host);return}
     if(tab==='cards'){if(!cards.length){host.innerHTML=empty('Kad imbas untuk bab ini belum ditambah.');return}const item=cards[card%cards.length];host.innerHTML=`<h3>Kad imbas</h3><p class="count">${card+1} / ${cards.length}</p><details class="note"><summary>${esc(item[0])}</summary><p>${esc(item[1])}</p></details><div class="controls"><button data-card="-1">Sebelum</button><button data-card="1">Seterusnya</button></div>`;host.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{card=(card+Number(b.dataset.card)+cards.length)%cards.length;draw()});return}
+    if(tab==='book' && name==='Pendidikan Islam'){window.IslamReader.reader(host,c);return}
     if(tab==='book' && name==='Add Maths'){window.AddMathsReader.reader(host,c);return}
     if(tab==='book' && name==='Sains Komputer'){window.ComputerScienceReader.reader(host,c);return}
     if(tab==='book' && name==='Physics'){window.PhysicsReader.reader(host,c);return}

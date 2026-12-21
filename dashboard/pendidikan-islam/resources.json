@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pendidikan Islam",
+  "country": "Malaysia",
+  "curriculum": "KSSM",
+  "level": "Form 4",
+  "checkedAt": "2026-12-21",
+  "notes": [
+    "Use the school-assigned textbook and teacher guidance as the primary reference.",
+    "The KPM textbook is copyrighted; use an authorized school or DELIMa copy.",
+    "KPM/DELIMa materials may require a school account; specific content availability can vary.",
+    "Online translations and explanations may differ; follow the textbook and teacher-prescribed references for coursework and assessments."
+  ],
+  "resources": [
+    {
+      "id": "delima",
+      "title": "DELIMa learning platform",
+      "provider": "Ministry of Education Malaysia",
+      "kind": "official-textbook-and-learning-access",
+      "alignment": "KPM school access; account may be required",
+      "url": "https://delima.moe-dl.edu.my/",
+      "dashboardUse": "Find assigned digital textbooks and school learning materials"
+    },
+    {
+      "id": "delima-account-guide",
+      "title": "DELIMa user ID guide",
+      "provider": "Ministry of Education Malaysia",
+      "kind": "official-guide",
+      "alignment": "Official platform information",
+      "url": "https://www.moe.gov.my/lima-jenis-id-dalam-delima",
+      "dashboardUse": "Explain student sign-in and platform access"
+    },
+    {
+      "id": "sumberku",
+      "title": "SumberKU",
+      "provider": "Ministry of Education Malaysia",
+      "kind": "official-learning-resource-portal",
+      "alignment": "Browse official support materials for Form 4 Pendidikan Islam",
+      "url": "https://sumberku.moe-dl.edu.my/",
+      "dashboardUse": "Find KPM learning-resource and curriculum-support materials"
+    },
+    {
+      "id": "bpk-repository",
+      "title": "BPK Curriculum Repository",
+      "provider": "Bahagian Pembangunan Kurikulum, Ministry of Education Malaysia",
+      "kind": "official-curriculum-repository",
+      "alignment": "Official curriculum and support documents; use repository navigation to locate current subject materials",
+      "url": "https://repositori.bpk.moe-dl.edu.my/utama",
+      "dashboardUse": "Link to official curriculum and support documents"
+    },
+    {
+      "id": "bpk",
+      "title": "Bahagian Pembangunan Kurikulum",
+      "provider": "Ministry of Education Malaysia",
+      "kind": "official-curriculum-updates",
+      "alignment": "Official curriculum division information and announcements",
+      "url": "https://bpk.moe.gov.my/",
+      "dashboardUse": "Check curriculum announcements and current syllabus information"
+    },
+    {
+      "id": "kpm",
+      "title": "Ministry of Education Malaysia",
+      "provider": "Ministry of Education Malaysia",
+      "kind": "official-updates",
+      "alignment": "Official education and curriculum announcements",
+      "url": "https://www.moe.gov.my/",
+      "dashboardUse": "Check for current education and curriculum updates"
+    },
+    {
+      "id": "pandai",
+      "title": "Pandai",
+      "provider": "Pandai",
+      "kind": "malaysia-school-revision",
+      "alignment": "Malaysian school learning platform; confirm current Form 4 Pendidikan Islam coverage and access requirements",
+      "url": "https://my.pandai.org/my/",
+      "dashboardUse": "Find notes, quizzes and topical or exam practice"
+    },
+    {
+      "id": "quran-com",
+      "title": "Quran.com",
+      "provider": "Quran.com",
+      "kind": "quran-text-and-translation",
+      "alignment": "Supplementary Quran reading and study reference; translations and commentary may differ from class materials",
+      "url": "https://quran.com/",
+      "dashboardUse": "Read and listen to Quran text and compare supplementary translations"
+    },
+    {
+      "id": "sunnah-com",
+      "title": "Sunnah.com",
+      "provider": "Sunnah.com",
+      "kind": "hadith-reference",
+      "alignment": "Supplementary searchable hadith collections; verify the textbook's specified source and wording",
+      "url": "https://sunnah.com/",
+      "dashboardUse": "Search hadith collections as a supplementary reference"
+    },
+    {
+      "id": "youtube-pendidikan-islam-kssm-search",
+      "title": "YouTube search: Pendidikan Islam Tingkatan 4 KSSM",
+      "provider": "YouTube creators",
+      "kind": "community-video-search",
+      "alignment": "Search results vary; verify creator, accuracy, and alignment with the current textbook",
+      "url": "https://www.youtube.com/results?search_query=Pendidikan+Islam+Tingkatan+4+KSSM",
+      "dashboardUse": "Discover topic videos and revision explanations"
+    }
+  ]
+}
