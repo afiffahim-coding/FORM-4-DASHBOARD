@@ -45,7 +45,7 @@
     .open { display:inline-flex; align-items:center; text-decoration:none; background:#e5d2a7; border:0; color:#172726; font-weight:700; }
     @media(max-width:600px) { .shell{padding:18px 16px 40px}.stage{min-height:350px;height:94vw}.intro{margin-top:25px}.satellite{width:122px;height:116px}.orbit-label{font-size:16px} }
     .eye-intro { position:fixed; inset:0; z-index:20; background:#000; display:grid; place-items:center; overflow:hidden; }
-    .eye-intro img { width:100%; height:100%; object-fit:cover; position:absolute; animation:eye-journey 3.2s cubic-bezier(.45,0,.8,1) forwards; }
+    .eye-intro img { width:100%; height:100%; object-fit:cover; object-position:center 46%; transform-origin:50% 46%; position:absolute; animation:eye-journey 3.2s cubic-bezier(.45,0,.8,1) forwards; }
     .eye-intro:after { content:""; position:absolute; inset:0; background:#000; opacity:0; animation:eye-dark 3.2s ease-in forwards; pointer-events:none; }
     .eye-intro button { position:absolute; z-index:2; bottom:25px; right:25px; background:#0009; color:white; border:1px solid #ffffff88; border-radius:99px; padding:10px 16px; cursor:pointer; }
     @keyframes eye-journey { 0%,15% { transform:scale(1); } 100% { transform:scale(9); } }
