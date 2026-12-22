@@ -5,6 +5,7 @@
   const tabs = [['summary','Ringkasan'],['notes','Nota'],['cards','Kad imbas'],['quiz','Kuiz'],['book','Buku teks'],['practice','Betul atau salah'],['fill','Isi tempat kosong'],['tips','Petua'],['faq','Soalan lazim']];
   const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let chapters=[], current=0, tab='summary', card=0, question=0, page=1;
+  let bookMode='cards', bookCard=0, bookQuestion=0, bookChoice=null;
   document.body.dataset.subject=name.toLowerCase(); $('#subject').textContent=name; document.title=name+' · Form 4';
   if(legacy[name]){const a=$('#legacy');a.hidden=false;a.href=legacy[name]}
   const primaryTabs = tabs.slice(0, 5);
@@ -20,14 +21,57 @@
   }
   new ResizeObserver(updateToolArrows).observe($('#tools'));
   toolList.addEventListener('scroll', updateToolArrows, { passive: true });
-  $('#book-shortcuts').onclick = event => {
-    const button = event.target.closest('[data-book-tab]');
-    if (button) $('#tools [data-tab="' + button.dataset.bookTab + '"]').click();
-  };
-  $('#book-more').onchange = event => {
-    const selected = event.target.value;
-    if (selected) $('#tools [data-tab="' + selected + '"]').click();
-    event.target.value = '';
+  function renderBookStudy() {
+    const chapter = chapters[current];
+    const panel = $('#book-study');
+    panel.hidden = tab !== 'book' || !chapter;
+    if (panel.hidden) return;
+    panel.querySelectorAll('[data-book-mode]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.bookMode === bookMode));
+    });
+    const content = $('#book-study-content');
+    const cards = chapter.cards || [];
+    const questions = chapter.quiz || [];
+    if (bookMode === 'summary') {
+      content.innerHTML = `<h4>Idea utama</h4><p>${esc(chapter.summary || chapter.desc)}</p>${chapter.tip ? `<div class="book-study-tip"><strong>Petua belajar</strong><p>${esc(chapter.tip)}</p></div>` : ''}`;
+    } else if (bookMode === 'notes') {
+      const notes = chapter.notes || [];
+      content.innerHTML = notes.length ? notes.map(note => `<article class="book-study-note"><h4>${esc(note[0])}</h4><p>${esc(note[1])}</p></article>`).join('') : `<p>${esc(chapter.summary || chapter.desc)}</p>`;
+    } else if (bookMode === 'cards') {
+      if (!cards.length) { content.innerHTML = empty('Kad imbas untuk bab ini belum ditambah.'); return; }
+      bookCard %= cards.length;
+      const item = cards[bookCard];
+      content.innerHTML = `<p class="book-study-count">Kad ${bookCard + 1} / ${cards.length}</p><details class="book-study-card"><summary>${esc(item[0])}</summary><p>${esc(item[1])}</p></details><div class="book-study-actions"><button type="button" data-book-card="-1">← Sebelum</button><button type="button" data-book-card="1">Seterusnya →</button></div>`;
+      content.querySelectorAll('[data-book-card]').forEach(button => {
+        button.onclick = () => { bookCard = (bookCard + Number(button.dataset.bookCard) + cards.length) % cards.length; renderBookStudy(); };
+      });
+    } else {
+      if (!questions.length) { content.innerHTML = empty('Soalan untuk bab ini belum ditambah.'); return; }
+      bookQuestion %= questions.length;
+      const item = questions[bookQuestion];
+      const correct = Number(item[2]);
+      content.innerHTML = `<p class="book-study-count">Soalan ${bookQuestion + 1} / ${questions.length}</p><h4>${esc(item[0])}</h4><div class="book-study-choices">${item[1].map((option,i)=>`<button type="button" data-book-choice="${i}" aria-pressed="${bookChoice === i}">${esc(option)}</button>`).join('')}</div><div class="book-study-feedback" role="status"></div><div class="book-study-actions"><button type="button" data-book-next>Soalan seterusnya →</button></div>`;
+      const feedback = content.querySelector('.book-study-feedback');
+      function showFeedback() {
+        if (bookChoice === null) return;
+        feedback.innerHTML = `<strong>${bookChoice === correct ? 'Betul' : 'Semak jawapan anda'}</strong><p>Jawapan contoh: ${esc(item[1][correct])}. ${esc(item[3] || '')}</p>`;
+      }
+      content.querySelectorAll('[data-book-choice]').forEach(button => {
+        button.onclick = () => {
+          bookChoice = Number(button.dataset.bookChoice);
+          content.querySelectorAll('[data-book-choice]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+          showFeedback();
+        };
+      });
+      content.querySelector('[data-book-next]').onclick = () => { bookQuestion = (bookQuestion + 1) % questions.length; bookChoice = null; renderBookStudy(); };
+      showFeedback();
+    }
+  }
+  $('#book-study').onclick = event => {
+    const button = event.target.closest('[data-book-mode]');
+    if (!button) return;
+    bookMode = button.dataset.bookMode;
+    renderBookStudy();
   };
   function loadMathsFile(file) {
     return new Promise((resolve, reject) => {
@@ -105,7 +149,7 @@
       return;
     }
     if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),cards:x.terms.map(y=>[y.term,y.meaning]),quiz:x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
-  function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const extra=extraTabs.find(([key])=>key===tab);const more=$('#more-tools');more.textContent=extra?'Lagi · '+extra[1]+' ▾':'Lagi ▾';more.classList.toggle('active',Boolean(extra));$('#book-shortcuts').hidden=tab!=='book';draw();updateToolArrows()}
+  function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const extra=extraTabs.find(([key])=>key===tab);const more=$('#more-tools');more.textContent=extra?'Lagi · '+extra[1]+' ▾':'Lagi ▾';more.classList.toggle('active',Boolean(extra));draw();renderBookStudy();updateToolArrows()}
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];
     if(tab==='summary'){host.innerHTML=`<h3>Ringkasan bab</h3><div class="note summary-card"><h4>Idea utama</h4><p>${esc(c.summary||c.desc)}</p>${c.tip?`<div class="summary-tip"><strong>Petua belajar</strong><p>${esc(c.tip)}</p></div>`:''}<div class="summary-actions"><button type="button" data-open-tab="cards">Kad imbas →</button><button type="button" data-open-tab="quiz">Kuiz →</button><button type="button" data-open-tab="book">Buku teks →</button></div></div>${c.topics?.length?`<div class="note topic-card"><h4>Topik dalam bab ini</h4><ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}`;host.querySelectorAll('[data-open-tab]').forEach(button=>button.onclick=()=>$('#tools [data-tab="'+button.dataset.openTab+'"]').click());return}
@@ -172,5 +216,5 @@
     host.querySelector('#next').onclick = () => { question = (question + 1) % bank.length; draw(); };
     if (c.bookStart && tab === 'quiz') window.MathsReader.shortcuts(host,c,'quiz');
   }
-  $('#chapters').onclick=e=>{let b=e.target.closest('[data-chapter]');if(!b)return;current=+b.dataset.chapter;card=question=0;page=chapters[current]?.print?.[0]||1;render();$('#chapters [aria-current]').focus({preventScroll:true})};$('#tools').onclick=e=>{const arrow=e.target.closest('[data-direction]');if(arrow){toolList.scrollBy({left:Number(arrow.dataset.direction)*Math.max(120,toolList.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}const more=e.target.closest('#more-tools');if(more){const panel=$('#extra-tools');panel.hidden=!panel.hidden;more.setAttribute('aria-expanded',String(!panel.hidden));return}let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;question=card=0;$('#extra-tools').hidden=true;$('#more-tools').setAttribute('aria-expanded','false');render();if(extraTabs.some(([key])=>key===tab))$('#more-tools').focus({preventScroll:true})};load();
+  $('#chapters').onclick=e=>{let b=e.target.closest('[data-chapter]');if(!b)return;current=+b.dataset.chapter;card=question=bookCard=bookQuestion=0;bookChoice=null;page=chapters[current]?.print?.[0]||1;render();$('#chapters [aria-current]').focus({preventScroll:true})};$('#tools').onclick=e=>{const arrow=e.target.closest('[data-direction]');if(arrow){toolList.scrollBy({left:Number(arrow.dataset.direction)*Math.max(120,toolList.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}const more=e.target.closest('#more-tools');if(more){const panel=$('#extra-tools');panel.hidden=!panel.hidden;more.setAttribute('aria-expanded',String(!panel.hidden));return}let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;question=card=0;$('#extra-tools').hidden=true;$('#more-tools').setAttribute('aria-expanded','false');render();if(extraTabs.some(([key])=>key===tab))$('#more-tools').focus({preventScroll:true})};load();
 })();
