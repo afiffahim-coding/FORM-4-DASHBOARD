@@ -5,12 +5,12 @@
 .gallery-switch button:active,.hall-actions button:active,.hall-actions a:active { filter:brightness(.87); }
 .gallery-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 16px; }
 .gallery-heading h1 {font-size:clamp(30px,3.5vw,53px);}
-.hall { position:relative; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; border:1px solid #62565b; border-radius:18px; background:#242431; }
+.hall { position:relative; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; border:1px solid #8d806c; border-radius:18px; background:#202621; box-shadow:0 28px 65px #0008, 0 1px 0 #e0cda733 inset; }
 .hall-stage { position:relative; height:clamp(310px,43vw,535px); min-width:0; background:#282633; touch-action:pan-y; }
 .hall-stage canvas { display:block; width:100%; height:100%; cursor:grab; }
 .hall-stage canvas:active {cursor:grabbing;}
 .hall-foot { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px;
-  padding:16px clamp(14px,2.6vw,40px); border-top:1px solid #74605c; background:#302b34; color:#f9efe2; }
+  padding:16px clamp(14px,2.6vw,40px); border-top:1px solid #8a806c; background:linear-gradient(110deg,#202a26,#282a23); color:#f9efe2; }
 .hall-foot h2 { font:500 clamp(25px,3.5vw,43px)/1.1 Georgia,serif; margin:3px 0 0; }
 #hall-info {color:#dfc3a6; font-size:13px;}
 .hall-actions {display:flex; align-items:center; gap:7px;}
