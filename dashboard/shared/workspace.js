@@ -9,7 +9,26 @@
   if(legacy[name]){const a=$('#legacy');a.hidden=false;a.href=legacy[name]}
   const primaryTabs = tabs.slice(0, 5);
   const extraTabs = tabs.slice(5);
-  $('#tools').innerHTML = `<div class="primary-tools"><div class="primary-tool-list">${primaryTabs.map(([key,label])=>`<button type="button" data-tab="${key}">${label}</button>`).join('')}</div><button type="button" id="more-tools" aria-expanded="false" aria-controls="extra-tools">Lagi ▾</button></div><div class="extra-tools" id="extra-tools" hidden>${extraTabs.map(([key,label])=>`<button type="button" data-tab="${key}">${label}</button>`).join('')}</div>`;
+  $('#tools').innerHTML = `<div class="primary-tools"><button type="button" class="tool-arrow" data-direction="-1" aria-label="Pilihan sebelumnya" hidden>‹</button><div class="primary-tool-list">${primaryTabs.map(([key,label])=>`<button type="button" data-tab="${key}">${label}</button>`).join('')}</div><button type="button" class="tool-arrow" data-direction="1" aria-label="Pilihan seterusnya" hidden>›</button><button type="button" id="more-tools" aria-expanded="false" aria-controls="extra-tools">Lagi ▾</button></div><div class="extra-tools" id="extra-tools" hidden>${extraTabs.map(([key,label])=>`<button type="button" data-tab="${key}">${label}</button>`).join('')}</div>`;
+  const toolList = $('.primary-tool-list');
+  const toolArrows = [...document.querySelectorAll('.tool-arrow')];
+  function updateToolArrows() {
+    const overflow = toolList.scrollWidth > toolList.clientWidth + 1;
+    for (const arrow of toolArrows) arrow.hidden = !overflow;
+    toolArrows[0].disabled = toolList.scrollLeft < 1;
+    toolArrows[1].disabled = toolList.scrollLeft + toolList.clientWidth >= toolList.scrollWidth - 1;
+  }
+  new ResizeObserver(updateToolArrows).observe($('#tools'));
+  toolList.addEventListener('scroll', updateToolArrows, { passive: true });
+  $('#book-shortcuts').onclick = event => {
+    const button = event.target.closest('[data-book-tab]');
+    if (button) $('#tools [data-tab="' + button.dataset.bookTab + '"]').click();
+  };
+  $('#book-more').onchange = event => {
+    const selected = event.target.value;
+    if (selected) $('#tools [data-tab="' + selected + '"]').click();
+    event.target.value = '';
+  };
   function loadMathsFile(file) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -86,7 +105,7 @@
       return;
     }
     if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),cards:x.terms.map(y=>[y.term,y.meaning]),quiz:x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
-  function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const extra=extraTabs.find(([key])=>key===tab);const more=$('#more-tools');more.textContent=extra?'Lagi · '+extra[1]+' ▾':'Lagi ▾';more.classList.toggle('active',Boolean(extra));draw()}
+  function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const extra=extraTabs.find(([key])=>key===tab);const more=$('#more-tools');more.textContent=extra?'Lagi · '+extra[1]+' ▾':'Lagi ▾';more.classList.toggle('active',Boolean(extra));$('#book-shortcuts').hidden=tab!=='book';draw();updateToolArrows()}
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];
     if(tab==='summary'){host.innerHTML=`<h3>Ringkasan bab</h3><div class="note summary-card"><h4>Idea utama</h4><p>${esc(c.summary||c.desc)}</p>${c.tip?`<div class="summary-tip"><strong>Petua belajar</strong><p>${esc(c.tip)}</p></div>`:''}<div class="summary-actions"><button type="button" data-open-tab="cards">Kad imbas →</button><button type="button" data-open-tab="quiz">Kuiz →</button><button type="button" data-open-tab="book">Buku teks →</button></div></div>${c.topics?.length?`<div class="note topic-card"><h4>Topik dalam bab ini</h4><ul>${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}`;host.querySelectorAll('[data-open-tab]').forEach(button=>button.onclick=()=>$('#tools [data-tab="'+button.dataset.openTab+'"]').click());return}
@@ -153,5 +172,5 @@
     host.querySelector('#next').onclick = () => { question = (question + 1) % bank.length; draw(); };
     if (c.bookStart && tab === 'quiz') window.MathsReader.shortcuts(host,c,'quiz');
   }
-  $('#chapters').onclick=e=>{let b=e.target.closest('[data-chapter]');if(!b)return;current=+b.dataset.chapter;card=question=0;page=chapters[current]?.print?.[0]||1;render();$('#chapters [aria-current]').focus({preventScroll:true})};$('#tools').onclick=e=>{const more=e.target.closest('#more-tools');if(more){const panel=$('#extra-tools');panel.hidden=!panel.hidden;more.setAttribute('aria-expanded',String(!panel.hidden));return}let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;question=card=0;$('#extra-tools').hidden=true;$('#more-tools').setAttribute('aria-expanded','false');render();if(extraTabs.some(([key])=>key===tab))$('#more-tools').focus({preventScroll:true})};load();
+  $('#chapters').onclick=e=>{let b=e.target.closest('[data-chapter]');if(!b)return;current=+b.dataset.chapter;card=question=0;page=chapters[current]?.print?.[0]||1;render();$('#chapters [aria-current]').focus({preventScroll:true})};$('#tools').onclick=e=>{const arrow=e.target.closest('[data-direction]');if(arrow){toolList.scrollBy({left:Number(arrow.dataset.direction)*Math.max(120,toolList.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}const more=e.target.closest('#more-tools');if(more){const panel=$('#extra-tools');panel.hidden=!panel.hidden;more.setAttribute('aria-expanded',String(!panel.hidden));return}let b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;question=card=0;$('#extra-tools').hidden=true;$('#more-tools').setAttribute('aria-expanded','false');render();if(extraTabs.some(([key])=>key===tab))$('#more-tools').focus({preventScroll:true})};load();
 })();

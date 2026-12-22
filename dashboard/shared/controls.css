@@ -153,8 +153,12 @@ body[data-subject] #chapters button span {
 #tools { display: block; overflow: visible; margin: 0; padding: 0 20px; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; }
 .primary-tools, .extra-tools { display: flex; align-items: stretch; gap: 4px; }
 .primary-tools { min-width: 0; }
-.primary-tool-list { display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.primary-tool-list { display: flex; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.primary-tool-list::-webkit-scrollbar { display: none; }
 .primary-tools button { flex: 0 0 auto; white-space: nowrap; }
+.primary-tools .tool-arrow { width: 36px; padding: 4px; font-size: 22px; }
+.primary-tools .tool-arrow[hidden] { display: none; }
+.primary-tools .tool-arrow:disabled { opacity: .35; cursor: default; }
 #more-tools { align-self: flex-start; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 .extra-tools { flex-wrap: wrap; padding: 6px 0 10px; border-top: 1px solid var(--line); }
 .extra-tools[hidden] { display: none; }
@@ -167,6 +171,11 @@ body[data-subject] #tools button.active { background: transparent; color: var(--
 .content .summary-actions button { border-radius: 999px; font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; }
 .topic-card ul { padding-left: 20px; margin-bottom: 0; }
 .topic-card li + li { margin-top: 5px; }
+#book-shortcuts { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -8px 22px #0003; }
+#book-shortcuts[hidden] { display: none; }
+#book-shortcuts button, #book-shortcuts select { min-height: 40px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 14px/1.3 "Segoe UI", sans-serif; cursor: pointer; }
+#book-shortcuts button:hover, #book-shortcuts select:hover { border-color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 750px) {
   #tools { padding: 0 10px; }
 }
