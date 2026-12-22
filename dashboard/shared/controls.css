@@ -53,7 +53,7 @@ body[data-subject] { font-family: "Changa One", sans-serif; font-weight: 400; }
 #motion-control[data-paused="true"]::before { content: '▷'; }
 .legacy-row a { min-height: 44px; padding-inline: 8px; text-underline-offset: 3px; }
 .chapters,.workspace { border-radius: 16px; border: 1px solid var(--line); }
-.chapters { position: static; max-height: none; overflow: visible; padding: 14px; }
+.chapters { padding: 14px; }
 .sidebar-head { margin-bottom: 10px; padding-inline: 2px; }
 #chapters { gap: 6px; padding: 4px; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
 #chapters button {
@@ -153,9 +153,9 @@ body[data-subject] #chapters button span {
 #tools { display: block; overflow: visible; margin: 0; padding: 0 20px; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; }
 .primary-tools, .extra-tools { display: flex; align-items: stretch; gap: 4px; }
 .primary-tools { min-width: 0; }
-.primary-tool-list { display: flex; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.primary-tool-list { display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
 .primary-tools button { flex: 0 0 auto; white-space: nowrap; }
-#more-tools { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+#more-tools { align-self: flex-start; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 .extra-tools { flex-wrap: wrap; padding: 6px 0 10px; border-top: 1px solid var(--line); }
 .extra-tools[hidden] { display: none; }
 #tools button { border-radius: 0; border: 0; border-bottom: 3px solid transparent; min-height: 48px; background: transparent; color: var(--muted); box-shadow: none; }
@@ -169,5 +169,4 @@ body[data-subject] #tools button.active { background: transparent; color: var(--
 .topic-card li + li { margin-top: 5px; }
 @media (max-width: 750px) {
   #tools { padding: 0 10px; }
-  .primary-tool-list { scroll-padding: 10px; }
 }
