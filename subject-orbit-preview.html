@@ -8,7 +8,7 @@
   <script src="dashboard/shared/subject-art.js" defer></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #101b25; color: #f6f0e5; font: 16px/1.5 "Segoe UI", sans-serif; }
+    body { margin: 0; min-height: 100vh; background: #000; color: #f6f0e5; font: 16px/1.5 "Segoe UI", sans-serif; }
     a { color: inherit; }
     .shell { max-width: 1500px; margin: auto; padding: 24px clamp(20px,4vw,60px) 48px; }
     header { display:flex; justify-content:space-between; align-items:center; gap:15px; }
@@ -19,15 +19,12 @@
     h1 { font: 500 clamp(36px,5vw,68px)/1.05 Georgia,serif; margin:8px 0; }
     .intro small { color:#c4d3d5; font-size:14px; }
     .stage { height: min(66vw, 610px); min-height:420px; position:relative; display:grid; place-items:center; overflow:hidden; perspective: 1050px; }
-    .stage:before { content:""; position:absolute; width:min(66vw,570px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#53777a42,transparent 68%); }
-    .orbit { position:relative; width:1px; height:1px; transform-style:preserve-3d; animation: spin 42s linear infinite; }
-    .stage:hover .orbit, .stage:focus-within .orbit, .orbit.paused { animation-play-state:paused; }
-    @keyframes spin { to { transform: rotateY(360deg); } }
-    .satellite { position:absolute; width:clamp(125px,15vw,205px); height:clamp(115px,13vw,178px); left:0; top:0; transform-style:preserve-3d; backface-visibility:hidden; border:1px solid #ffffff55; border-radius:14px; padding:0; color:var(--ink); background:var(--bg); overflow:hidden; cursor:pointer; box-shadow:0 14px 28px #0008; transition:filter .2s,border-color .2s; }
+    .orbit { position:relative; width:1px; height:1px; transform-style:preserve-3d; }
+    .satellite { position:absolute; width:clamp(125px,15vw,205px); height:clamp(115px,13vw,178px); left:0; top:0; transform-style:preserve-3d; border:1px solid #ffffff55; border-radius:14px; padding:0; color:var(--ink); background:var(--bg); overflow:hidden; cursor:pointer; box-shadow:0 14px 28px #0008; transition:filter .2s,border-color .2s; }
     .satellite:hover,.satellite:focus-visible { filter:brightness(1.2); border-color:#ffe9bb; outline:3px solid #ffe9bb; outline-offset:3px; }
     .satellite canvas { display:block; width:100%; height:68%; object-fit:cover; }
     .satellite strong { display:block; padding:7px 10px; font:600 clamp(13px,1.3vw,17px) Georgia,serif; text-align:left; }
-    .orbit-label { position:absolute; z-index:-1; font:italic 20px Georgia,serif; color:#e7ddc5; pointer-events:none; text-align:center; }
+    .orbit-label { position:absolute; z-index:1; font:500 clamp(25px,4vw,52px) Georgia,serif; color:#f8f4ed; pointer-events:none; text-align:center; text-shadow:0 3px 15px #000; }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
     button, .open { font:inherit; }
     .pause, .open, .close { border:1px solid #a6bcb7; border-radius:999px; background:#243c40; color:#f9f4e8; padding:10px 18px; min-height:44px; cursor:pointer; }
@@ -47,15 +44,22 @@
     .detail p { color:#d5dfd6; }
     .open { display:inline-flex; align-items:center; text-decoration:none; background:#e5d2a7; border:0; color:#172726; font-weight:700; }
     @media(max-width:600px) { .shell{padding:18px 16px 40px}.stage{min-height:350px;height:94vw}.intro{margin-top:25px}.satellite{width:122px;height:116px}.orbit-label{font-size:16px} }
-    @media(prefers-reduced-motion:reduce) { .orbit { animation:none; } .satellite { transition:none; } }
+    .eye-intro { position:fixed; inset:0; z-index:20; background:#000; display:grid; place-items:center; overflow:hidden; }
+    .eye-intro img { width:100%; height:100%; object-fit:cover; position:absolute; animation:eye-journey 3.2s cubic-bezier(.45,0,.8,1) forwards; }
+    .eye-intro:after { content:""; position:absolute; inset:0; background:#000; opacity:0; animation:eye-dark 3.2s ease-in forwards; pointer-events:none; }
+    .eye-intro button { position:absolute; z-index:2; bottom:25px; right:25px; background:#0009; color:white; border:1px solid #ffffff88; border-radius:99px; padding:10px 16px; cursor:pointer; }
+    @keyframes eye-journey { 0%,15% { transform:scale(1); } 100% { transform:scale(9); } }
+    @keyframes eye-dark { 0%,65% { opacity:0; } 100% { opacity:1; } }
+    @media(prefers-reduced-motion:reduce) { .satellite { transition:none; } .eye-intro { display:none; } }
   </style>
 </head>
 <body>
+<div class="eye-intro" id="eye-intro" aria-label="Animasi pembukaan"><img src="dashboard/shared/orbit-eye.png" alt=""><button type="button" id="skip-intro">Langkau animasi</button></div>
 <main class="shell">
   <header><a href="index.html" class="brand">Form Four</a><a class="home" href="index.html">Kembali ke dashboard ↗</a></header>
   <section aria-labelledby="title">
-    <div class="intro"><p>TINGKATAN 4 · KSSM</p><h1 id="title">Ruang untuk meneroka</h1><small>Pilih satu subjek untuk mula belajar.</small></div>
-    <div class="stage" aria-label="Subjek dalam orbit"><div class="orbit" id="orbit"></div><div class="orbit-label" aria-hidden="true">Setiap subjek,<br>sebuah perjalanan.</div></div>
+    <div class="intro"><p>TINGKATAN 4 · KSSM</p><h1 id="title">Teroka dunia ilmu</h1><small>Pilih satu subjek untuk mula belajar.</small></div>
+    <div class="stage" aria-label="Subjek dalam orbit"><div class="orbit" id="orbit"></div><div class="orbit-label" aria-hidden="true">Pilih dunia anda</div></div>
     <div class="actions"><button class="pause" type="button" id="pause">Jeda gerakan</button></div>
   </section>
   <nav class="directory" aria-label="Semua subjek"><h2>Semua subjek</h2><div class="links" id="links"></div></nav>
@@ -72,6 +76,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const links = document.querySelector('#links');
   const dialog = document.querySelector('#detail');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const intro = document.querySelector('#eye-intro');
+  const skipIntro = document.querySelector('#skip-intro');
+  function finishIntro() { intro.hidden = true; intro.style.display = 'none'; }
+  skipIntro.onclick = finishIntro;
+  if (reduced.matches) finishIntro();
+  else setTimeout(finishIntro, 3200);
   const pause = document.querySelector('#pause');
   let manuallyPaused = reduced.matches;
   function syncPause() {
@@ -98,9 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.type = 'button';
     button.style.setProperty('--bg', subject[1]);
     button.style.setProperty('--ink', subject[2]);
-    const angle = i * 360 / subjects.length;
-    const row = (i % 3 - 1) * 125;
-    button.style.transform = 'translate(-50%,-50%) rotateY(' + angle + 'deg) translateY(' + row + 'px) translateZ(var(--radius))';
+    button.dataset.index = i;
     const canvas = document.createElement('canvas');
     canvas.width = 560; canvas.height = 312;
     const title = document.createElement('strong'); title.textContent = subject[0];
@@ -113,12 +121,31 @@ document.addEventListener('DOMContentLoaded', () => {
     link.textContent = subject[0];
     links.append(link);
   });
-  function sizeOrbit() {
-    const width = document.querySelector('.stage').clientWidth;
-    orbit.style.setProperty('--radius', Math.min(300, Math.max(125, width * .34)) + 'px');
+  let phase = 0;
+  let last = 0;
+  let hovering = false;
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('pointerenter', () => { hovering = true; });
+  stage.addEventListener('pointerleave', () => { hovering = false; });
+  function animate(now) {
+    const elapsed = last ? Math.min(now - last, 50) : 0;
+    last = now;
+    if (!manuallyPaused && !dialog.open && !hovering && !stage.contains(document.activeElement)) phase += elapsed * .00013;
+    const rx = Math.min(330, stage.clientWidth * .37);
+    const ry = Math.min(230, stage.clientHeight * .38);
+    orbit.querySelectorAll('.satellite').forEach((button, i) => {
+      const angle = phase + i * Math.PI * 2 / subjects.length;
+      const depth = Math.cos(angle);
+      const x = Math.sin(angle) * rx;
+      const y = Math.sin(i * 2.4) * ry * .68 + Math.cos(angle) * ry * .18;
+      const scale = .72 + (depth + 1) * .18;
+      button.style.transform = 'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) scale(' + scale + ') rotate(' + (Math.sin(angle) * 7) + 'deg)';
+      button.style.zIndex = String(Math.round((depth + 1) * 10) + 2);
+      button.style.opacity = String(.55 + (depth + 1) * .225);
+    });
+    requestAnimationFrame(animate);
   }
-  window.addEventListener('resize', sizeOrbit);
-  sizeOrbit();
+  requestAnimationFrame(animate);
   syncPause();
 });
 </script>
