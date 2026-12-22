@@ -33,7 +33,7 @@ The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illus
 - **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Add Maths, Physics, Sains Komputer, and Pendidikan Islam appear as illustrated books. Bahasa Melayu is also available as an illustrated book.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
 
-Use Archivo Black for prominent headings and Edu VIC WA NT Hand for brief accent text. The subject rail uses distinct subject symbols and vivid colours.
+Use Archivo Black for prominent headings, Changa One for subject lesson text and controls, and Edu VIC WA NT Hand for brief accent text. The subject rail uses distinct subject symbols and vivid colours.
 
 ## Learning features to retain or build
 

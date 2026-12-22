@@ -1,6 +1,7 @@
 /* Shared interaction rules for the library and every subject. */
 @font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Edu VIC WA NT Hand"; src: url("fonts/edu-vic-hand.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Changa One"; src: url("fonts/changa-one.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 :root {
   --release: cubic-bezier(.18,.85,.28,1);
   --focus: #ffe0a3;
@@ -22,7 +23,7 @@ body :is(a, button, summary, input, select):focus-visible {
 }
 
 /* The subject's own ink and cloth colours carry through its lesson controls. */
-body[data-subject] { font-family: "Segoe UI", Arial, sans-serif; }
+body[data-subject] { font-family: "Changa One", sans-serif; font-weight: 400; }
 .subject-cover {
   border-radius: 16px;
   border: 1px solid color-mix(in srgb,var(--cover-ink) 25%,var(--cover));
@@ -125,3 +126,7 @@ body #chapters button.active {
 .cover-heading h1, .chapter-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .content h3, .sidebar-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; }
 .chapter-head p, #scene-caption { font-family: "Edu VIC WA NT Hand", cursive; font-size: 1rem; line-height: 1.5; }
+body[data-subject] :is(.course, #motion-control, #chapters button, .tools button, .content, .content button, .content input, .content select) {
+  font-family: "Changa One", sans-serif;
+}
+body[data-subject] :is(.content p, .content li, .content summary, .content button, #chapters button, .tools button) { font-weight: 400; }
