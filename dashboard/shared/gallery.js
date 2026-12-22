@@ -4,6 +4,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
   const stage = document.querySelector('#hall-stage');
   const previous = document.querySelector('#hall-prev');
   const next = document.querySelector('#hall-next');
+  const motion = document.querySelector('#hall-motion');
   const open = document.querySelector('#hall-open');
   const hint = document.querySelector('.hall-help');
   const walkHint = hint.textContent;
@@ -18,6 +19,8 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
   let visible = true;
   let inView = true;
   let focused = null;
+  let motionPaused = reduceMotion.matches;
+  let resumeAfter = 0;
   let renderer, scene, camera, frameRequest = 0;
   let fallback, drag;
   const surfaces = [];
@@ -82,6 +85,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     frameRequest = 0;
     renderer?.dispose();
     renderer = null;
+    motion.hidden = true;
     fallback = document.createElement('a');
     fallback.className = 'flat-room';
     const image = new Image();
@@ -215,8 +219,19 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
   function render(now) {
     frameRequest=0;
     if(!renderer || !visible || !inView || document.hidden) return;
+    if (reduceMotion.matches && !motion.disabled) {
+      motionPaused = true;
+      motion.disabled = true;
+      updateMotionButton();
+    }
     const elapsed=Math.min(80,now-(render.last || now-16));
     render.last=now;
+    const autoMoving = !motionPaused && !reduceMotion.matches && !focused && !drag &&
+      !stage.contains(document.activeElement) && now >= resumeAfter;
+    if (autoMoving) {
+      target.angle -= elapsed * 0.000012;
+      select(selectedAt(target.angle));
+    }
     const blend=reduceMotion.matches?1:1-Math.exp(-elapsed/230);
     let unsettled=false;
     for(const key of Object.keys(pose)){
@@ -231,7 +246,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     const directionZ=-normalX*Math.cos(pose.yaw)+normalZ*Math.sin(pose.yaw);
     camera.lookAt(camera.position.x+directionX,pose.height+pose.pitch,camera.position.z+directionZ);
     renderer.render(scene,camera);
-    if(unsettled) schedule();
+    if(unsettled || (!motionPaused && !reduceMotion.matches && !focused)) schedule();
   }
   function schedule() {
     if(renderer && visible && inView && !document.hidden && !frameRequest) frameRequest=requestAnimationFrame(render);
@@ -247,6 +262,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     return stage.clientWidth / stage.clientHeight < 1.4 ? .18 : -.12;
   }
   function walk(angle) {
+    resumeAfter = performance.now() + 4000;
     if (focused) hint.textContent = walkHint;
     focused=null;
     Object.assign(target,{angle,radius:15.2,yaw:walkingYaw(),height:2.04,pitch:-.05});
@@ -259,6 +275,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     walk(ideal + Math.round((target.angle - ideal) / period) * period);
   }
   function pick(event) {
+    resumeAfter = performance.now() + 4000;
     const rect=stage.getBoundingClientRect();
     const cursor=new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height);
     const ray=new THREE.Raycaster();ray.setFromCamera(cursor,camera);
@@ -274,6 +291,22 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     select(focused.index);schedule();
   }
 
+  function updateMotionButton() {
+    const paused = motionPaused || reduceMotion.matches;
+    motion.textContent = paused ? '▶' : 'Ⅱ';
+    const label = paused ? 'Mainkan gerakan galeri' : 'Jeda gerakan galeri';
+    motion.setAttribute('aria-label', label);
+    motion.title = label;
+    motion.setAttribute('aria-pressed', String(!paused));
+  }
+  motion.onclick = () => {
+    if (reduceMotion.matches) return;
+    motionPaused = !motionPaused;
+    updateMotionButton();
+    render.last = 0;
+    schedule();
+  };
+  updateMotionButton();
   previous.onclick=()=>step(-1);next.onclick=()=>step(1);
   stage.onkeydown=e=>{
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}
@@ -306,7 +339,14 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
   try {makeRoom();select(0);resize();} catch {useFlatGallery();}
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule();}).observe(stage);
-  document.addEventListener('visibilitychange',schedule);
-  reduceMotion.addEventListener('change',schedule);
-  return {setVisible(value){visible=value;if(value)resize();}};
+  document.addEventListener('visibilitychange',()=>{render.last=0;schedule();});
+  reduceMotion.addEventListener('change',()=>{
+    motionPaused = reduceMotion.matches;
+    motion.disabled = reduceMotion.matches;
+    updateMotionButton();
+    render.last = 0;
+    schedule();
+  });
+  motion.disabled = reduceMotion.matches;
+  return {setVisible(value){visible=value;render.last=0;if(value)resize();}};
 };

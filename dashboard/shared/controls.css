@@ -1,4 +1,6 @@
 /* Shared interaction rules for the library and every subject. */
+@font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Edu VIC WA NT Hand"; src: url("fonts/edu-vic-hand.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   --release: cubic-bezier(.18,.85,.28,1);
   --focus: #ffe0a3;
@@ -119,3 +121,7 @@ body #chapters button.active {
 @media (forced-colors:active) {
   [aria-current], [aria-pressed="true"] { outline:2px solid Highlight; }
 }
+
+.cover-heading h1, .chapter-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.content h3, .sidebar-head h2 { font-family: "Archivo Black", sans-serif; font-weight: 400; }
+.chapter-head p, #scene-caption { font-family: "Edu VIC WA NT Hand", cursive; font-size: 1rem; line-height: 1.5; }

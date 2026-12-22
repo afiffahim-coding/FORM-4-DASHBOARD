@@ -1,14 +1,14 @@
 (() => {
   const subjects = [
-    { name: 'Kimia', code: 'Ki', chapters: 8, color: '#193c58', ink: '#ffcfb0' },
-    { name: 'Sejarah', code: 'Sj', chapters: 10, color: '#653b47', ink: '#ffe2b5' },
-    { name: 'Science', code: 'Sc', chapters: 12, color: '#254b3e', ink: '#dfedb9' },
-    { name: 'Bahasa Melayu', code: 'Bm', chapters: 5, color: '#603b50', ink: '#f8d9d8' },
-    { name: 'Physics', code: 'Ph', chapters: 6, color: '#1a3552', ink: '#b7e0fa' },
-    { name: 'Maths', code: 'Ma', chapters: 10, color: '#524037', ink: '#f6d5a2' },
-    { name: 'Add Maths', code: '∫', chapters: 10, color: '#48335a', ink: '#f3d7fc' },
-    { name: 'Pendidikan Islam', code: 'Pi', chapters: 25, color: '#234239', ink: '#e5d2a4' },
-    { name: 'Sains Komputer', code: '01', chapters: 3, color: '#173939', ink: '#d5efae' }
+    { name: 'Kimia', code: '⚗︎', navColor: '#ffab96', chapters: 8, color: '#193c58', ink: '#ffcfb0' },
+    { name: 'Sejarah', code: '◷', navColor: '#f6c278', chapters: 10, color: '#653b47', ink: '#ffe2b5' },
+    { name: 'Science', code: '✳', navColor: '#a9e889', chapters: 12, color: '#254b3e', ink: '#dfedb9' },
+    { name: 'Bahasa Melayu', code: '✎', navColor: '#fca9d1', chapters: 5, color: '#603b50', ink: '#f8d9d8' },
+    { name: 'Physics', code: '∿', navColor: '#80d8fa', chapters: 6, color: '#1a3552', ink: '#b7e0fa' },
+    { name: 'Maths', code: '∑', navColor: '#ffd173', chapters: 10, color: '#524037', ink: '#f6d5a2' },
+    { name: 'Add Maths', code: '∫', navColor: '#d7a6ff', chapters: 10, color: '#48335a', ink: '#f3d7fc' },
+    { name: 'Pendidikan Islam', code: '۞', navColor: '#86e0bf', chapters: 25, color: '#234239', ink: '#e5d2a4' },
+    { name: 'Sains Komputer', code: '⌘', navColor: '#9bdffa', chapters: 3, color: '#173939', ink: '#d5efae' }
   ];
   const nav = document.querySelector('#nav');
   const shelf = document.querySelector('#books');
@@ -24,7 +24,7 @@
     link.className = kind;
     link.href = '#' + encodeURIComponent(subject.name);
     link.dataset.subject = subject.name;
-    link.style.setProperty('--swatch', subject.chapters ? subject.ink : subject.color);
+    link.style.setProperty('--swatch', subject.navColor);
     return link;
   }
 
