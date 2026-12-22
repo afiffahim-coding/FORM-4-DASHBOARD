@@ -148,3 +148,26 @@ body[data-subject] #chapters button span {
   font-size: 14px;
   font-synthesis: none;
 }
+
+/* A compact, consistent study navigator with secondary activities on demand. */
+#tools { display: block; overflow: visible; margin: 0; padding: 0 20px; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; }
+.primary-tools, .extra-tools { display: flex; align-items: stretch; gap: 4px; }
+.primary-tools { min-width: 0; }
+.primary-tool-list { display: flex; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.primary-tools button { flex: 0 0 auto; white-space: nowrap; }
+#more-tools { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.extra-tools { flex-wrap: wrap; padding: 6px 0 10px; border-top: 1px solid var(--line); }
+.extra-tools[hidden] { display: none; }
+#tools button { border-radius: 0; border: 0; border-bottom: 3px solid transparent; min-height: 48px; background: transparent; color: var(--muted); box-shadow: none; }
+body[data-subject] #tools button.active { background: transparent; color: var(--ink); border-bottom-color: var(--accent); box-shadow: none; }
+#tools button:hover { text-decoration: none; }
+.summary-card .summary-tip { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.summary-tip strong { display: block; margin-bottom: 4px; color: var(--accent); font: 600 14px/1.4 "Segoe UI", sans-serif; }
+.summary-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.content .summary-actions button { border-radius: 999px; font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; }
+.topic-card ul { padding-left: 20px; margin-bottom: 0; }
+.topic-card li + li { margin-top: 5px; }
+@media (max-width: 750px) {
+  #tools { padding: 0 10px; }
+  .primary-tool-list { scroll-padding: 10px; }
+}

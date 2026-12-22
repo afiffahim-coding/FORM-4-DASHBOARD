@@ -37,7 +37,7 @@ Use Archivo Black for prominent headings, Changa One for subject lesson text, an
 
 ## Learning features to retain or build
 
-- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then the same tools in order: Ringkasan, Nota, Kad imbas, Kuiz, Betul atau salah, Isi tempat kosong, Buku teks, Petua, Soalan lazim.
+- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then a compact study navigator. Ringkasan, Nota, Kad imbas, Kuiz and Buku teks are directly visible. Lagi reveals Betul atau salah, Isi tempat kosong, Petua and Soalan lazim. The summary includes available study tips and shortcuts to flashcards, quizzes and the textbook.
 - All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
 - Maths has dedicated true/false and fill-in questions. In the existing Kimia, Science, and Sejarah workspaces, Betul atau salah and Isi tempat kosong reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.
