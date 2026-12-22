@@ -130,3 +130,21 @@ body[data-subject] :is(.course, #motion-control, #chapters button, .tools button
   font-family: "Changa One", sans-serif;
 }
 body[data-subject] :is(.content p, .content li, .content summary, .content button, #chapters button, .tools button) { font-weight: 400; }
+
+/* Use a clear, properly weighted font for chapter and lesson labels. */
+body[data-subject] :is(.content h4, .kicker, .sidebar-head span, #chapters button, .tools button, .course, #motion-control) {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+  font-synthesis: none;
+  text-shadow: none;
+}
+body[data-subject] .content h4 { font-size: 18px; line-height: 1.35; }
+body[data-subject] .kicker, body[data-subject] .sidebar-head span { font-size: 14px; line-height: 1.4; }
+body[data-subject] #chapters button { font-size: 15px; line-height: 1.4; }
+body[data-subject] #chapters button.active, body[data-subject] #tools button.active { font-weight: 600; }
+body[data-subject] #chapters button span {
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  font-synthesis: none;
+}
