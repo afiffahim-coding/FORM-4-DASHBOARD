@@ -37,12 +37,51 @@ window.SUBJECT_DATA = [
     tip:'Pilih penanda berdasarkan hubungan idea, kemudian semak maksud ayat.'
   },
   {
-    n:5,name:'KOMSAS dan Novel',desc:'Menghubungkan tema, watak dan pengajaran dengan peristiwa.',
-    summary:'Ulang kaji teks yang ditetapkan oleh sekolah dengan memberi perhatian kepada tema, persoalan, watak, latar, nilai dan pengajaran.',
-    topics:['Tema dan persoalan','Watak dan perwatakan','Latar, nilai dan pengajaran','Bukti peristiwa'],
-    notes:[['Tema dan persoalan','Kenal pasti idea utama teks dan persoalan yang menyokongnya.'],['Watak dan perwatakan','Nyatakan sifat watak dan sokong dengan peristiwa khusus daripada teks yang dipelajari.'],['Jawapan berasaskan bukti','Nyatakan isi, kemudian jelaskan peristiwa yang relevan. Semak nama watak dan urutan peristiwa dalam teks sekolah.']],
-    cards:[['Apakah yang menyokong perwatakan?', 'Peristiwa khusus dalam teks.'],['Apakah tema?', 'Idea utama yang mendasari karya.'],['Teks novel manakah perlu digunakan?', 'Novel yang ditetapkan oleh sekolah.']],
-    quiz:[['Jawapan tentang watak perlu disokong dengan apa?', ['Peristiwa dalam teks','Tajuk sahaja','Teka-teki','Perkataan rawak'],0,'Bukti peristiwa menjelaskan sifat watak.'],['Apakah tema?', ['Idea utama karya','Nama penerbit sahaja','Bilangan halaman','Warna kulit buku'],0,'Tema ialah idea utama karya.'],['Novel manakah perlu digunakan untuk latihan sekolah?', ['Novel yang ditetapkan sekolah','Mana-mana novel tanpa semakan','Buku teks sains','Akhbar sahaja'],0,'Rujuk teks yang digunakan oleh sekolah.']],
-    tip:'Catat satu peristiwa khusus untuk setiap nilai atau sifat watak yang ingin dihuraikan.'
+    n:5,name:'KOMSAS dan Novel',desc:'Jendela Menghadap Jalan ? tema, watak dan bukti peristiwa.',
+    summary:'Novel Tingkatan 4 bagi Kedah ialah Jendela Menghadap Jalan karya Ruhaini Matdarin. Lili menghabiskan cuti di kampung datuk dan neneknya di Dungun, Terengganu, lalu berhadapan dengan pelbagai persoalan keluarga dan masyarakat.',
+    topics:['Sinopsis Jendela Menghadap Jalan','Tema dan persoalan','Watak dan perwatakan','Latar, nilai dan pengajaran','Bukti peristiwa'],
+    notes:[
+      ['Novel dan pengarang','Jendela Menghadap Jalan ialah karya Ruhaini Matdarin. Novel ini merupakan teks Tingkatan 4 yang digunakan di Kedah. Semak edisi dan arahan terkini dengan guru.'],
+      ['Sinopsis','Lili dihantar oleh ibunya untuk bercuti di rumah datuk dan neneknya di Kampung Sentosa, Dungun. Di sana dia mengenali Danel, mendengar cerita tentang perubatan tradisional dan susunan jendela, serta menyaksikan konflik yang melibatkan masyarakat kampung dan keluarga Che Jah.'],
+      ['Tema','Kecekalan seorang gadis menempuh pelbagai ujian dan rintangan. Huraikan tema dengan merujuk pengalaman Lili sepanjang berada di kampung.'],
+      ['Persoalan','Antara persoalan ialah kasih sayang dalam keluarga, masalah keganasan rumah tangga, kerjasama masyarakat dan perbezaan pandangan tentang perubatan tradisional dengan perubatan moden.'],
+      ['Watak utama: Lili','Lili ialah remaja yang tinggal bersama ibu bapanya di Kuala Lumpur. Dia menghormati permintaan ibunya untuk bercuti di kampung walaupun pada awalnya lebih ingin bersama rakan-rakannya.'],
+      ['Watak lain','Datuk Lili, Haji Abdul Rahman, ialah pengamal perubatan tradisional. Danel berkawan dengan Lili. Che Jah menghadapi masalah keganasan rumah tangga; Haziq dan Rafiq ialah anaknya.'],
+      ['Latar','Antara latar tempat utama ialah Kampung Sentosa di Dungun, Terengganu dan rumah datuk serta nenek Lili. Latar masyarakat merangkumi penduduk kampung yang mempunyai pandangan dan pengalaman yang berbeza.'],
+      ['Nilai dan pengajaran','Kasih sayang keluarga dapat dikaitkan dengan hubungan Lili dengan datuk dan neneknya. Sikap prihatin dapat dibincangkan melalui usaha membantu Che Jah. Gunakan peristiwa khusus sebagai bukti.'],
+      ['Cara menjawab','Nyatakan isi yang menjawab soalan, kemudian jelaskan watak dan peristiwa yang menyokong isi itu. Semak butiran serta urutan peristiwa dalam novel atau nota guru.']
+    ],
+    cards:[
+      ['Apakah novel Tingkatan 4 bagi Kedah?', 'Jendela Menghadap Jalan.'],
+      ['Siapakah pengarang novel ini?', 'Ruhaini Matdarin.'],
+      ['Siapakah watak utama?', 'Lili.'],
+      ['Di manakah Lili menghabiskan cutinya?', 'Di rumah datuk dan neneknya di Kampung Sentosa, Dungun, Terengganu.'],
+      ['Apakah tema novel?', 'Kecekalan seorang gadis menempuh pelbagai ujian dan rintangan.'],
+      ['Siapakah sahabat Lili di kampung?', 'Danel.'],
+      ['Apakah pekerjaan datuk Lili?', 'Pengamal perubatan tradisional.'],
+      ['Siapakah yang menghadapi keganasan rumah tangga?', 'Che Jah.'],
+      ['Siapakah anak Che Jah?', 'Haziq dan Rafiq.'],
+      ['Apakah dua pendekatan perubatan yang dibincangkan?', 'Perubatan tradisional dan perubatan moden.'],
+      ['Apakah yang menyokong perwatakan?', 'Peristiwa khusus dalam teks.'],
+      ['Bagaimanakah jawapan novel dikembangkan?', 'Nyatakan isi dan jelaskan peristiwa yang menyokongnya.']
+    ],
+    quiz:[
+      ['Siapakah pengarang Jendela Menghadap Jalan?', ['Ruhaini Matdarin','Dayang Noor','Abdul Latip Talib','Azmah Nordin'],0,'Novel ini ditulis oleh Ruhaini Matdarin.'],
+      ['Siapakah watak utama novel?', ['Lili','Che Jah','Danel','Rafiq'],0,'Lili ialah watak utama.'],
+      ['Di manakah kampung datuk Lili?', ['Dungun, Terengganu','Alor Setar, Kedah','Johor Bahru, Johor','Ipoh, Perak'],0,'Kampung Sentosa terletak di Dungun, Terengganu.'],
+      ['Mengapakah Lili ke kampung?', ['Untuk menghabiskan cuti bersama datuk dan nenek','Untuk menghadiri universiti','Untuk berpindah sekolah','Untuk bekerja di hospital'],0,'Ibunya menghantar Lili bercuti di kampung.'],
+      ['Siapakah rakan Lili di kampung?', ['Danel','Haziq','Seman','Rafiq'],0,'Danel berkawan dengan Lili.'],
+      ['Apakah bidang datuk Lili?', ['Perubatan tradisional','Kejuruteraan kapal terbang','Sukan profesional','Penulisan berita'],0,'Datuk ialah pengamal perubatan tradisional.'],
+      ['Siapakah yang mengalami keganasan rumah tangga?', ['Che Jah','Lili','Nenek Lili','Ibu Lili'],0,'Che Jah menghadapi keganasan rumah tangga.'],
+      ['Siapakah anak Che Jah?', ['Haziq dan Rafiq','Danel dan Lili','Datuk dan nenek','Lili dan Haziq'],0,'Haziq dan Rafiq ialah anak Che Jah.'],
+      ['Tema novel berkaitan dengan apa?', ['Kecekalan gadis menghadapi ujian','Pertandingan sukan antarabangsa','Penjelajahan angkasa','Pembinaan mesin'],0,'Tema menonjolkan kecekalan Lili.'],
+      ['Apakah bukti yang sesuai untuk menghuraikan sifat watak?', ['Peristiwa khusus dalam novel','Warna kulit buku','Nama penerbit sahaja','Tebakan tanpa merujuk teks'],0,'Gunakan peristiwa yang relevan daripada novel.'],
+      ['Apakah persoalan yang terdapat dalam novel?', ['Kasih sayang keluarga','Perlumbaan kereta angkasa','Kehidupan robot di Marikh','Penghasilan kapal selam'],0,'Hubungan keluarga merupakan salah satu persoalan.'],
+      ['Apakah yang wajar disemak selepas menulis jawapan?', ['Nama watak dan ketepatan peristiwa','Warna pen sahaja','Jumlah halaman sahaja','Bentuk tulisan semata-mata'],0,'Semak fakta dan kaitannya dengan kehendak soalan.']
+    ],
+    fill:[['Pengarang Jendela Menghadap Jalan ialah ____.','Ruhaini Matdarin','Penulis novel.'],['Watak utama novel ialah ____.','Lili','Dia bercuti di kampung datuk dan neneknya.'],['Sahabat Lili di kampung ialah ____.','Danel','Dia berkawan dengan Lili.'],['Datuk Lili mengamalkan perubatan ____.','tradisional','Datuk merawat penduduk menggunakan kaedah tradisional.'],['Kampung Sentosa terletak di Dungun, ____.','Terengganu','Negeri latar kampung dalam novel.'],['Anak Che Jah ialah Haziq dan ____.','Rafiq','Kedua-duanya anak Che Jah.']],
+    faq:[['Apakah novel Form 4 untuk Kedah?','Jendela Menghadap Jalan karya Ruhaini Matdarin. Semak edisi yang digunakan oleh sekolah.'],['Adakah novel penuh tersedia di sini?','Bahagian ini menyediakan nota dan latihan. Rujuk naskhah novel sekolah untuk teks penuh.'],['Bagaimanakah saya menjawab soalan nilai?','Nyatakan nilai, kenal pasti watak dan huraikan peristiwa yang menunjukkan nilai tersebut.'],['Apakah beza tema dan persoalan?','Tema ialah idea utama karya; persoalan ialah isu atau idea sampingan yang dikembangkan dalam karya.']],
+    tip:'Hafal kaitan antara isi, watak dan peristiwa; semak butiran peristiwa dalam naskhah sekolah.'
+
   }
 ];

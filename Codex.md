@@ -75,7 +75,7 @@ The [Pendidikan Islam workspace](index.html#Pendidikan%20Islam) follows 25 lesso
 
 ## Bahasa Melayu materials
 
-The Bahasa Melayu workspace contains five study areas adapted from the local resource guide, with notes, flashcards and practice. The complete guide and its source links are accessible from Nota. The book reader shows an empty state until a textbook is supplied.
+The Bahasa Melayu workspace contains five study areas adapted from the local resource guide, with notes, flashcards and practice. KOMSAS includes study materials for Kedah?s Form 4 novel, Jendela Menghadap Jalan; it does not include the full novel. The complete guide and its source links are accessible from Nota. The book reader shows an empty state until a textbook is supplied.
 
 ## Textbook zoom
 
