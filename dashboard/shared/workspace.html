@@ -8,24 +8,26 @@
   <link rel="stylesheet" href="subject-scenes.css">
   <link rel="stylesheet" href="controls.css">
   <link rel="stylesheet" href="reader-zoom.css">
+  <link rel="stylesheet" href="subject-designs.css">
+  <script src="subject-designs.js" defer></script>
   <script src="workspace.js" defer></script>
   <script src="reader-zoom.js" defer></script>
   <script src="vendor/gsap-3.13.0.min.js" defer></script>
   <script src="subject-art.js" defer></script>
+  <script src="subject-design-scenes.js" defer></script>
   <script src="subject-scenes.js" defer></script>
 </head>
 <body>
   <header class="subject-cover">
     <div class="cover-heading">
-      <span class="course">Tingkatan 4 &middot; KSSM</span>
+      <div class="preview-brand"><span class="preview-symbol" aria-hidden="true"></span><span class="preview-brand-label"></span></div><span class="course">Tingkatan 4 &middot; KSSM</span>
       <h1 id="subject">Ruang belajar</h1>
-      <a class="study-link" href="#chapters">Pilih bab <span aria-hidden="true">&darr;</span></a>
+      <p class="preview-intro"></p><a class="study-link" href="#chapters">Pilih bab <span aria-hidden="true">&darr;</span></a>
     </div>
     <figure class="motion-plate">
       <canvas role="img" width="560" height="312"></canvas>
       <figcaption>
         <span id="scene-caption"></span>
-        <button type="button" id="motion-control" aria-label="Jeda animasi">Jeda</button>
       </figcaption>
     </figure>
   </header>

@@ -24,7 +24,9 @@ Build a friendly, polished learning hub for a Malaysian Form 4 student studying 
 - Keep large textbook PDFs local and out of public Git commits. The scanned page images used by the current readers remain with their dashboard modules.
 - Preserve existing lesson content and learning interactions when reorganizing or redesigning a module.
 
-Kimia and Science open their original dashboards by default; a version switch above the dashboard also opens the shared workspace.
+Kimia and Science open their original dashboards by default; a version switch above the dashboard also opens the shared workspace. Their Latihan tambahan sections provide true/false, written answers, chapter tips and FAQ from chapter material.
+
+The shared workspaces for Sejarah, Bahasa Melayu, Physics, Maths, Add Maths, Pendidikan Islam and Sains Komputer use their approved individual designs and animated subject scenes. Subject hero animations play automatically and respect the device reduced-motion setting. Kimia and Science retain their original dashboard designs.
 
 ## Homepage gallery
 
@@ -43,7 +45,7 @@ Use Archivo Black for prominent headings, Changa One for subject lesson text, an
 - All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
 - Maths has dedicated true/false and fill-in questions. All subjects expand Betul atau salah from each existing multiple-choice option and add the existing multiple-choice questions to Isi tempat kosong. Soalan lazim also includes existing flashcards and quiz answers. These activities reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.
-- Start each subject with an illustrated scene that can be paused, followed by chapter navigation. Keep **Pilih bab** within reach for students who want to go straight to the lesson.
+- Start each subject with an automatically animated illustrated scene that respects reduced-motion preferences, followed by chapter navigation. Keep **Pilih bab** within reach for students who want to go straight to the lesson.
 - Give chapter and tool buttons a visible current state and keyboard focus outline. Keep focus on the chosen chapter after the lesson updates. Mark the selected quiz answer alongside written feedback.
 - Chapter/topic navigation that stays easy to reach.
 - Textbook reading with page selection and page-turn motion where page images are available; avoid exposing a browser PDF outline as the reading interface.

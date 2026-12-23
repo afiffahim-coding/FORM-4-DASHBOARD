@@ -6,7 +6,6 @@
 
   const [illustrate, caption, description, duration] = scene;
   const context = canvas.getContext('2d');
-  const button = document.querySelector('#motion-control');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const clock = { phase: 0 };
   const coverColor = getComputedStyle(cover).backgroundColor;
@@ -16,7 +15,6 @@
 
   document.querySelector('#scene-caption').textContent = caption;
   canvas.setAttribute('aria-label', description);
-  button.setAttribute('aria-label', 'Jeda animasi');
 
   function paint() {
     if (!width || !height) return;
@@ -50,12 +48,8 @@
 
   function syncPlayback() {
     timeline.paused(paused || !onScreen || document.hidden);
-    button.dataset.paused = String(paused);
-    button.textContent = paused ? 'Mainkan' : 'Jeda';
-    button.setAttribute('aria-label', paused ? 'Mainkan animasi' : 'Jeda animasi');
   }
 
-  button.addEventListener('click', () => { paused = !paused; syncPlayback(); });
   preference.addEventListener('change', () => { paused = preference.matches; syncPlayback(); });
   document.addEventListener('visibilitychange', syncPlayback);
   new ResizeObserver(resize).observe(canvas);
