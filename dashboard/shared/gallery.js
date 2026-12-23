@@ -214,6 +214,37 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       exhibit(-j*slot,false,j%count);
       exhibit(-(j+.35)*slot,true,(j+4)%count);
     }
+
+    // Small visitors stand near selected exhibits, facing the artwork.
+    const visitorInk = material('#252b2a');
+    const visitorHead = new T.SphereGeometry(.14, 16, 12);
+    function limb(group, from, to, thickness) {
+      const start = new T.Vector3(...from);
+      const end = new T.Vector3(...to);
+      const direction = end.clone().sub(start);
+      const piece = mesh(new T.CylinderGeometry(thickness, thickness, direction.length(), 8), visitorInk, group);
+      piece.position.copy(start).add(end).multiplyScalar(.5);
+      piece.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), direction.normalize());
+    }
+    function visitor(angle, inner, scale) {
+      const radius = inner ? 13.3 : 16.7;
+      const group = new T.Group();
+      group.position.set(radius * Math.cos(angle), .02, radius * Math.sin(angle));
+      group.rotation.y = Math.PI / 2 - angle + (inner ? 0 : Math.PI);
+      group.scale.setScalar(scale);
+      scene.add(group);
+      mesh(visitorHead, visitorInk, group).position.set(0, 1.56, 0);
+      limb(group, [0, 1.4, 0], [0, .77, 0], .045);
+      limb(group, [0, 1.25, 0], [-.25, .95, .08], .032);
+      limb(group, [0, 1.25, 0], [.23, 1.06, .14], .032);
+      limb(group, [0, .77, 0], [-.18, .06, 0], .038);
+      limb(group, [0, .77, 0], [.18, .06, .05], .038);
+    }
+    [1, 4, 7, 10, 13, 16].forEach((position, index) => {
+      const inner = index % 2 === 1;
+      const angle = -(position + (inner ? .35 : 0)) * slot;
+      visitor(angle, inner, index % 3 === 0 ? .9 : 1);
+    });
   }
 
   function render(now) {
@@ -229,7 +260,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     const autoMoving = !motionPaused && !reduceMotion.matches && !focused && !drag &&
       !stage.contains(document.activeElement) && now >= resumeAfter;
     if (autoMoving) {
-      target.angle -= elapsed * 0.000012;
+      target.angle -= elapsed * 0.000024;
       select(selectedAt(target.angle));
     }
     const blend=reduceMotion.matches?1:1-Math.exp(-elapsed/230);

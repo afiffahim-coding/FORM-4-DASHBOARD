@@ -28,7 +28,7 @@ Build a friendly, polished learning hub for a Malaysian Form 4 student studying 
 
 The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illustrations for all nine subjects. Use the same artwork in each subject’s frame and opening scene so the student can recognize it in both places.
 
-- In **Galeri**, the camera moves slowly on its own. The pause control stops or resumes it, and reduced-motion preferences stop automatic movement. The student can also drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
+- In **Galeri**, the camera moves gently on its own, with stick-figure visitors looking at exhibits. The pause control stops or resumes it, and reduced-motion preferences stop automatic movement. The student can also drag, scroll, or use the arrows to move between subjects. Select a frame once to approach it and again to enter. **Buka subjek** opens the selected subject directly.
 - With keyboard focus in the gallery, the left and right arrow keys change the subject, Enter opens it, and Escape returns from a close-up.
 - **Senarai** provides direct links to the same nine workspaces. Kimia, Sejarah, Science, Maths, Add Maths, Physics, Sains Komputer, and Pendidikan Islam appear as illustrated books. Bahasa Melayu is also available as an illustrated book.
 - Honor the device’s reduced-motion setting by moving directly to the selected view. When WebGL is unavailable, show a flat subject poster with working previous, next, and open controls.
