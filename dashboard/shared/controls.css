@@ -191,3 +191,14 @@ body[data-subject] #tools button.active { background: transparent; color: var(--
 @media (max-width: 750px) {
   #tools { padding: 0 10px; }
 }
+
+/* Keep the selected practice mode readable against its highlighted background. */
+.content .practice-modes button[aria-pressed="true"],
+.content .practice-modes button[aria-pressed="true"]:hover {
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  color: var(--on-accent);
+}
+.content .practice-modes button[aria-pressed="false"] {
+  color: var(--ink);
+}
