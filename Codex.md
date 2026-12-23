@@ -24,6 +24,8 @@ Build a friendly, polished learning hub for a Malaysian Form 4 student studying 
 - Keep large textbook PDFs local and out of public Git commits. The scanned page images used by the current readers remain with their dashboard modules.
 - Preserve existing lesson content and learning interactions when reorganizing or redesigning a module.
 
+Kimia and Science open their original dashboards by default; a version switch above the dashboard also opens the shared workspace.
+
 ## Homepage gallery
 
 The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illustrations for all nine subjects. Use the same artwork in each subject’s frame and opening scene so the student can recognize it in both places.
@@ -37,7 +39,7 @@ Use Archivo Black for prominent headings, Changa One for subject lesson text, an
 
 ## Learning features to retain or build
 
-- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then a compact study navigator. Ringkasan, Nota, Kad imbas, Kuiz and Buku teks are directly visible. Lagi reveals Betul atau salah, Isi tempat kosong, Petua and Soalan lazim. The summary includes available study tips and shortcuts to flashcards, quizzes and the textbook. On narrower screens, arrows move the main study options without showing a scrollbar. Below the textbook, an independent study panel lets the student use summaries, notes, flashcards and quizzes while the textbook remains open. Changing the panel must preserve the current textbook page and zoom.
+- Every subject workspace follows the same layout: chapter selector on the left (horizontal on small screens), chapter heading, then a compact study navigator. Ringkasan, Nota, Kad imbas, Kuiz, Buku teks and Latihan tambahan are directly available. Latihan tambahan groups Betul atau salah, Isi tempat kosong, Petua and Soalan lazim together. The summary includes available study tips and shortcuts to flashcards, quizzes and the textbook. On narrower screens, arrows move the main study options without showing a scrollbar. Below the textbook, an independent study panel lets the student use summaries, notes, flashcards and quizzes while the textbook remains open. Changing the panel must preserve the current textbook page and zoom.
 - All nine subjects have a workspace. Clearly show unavailable chapters and resources instead of inventing content. Original Kimia, Science, and Sejarah dashboards remain accessible through each workspace.
 - Maths has dedicated true/false and fill-in questions. All subjects expand Betul atau salah from each existing multiple-choice option and add the existing multiple-choice questions to Isi tempat kosong. Soalan lazim also includes existing flashcards and quiz answers. These activities reuse chapter multiple-choice questions; they do not replace independently authored question banks. Typed answers require close wording and provide a model answer for comparison.
 - Keep the subject's own visual language, subject-appropriate imagery, colors and motion while preserving the learning controls' location and purpose.

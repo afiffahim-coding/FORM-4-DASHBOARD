@@ -104,3 +104,9 @@ body #chapters button:hover:not(.active), .content button:hover {
   .motion-plate canvas { height: clamp(174px,27vh,230px); }
   .tools button { font-size: .84rem; padding-inline: 9px; }
 }
+
+/* Additional study activities stay together beneath the main tab. */
+.practice-modes { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.practice-modes button { border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); padding: 11px 16px; font: inherit; cursor: pointer; }
+.practice-modes button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.practice-modes button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

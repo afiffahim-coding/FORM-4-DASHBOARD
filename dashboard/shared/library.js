@@ -73,6 +73,19 @@
   document.querySelector('#show-list').onclick = () => setView(true);
 
   let current = null;
+  const versions = document.querySelector('#workspace-switch');
+  const originals = {Kimia: 'dashboard/kimia/index.html', Science: 'dashboard/science/index.html'};
+  function showVersion(name, version) {
+    const original = version === 'original' && originals[name];
+    frame.src = original || 'dashboard/shared/workspace.html?subject=' + encodeURIComponent(name);
+    versions.querySelectorAll('[data-version]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.version === (original ? 'original' : 'shared')));
+    });
+  }
+  versions.addEventListener('click', event => {
+    const button = event.target.closest('[data-version]');
+    if (button && current && button.getAttribute('aria-pressed') !== 'true') showVersion(current, button.dataset.version);
+  });
   function route() {
     let requested = '';
     try { requested = decodeURIComponent(location.hash.slice(1)); } catch { /* Open the shelf for an invalid fragment. */ }
@@ -92,7 +105,8 @@
     }
     if (subject) {
       frame.title = name + ' · Ruang belajar';
-      frame.src = 'dashboard/shared/workspace.html?subject=' + encodeURIComponent(name);
+      versions.hidden = !originals[name];
+      showVersion(name, originals[name] ? 'original' : 'shared');
       if (matchMedia('(max-width: 760px)').matches) {
         nav.querySelector('[aria-current]')?.scrollIntoView({block:'nearest', inline:'nearest', behavior:reduced.matches?'instant':'smooth'});
       }
