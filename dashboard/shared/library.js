@@ -3,7 +3,7 @@
     { name: 'Kimia', code: '⚗︎', navColor: '#ffab96', chapters: 8, color: '#193c58', ink: '#ffcfb0' },
     { name: 'Sejarah', code: '◷', navColor: '#f6c278', chapters: 10, color: '#653b47', ink: '#ffe2b5' },
     { name: 'Science', code: '✳', navColor: '#a9e889', chapters: 12, color: '#254b3e', ink: '#dfedb9' },
-    { name: 'Bahasa Melayu', code: '✎', navColor: '#fca9d1', chapters: 5, color: '#603b50', ink: '#f8d9d8' },
+    { name: 'Bahasa Melayu', code: '✎', navColor: '#52e3d1', chapters: 5, color: '#075e65', ink: '#dcfff5' },
     { name: 'Physics', code: '∿', navColor: '#80d8fa', chapters: 6, color: '#1a3552', ink: '#b7e0fa' },
     { name: 'Maths', code: '∑', navColor: '#ffd173', chapters: 10, color: '#524037', ink: '#f6d5a2' },
     { name: 'Add Maths', code: '∫', navColor: '#d7a6ff', chapters: 10, color: '#48335a', ink: '#f3d7fc' },

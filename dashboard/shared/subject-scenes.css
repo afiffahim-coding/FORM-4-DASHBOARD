@@ -24,8 +24,8 @@ body[data-subject="science"] {
   --title-font: Georgia, serif;
 }
 body[data-subject="bahasa melayu"] {
-  --bg: #2b1d27; --surface: #392735; --line: #745467; --muted: #e3cdda;
-  --accent: #f2b9ce; --cover: #eccad6; --cover-ink: #482237; --cover-rule: #946779;
+  --bg: #082c31; --surface: #103e43; --line: #3b7776; --muted: #c4e6df;
+  --accent: #60e3cb; --cover: #91e8d7; --cover-ink: #083c3e; --cover-rule: #318a84;
   --title-font: Georgia, serif;
 }
 body[data-subject="physics"] {

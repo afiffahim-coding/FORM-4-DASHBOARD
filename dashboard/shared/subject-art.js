@@ -146,17 +146,17 @@ window.SubjectArt = (() => {
   }
 
   function malay(c,t){
-    background(c,'#e8c2d0','#d394ae');
+    background(c,'#9ce9da','#35bdae');
     const move=smooth((1-Math.cos(turn*t))/2);
-    const tiles=[['ber',73+69*move,'#61334d','#ffe7ce'],['main',286-36*move,'#f8ebce','#432635']];
+    const tiles=[['ber',73+69*move,'#075e65','#effff7'],['main',286-36*move,'#eafff6','#073e43']];
     tiles.forEach(([word,x,fill,ink],i)=>{
       const y=103+(1-move)*(i?7:-7),w=i?147:108;
-      c.fillStyle='#754257';c.fillRect(x+4,y+8,w,92);c.fillStyle=fill;c.fillRect(x,y,w,92);
+      c.fillStyle='#158879';c.fillRect(x+4,y+8,w,92);c.fillStyle=fill;c.fillRect(x,y,w,92);
       c.fillStyle=ink;c.font='bold 41px Georgia';c.textAlign='center';c.fillText(word,x+w/2,y+59);c.textAlign='left';
       path(c,[[x+8,y+78],[x+w-8,y+78]],null,ink);
-      label(c,i?'kata dasar':'awalan',x,y-14,'#4c233b');
+      label(c,i?'kata dasar':'awalan',x,y-14,'#064e50');
     });
-    path(c,[[70,240],[490,240]],null,'#a16b7d');label(c,'ber + main = bermain',280,271,'#4c233b',20,'center');
+    path(c,[[70,240],[490,240]],null,'#218b83');label(c,'ber + main = bermain',280,271,'#064e50',20,'center');
   }
 
   function maths(c,t){
