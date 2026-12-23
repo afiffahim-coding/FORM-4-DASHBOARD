@@ -163,9 +163,9 @@
     if(tab==='book' && c.bookStart){window.MathsReader.reader(host, c);return}
     if(tab==='book'){if(!c.print){host.innerHTML=empty('Halaman buku teks bagi bab ini belum tersedia.');return}page=Math.max(c.print[0],Math.min(c.print[1],page));const img=name==='Kimia'?`../kimia/pages/page-${String(page+10).padStart(3,'0')}.jpg`:name==='Science'?`../science/pages/bab-${String(c.n).padStart(2,'0')}/halaman-${String(page).padStart(3,'0')}.jpg`:`../sejarah/pages/page-${String(page).padStart(3,'0')}.jpg`;host.innerHTML=`<h3>Buku teks</h3><div class="controls"><button data-page="-1" ${page<=c.print[0]?'disabled':''}>← Sebelum</button><label>Halaman <input id="page" type="number" min="${c.print[0]}" max="${c.print[1]}" value="${page}"></label><span> / ${c.print[1]}</span><button data-page="1" ${page>=c.print[1]?'disabled':''}>Seterusnya →</button></div><img src="${img}" alt="Halaman ${page} buku teks ${esc(name)}">`;host.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);draw()});host.querySelector('#page').onchange=e=>{page=Number(e.target.value)||c.print[0];draw()};return}
     if(tab==='tips'){host.innerHTML=c.tip?`<h3>Petua belajar</h3><div class="note"><p>${esc(c.tip)}</p></div>`:empty('Petua untuk bab ini belum ditambah.');return}
-    if(tab==='faq'){const entries=c.faq || cards.slice(0,6);host.innerHTML=entries.length?`<h3>Soalan untuk ulang kaji</h3><p>Gunakan soalan ini untuk menyemak perkara penting dalam bab.</p>${entries.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}`:empty('Soalan untuk bab ini belum ditambah.');return}
-    const authoredJudge = tab === 'practice' && c.judge;
-    const authoredFill = tab === 'fill' && c.fill;
+    if(tab==='faq'){const entries=[...(c.faq||[]),...cards,...qs.map(q=>[q[0],q[1][q[2]]+(q[3]?' — '+q[3]:'')])];const unique=entries.filter((entry,index)=>entries.findIndex(other=>other[0]===entry[0])===index);host.innerHTML=unique.length?`<h3>Soalan untuk ulang kaji</h3><p>Gunakan soalan ini untuk menyemak perkara penting dalam bab.</p>${unique.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}`:empty('Soalan untuk bab ini belum ditambah.');return}
+    const authoredJudge = tab === 'practice' && [...(c.judge || []), ...qs.flatMap(q => q[1].map((option,index) => [q[0] + ' — Cadangan jawapan: ' + option, index === q[2], 'Jawapan contoh: ' + q[1][q[2]] + '. ' + (q[3] || '')]))];
+    const authoredFill = tab === 'fill' && [...(c.fill || []), ...qs.map(q => [q[0], q[1][q[2]], q[3] || ''])];
     const bank = authoredJudge || authoredFill || qs;
     if (!bank.length) { host.innerHTML = empty('Soalan untuk bab ini belum ditambah.'); return; }
     const item = bank[question % bank.length];
@@ -189,7 +189,7 @@
     function checkAnswer(right) {
       feedback.innerHTML = '<div class="feedback"><strong>' + (right ? 'Betul' : 'Semak jawapan anda') +
         '</strong><p>Jawapan contoh: ' + esc(expected) + '. ' + esc(explanation || '') +
-        (tab === 'fill' && !authoredFill ? ' Bandingkan maksud jika jawapan anda berbeza.' : '') + '</p></div>';
+        (tab === 'fill' ? ' Bandingkan maksud jika jawapan anda berbeza.' : '') + '</p></div>';
     }
     const answers = host.querySelectorAll('[data-choice], [data-judge]');
     for (const button of answers) {
