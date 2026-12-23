@@ -25,6 +25,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
   let fallback, drag;
   const surfaces = [];
   const walls = [];
+  const visitors = [];
   const pose = { angle: offset, radius: 15.2, yaw: -.12, height: 2.04, pitch: -.05 };
   const target = { ...pose };
   const posters = subjects.map(makePoster);
@@ -106,8 +107,8 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); useFlatGallery(); }, {once:true});
     stage.append(renderer.domElement);
     scene = new T.Scene();
-    scene.background = new T.Color('#171b1b');
-    scene.fog = new T.Fog('#252823', 13, 40);
+    scene.background = new T.Color('#1d2449');
+    scene.fog = new T.Fog('#293460', 17, 45);
     camera = new T.PerspectiveCamera(58, 1, .05, 80);
 
     function material(color, extra = {}) { return new T.MeshBasicMaterial({color, ...extra}); }
@@ -128,12 +129,12 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       paper.height = 512;
       const c = paper.getContext('2d');
       const g = c.createLinearGradient(0, 0, 0, 512);
-      [[0,'#292d2a'],[.1,'#796c59'],[.33,'#8c7e69'],[.62,'#776a59'],[.78,'#635749'],[.79,'#393832'],[1,'#282b27']].forEach(([n,color])=>g.addColorStop(n,color));
+      [[0,'#323a77'],[.1,'#48529a'],[.33,'#5967b0'],[.62,'#515fa2'],[.78,'#3c4b89'],[.79,'#27345f'],[1,'#202c50']].forEach(([n,color])=>g.addColorStop(n,color));
       c.fillStyle = g; c.fillRect(0,0,256,512);
-      c.fillStyle = 'rgba(244,225,190,.025)';
+      c.fillStyle = 'rgba(196,227,255,.045)';
       for (let y = 0; y < 405; y += 4) c.fillRect(0, y, 256, 1);
-      c.strokeStyle = '#1c2522'; c.lineWidth = 4; c.strokeRect(9,420,238,73);
-      c.strokeStyle = '#aa9779'; c.lineWidth = 1; c.strokeRect(14,425,228,64);
+      c.strokeStyle = '#28375f'; c.lineWidth = 4; c.strokeRect(9,420,238,73);
+      c.strokeStyle = '#91d8dd'; c.lineWidth = 1; c.strokeRect(14,425,228,64);
       const map = texture(paper);
       map.wrapS = T.RepeatWrapping; map.repeat.x = 54;
       const surface = mesh(new T.CylinderGeometry(radius, radius, 5.3, 144, 1, true),
@@ -142,19 +143,19 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       walls.push(surface);
     }
     wall(18,false); wall(12.1,true);
-    const floor = mesh(new T.RingGeometry(12,18.1,144),material('#3e3a32',{side:T.DoubleSide}));
+    const floor = mesh(new T.RingGeometry(12,18.1,144),material('#30476b',{side:T.DoubleSide}));
     floor.rotation.x = -Math.PI / 2;
-    const ceiling = mesh(new T.CircleGeometry(18.1,144),material('#202621',{side:T.DoubleSide}));
+    const ceiling = mesh(new T.CircleGeometry(18.1,144),material('#26335d',{side:T.DoubleSide}));
     ceiling.rotation.x = Math.PI / 2; ceiling.position.y = 5.3;
 
     function inlay(radius,width,y,color) {
       const band = mesh(new T.RingGeometry(radius,radius+width,144),material(color,{side:T.DoubleSide}));
       band.rotation.x=-Math.PI/2; band.position.y=y;
     }
-    [12.35,12.47,15,17.59,17.72].forEach(radius=>inlay(radius,.026,.013,'#aa9672'));
-    [12.25,17.70].forEach(radius=>inlay(radius,.07,5.27,'#dbc393'));
-    [12.48,17.48].forEach(radius=>inlay(radius,.035,5.26,'#fff0c7'));
-    const seamMat=material('#5e584b');
+    [12.35,12.47,15,17.59,17.72].forEach(radius=>inlay(radius,.026,.013,'#81cfcf'));
+    [12.25,17.70].forEach(radius=>inlay(radius,.07,5.27,'#ff8f98'));
+    [12.48,17.48].forEach(radius=>inlay(radius,.035,5.26,'#a4ecdf'));
+    const seamMat=material('#426488');
     for(let j=0;j<72;j++){
       const a=j*turn/72;
       const seam=mesh(new T.BoxGeometry(5.8,.008,.018),seamMat);
@@ -162,9 +163,9 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       seam.rotation.y=-a;
     }
     // Recessed ceiling panels and warm pools of light give the corridor depth.
-    const ceilingPanel = material('#343a31');
-    const ceilingTrim = material('#a4916e');
-    const light = material('#ffedc0');
+    const ceilingPanel = material('#384778');
+    const ceilingTrim = material('#88d9d5');
+    const light = material('#fff0e1');
     for (let j = 0; j < 36; j++) {
       const a = j * turn / 36;
       const panel = mesh(new T.BoxGeometry(4.6, .035, .82), ceilingPanel);
@@ -183,12 +184,12 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     const hc=haloTex.getContext('2d');
     hc.scale(1,1.5);
     const glow=hc.createRadialGradient(128,100,3,128,120,129);
-    glow.addColorStop(0,'rgba(255,207,136,.68)');
-    glow.addColorStop(.52,'rgba(255,186,118,.23)');
-    glow.addColorStop(1,'rgba(255,194,119,0)');
+    glow.addColorStop(0,'rgba(151,230,236,.48)');
+    glow.addColorStop(.52,'rgba(150,193,255,.18)');
+    glow.addColorStop(1,'rgba(180,186,255,0)');
     hc.fillStyle=glow;hc.fillRect(0,0,256,256);
     const halo=material('#ffffff',{map:texture(haloTex),transparent:true,depthWrite:false});
-    const bronze=material('#d0b486'), moulding=material('#2a302a'), mat=material('#eee4d0'), lamp=material('#fff0cc');
+    const bronze=material('#ffad9f'), moulding=material('#303663'), mat=material('#e3eff0'), lamp=material('#d4fff4');
     const artMaterials=posters.map(p=>material('#ffffff',{map:texture(p)}));
     const frameBox=new T.BoxGeometry(1.79,2.06,.07);
     const rim=new T.PlaneGeometry(1.74,2.01),mount=new T.PlaneGeometry(1.68,1.95),print=new T.PlaneGeometry(1.57,1.81);
@@ -215,36 +216,48 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       exhibit(-(j+.35)*slot,true,(j+4)%count);
     }
 
-    // Small visitors stand near selected exhibits, facing the artwork.
-    const visitorInk = material('#252b2a');
-    const visitorHead = new T.SphereGeometry(.14, 16, 12);
-    function limb(group, from, to, thickness) {
-      const start = new T.Vector3(...from);
-      const end = new T.Vector3(...to);
+    // A little illustrated crowd: each visitor has independently moving arms and head.
+    const visitorInks = ['#ffd98c', '#ff9cad', '#a6f1da', '#e3c5ff'].map(color => material(color));
+    const visitorHead = new T.SphereGeometry(.16, 16, 12);
+    function limb(group, from, to, thickness, ink) {
+      const start = new T.Vector3(...from), end = new T.Vector3(...to);
       const direction = end.clone().sub(start);
-      const piece = mesh(new T.CylinderGeometry(thickness, thickness, direction.length(), 8), visitorInk, group);
+      const piece = mesh(new T.CylinderGeometry(thickness, thickness, direction.length(), 8), ink, group);
       piece.position.copy(start).add(end).multiplyScalar(.5);
       piece.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), direction.normalize());
     }
-    function visitor(angle, inner, scale) {
-      const radius = inner ? 13.3 : 16.7;
-      const group = new T.Group();
+    function visitor(angle, inner, index) {
+      const radius = inner ? 13.35 : 16.65;
+      const group = new T.Group(), ink = visitorInks[index % visitorInks.length];
       group.position.set(radius * Math.cos(angle), .02, radius * Math.sin(angle));
       group.rotation.y = Math.PI / 2 - angle + (inner ? 0 : Math.PI);
-      group.scale.setScalar(scale);
+      group.scale.setScalar(index % 3 === 0 ? .9 : 1);
       scene.add(group);
-      mesh(visitorHead, visitorInk, group).position.set(0, 1.56, 0);
-      limb(group, [0, 1.4, 0], [0, .77, 0], .045);
-      limb(group, [0, 1.25, 0], [-.25, .95, .08], .032);
-      limb(group, [0, 1.25, 0], [.23, 1.06, .14], .032);
-      limb(group, [0, .77, 0], [-.18, .06, 0], .038);
-      limb(group, [0, .77, 0], [.18, .06, .05], .038);
+      const head = mesh(visitorHead, ink, group); head.position.set(0, 1.56, 0);
+      limb(group, [0, 1.4, 0], [0, .77, 0], .048, ink);
+      const arm = new T.Group(); arm.position.set(.02, 1.24, 0); group.add(arm);
+      limb(arm, [0, 0, 0], [.21, -.13, .08], .036, ink);
+      limb(arm, [.21, -.13, .08], [.14, .08, .16], .036, ink);
+      limb(group, [0, 1.25, 0], [-.25, .95, .08], .036, ink);
+      limb(group, [0, .77, 0], [-.18, .06, 0], .042, ink);
+      limb(group, [0, .77, 0], [.18, .06, .05], .042, ink);
+      visitors.push({group, arm, head, phase: index * 1.71});
     }
-    [1, 4, 7, 10, 13, 16].forEach((position, index) => {
-      const inner = index % 2 === 1;
-      const angle = -(position + (inner ? .35 : 0)) * slot;
-      visitor(angle, inner, index % 3 === 0 ? .9 : 1);
-    });
+    // Offset visitors slightly from the frames so that artwork remains clickable.
+    for (let position = 0; position < count * 2; position++) {
+      const inner = position % 2 === 1;
+      visitor(-(position + (inner ? .35 : 0)) * slot + .035, inner, position);
+    }
+    // Colourful hanging pennants turn the corridor into a playful learning gallery.
+    const flags = ['#ff91a8', '#80dfda', '#ffd38a', '#baa4ef'].map(color => material(color, {side:T.DoubleSide}));
+    const flagGeometry = new T.ConeGeometry(.13, .27, 3);
+    for (let j = 0; j < 108; j++) {
+      const a = j * turn / 108;
+      const flag = mesh(flagGeometry, flags[j % flags.length]);
+      flag.rotation.z = Math.PI;
+      flag.position.set(15.05 * Math.cos(a), 4.92 - .09 * (j % 3), 15.05 * Math.sin(a));
+    }
+
   }
 
   function render(now) {
@@ -260,7 +273,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     const autoMoving = !motionPaused && !reduceMotion.matches && !focused && !drag &&
       !stage.contains(document.activeElement) && now >= resumeAfter;
     if (autoMoving) {
-      target.angle -= elapsed * 0.000024;
+      target.angle -= elapsed * 0.000045;
       select(selectedAt(target.angle));
     }
     const blend=reduceMotion.matches?1:1-Math.exp(-elapsed/230);
@@ -270,6 +283,15 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
       if(Math.abs(diff)>.00012){pose[key]+=diff*blend;unsettled=true;}
       else pose[key]=target[key];
     }
+    if (!motionPaused && !reduceMotion.matches) {
+      for (const visitor of visitors) {
+        const t = now * .001 + visitor.phase;
+        visitor.arm.rotation.z = .25 + Math.sin(t * 1.25) * .25;
+        visitor.head.rotation.z = Math.sin(t * .8) * .12;
+        visitor.head.position.x = Math.sin(t * .8) * .025;
+        visitor.group.rotation.z = Math.sin(t * .65) * .018;
+      }
+    }
     const a=pose.angle;
     const normalX=Math.cos(a),normalZ=Math.sin(a);
     camera.position.set(pose.radius*normalX,pose.height,pose.radius*normalZ);
@@ -277,7 +299,7 @@ window.createSubjectGallery = function createSubjectGallery(subjects) {
     const directionZ=-normalX*Math.cos(pose.yaw)+normalZ*Math.sin(pose.yaw);
     camera.lookAt(camera.position.x+directionX,pose.height+pose.pitch,camera.position.z+directionZ);
     renderer.render(scene,camera);
-    if(unsettled || (!motionPaused && !reduceMotion.matches && !focused)) schedule();
+    if(unsettled || (!motionPaused && !reduceMotion.matches)) schedule();
   }
   function schedule() {
     if(renderer && visible && inView && !document.hidden && !frameRequest) frameRequest=requestAnimationFrame(render);
