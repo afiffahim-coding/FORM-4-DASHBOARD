@@ -124,3 +124,5 @@ Form 4 Subject/
 The gallery redesign used **Genjutsu Design Pack** for the subject artwork direction, **MotionSites Web Builder** for the gallery interaction, and **Apple-style Design** for button states and motion. Their installed skill entries are `genjutsu:cast`, `motionsites-web-builder`, and `apple-design`.
 
 Other installed design skills include `frontend-design`, `impeccable`, `modern-web-guidance`, `ui-ux-pro-max`, and `gsap-core`.
+
+Sejarah textbook page images are rendered from the supplied PDF at approximately 1083 x 1440 pixels for readable zoom. Keep printed page numbers aligned with the source PDF.
