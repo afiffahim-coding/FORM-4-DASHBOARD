@@ -82,6 +82,32 @@
       document.head.append(script);
     });
   }
+  function historyStudyData(id, x) {
+    const cards=x.terms.map(t=>[t.term,t.meaning]);
+    const quiz=x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]);
+    x.terms.forEach((term,i)=>{
+      const other=x.terms.filter((_,j)=>j!==i).slice(0,3).map(t=>t.meaning);
+      const answer=i%4,options=[...other];options.splice(answer,0,term.meaning);
+      quiz.push(['Apakah maksud '+term.term+' dalam bab ini?',options,answer,term.meaning]);
+    });
+    const extra=[
+      ['Antara berikut, manakah undang-undang Kesultanan Melayu Melaka?','Hukum Kanun Melaka','Perlembagaan 1957','Akta Pendidikan 1996','Perjanjian Persekutuan 1948'],
+      ['Apakah peranan akhbar dan majalah dalam kebangkitan nasionalisme?','Menyebarkan kesedaran dan idea kepada masyarakat','Menghapuskan semua bentuk pendidikan','Menggantikan semua pilihan raya','Menutup perbincangan masyarakat'],
+      ['Apakah kesan pendudukan Jepun yang dipelajari dalam bab ini?','Kesukaran hidup dan perubahan pentadbiran','Kemerdekaan terus pada tahun 1942','Persekutuan Malaysia ditubuhkan pada tahun 1942','Pentadbiran British terus kekal tanpa perubahan'],
+      ['Apakah rancangan British yang mendapat tentangan orang Melayu selepas perang?','Malayan Union','Rukun Negara','Dasar Ekonomi Baru','Wawasan 2020'],
+      ['Bilakah Persekutuan Tanah Melayu 1948 dibentuk?','1948','1942','1955','1963'],
+      ['Apakah ancaman yang menyebabkan darurat diisytiharkan pada 1948?','Ancaman komunis','Ancaman letusan gunung berapi','Ancaman peperangan angkasa','Ancaman kemarau semata-mata'],
+      ['Apakah kepentingan kerjasama antara kaum dalam usaha kemerdekaan?','Membantu membina persefahaman politik','Menghapuskan keperluan perundingan','Menamatkan semua perbezaan pandangan serta-merta','Menggantikan setiap pilihan raya'],
+      ['Apakah tujuan pilihan raya?','Memilih wakil melalui proses pengundian','Melantik wakil secara rawak','Menghapuskan perwakilan','Menggantikan semua perlembagaan'],
+      ['Apakah fungsi perlembagaan?','Menjadi asas undang-undang dan pemerintahan negara','Menggantikan semua institusi negara secara automatik','Menentukan cuaca tahunan','Menjadi jadual sekolah'],
+      ['Bilakah kemerdekaan Persekutuan Tanah Melayu dimasyhurkan?','31 Ogos 1957','31 Ogos 1948','16 September 1942','1 Januari 1969']
+    ][Number(id)-1];
+    const [question,correct,...wrong]=extra;const answer=(Number(id)-1)%4,options=[...wrong];options.splice(answer,0,correct);
+    quiz.push([question,options,answer,'Jawapan: '+correct+'.']);
+    const used=new Set(cards.map(c=>c[0].toLowerCase().trim()));
+    for(const q of quiz){if(cards.length>=15)break;const key=q[0].toLowerCase().trim();if(!used.has(key)){cards.push([q[0],q[1][q[2]]]);used.add(key);}}
+    return {cards,quiz};
+  }
   function load(){
     if (name === 'Bahasa Melayu') {
       const script = document.createElement('script');
@@ -148,7 +174,7 @@
       });
       return;
     }
-    if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),cards:x.terms.map(y=>[y.term,y.meaning]),quiz:x.quiz.map(q=>[q.q,q.options,q.answer,q.explanation]),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
+    if(!sources[name]){render();return}const s=document.createElement('script');s.src=sources[name];s.onload=()=>{if(name==='Sejarah') chapters=Object.entries(window.SEJARAH_MATERIALS).map(([id,x])=>({n:+id,name:x.title,desc:x.synopsis,summary:x.synopsis,notes:x.sections.map(y=>[y.heading,[y.highlight,...y.points].filter(Boolean).join(' ')]),...historyStudyData(id,x),tip:x.focus,print:[x.page,Math.min(256,(window.SEJARAH_MATERIALS[+id+1]?.page || 257)-1)]}));else chapters=window.SUBJECT_DATA||[];page=chapters[0]?.print?.[0]||1;render()};s.onerror=()=>render();document.head.appendChild(s)}
   function render(){const c=chapters[current];$('#chapter-count').textContent=chapters.length?chapters.length+' bab':'';$('#chapters').innerHTML=chapters.length?chapters.map((x,i)=>`<button type="button" data-chapter="${i}" ${i===current?'aria-current="page"':''} class="${i===current?'active':''}"><span>${String(x.n).padStart(2,'0')}</span>${esc(x.short||x.name)}</button>`).join(''):'<p>Bab belum ditambah</p>';$('#chapter-label').textContent=c?'Bab '+c.n:'Bahan belum ditambah';$('#chapter-title').textContent=c?c.name:name;$('#chapter-description').textContent=c?(c.desc||''):'Pilih alat belajar untuk melihat ruang yang disediakan.';$('#tools').querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab || (b.dataset.tab==='practice' && extraTabs.some(([key])=>key===tab));b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const isExtra=extraTabs.some(([key])=>key===tab);const content=$('#content');if(isExtra){content.innerHTML=`<h3>Latihan tambahan</h3><div class="practice-modes" aria-label="Jenis latihan">${extraTabs.map(([key,label])=>`<button type="button" data-extra="${key}" aria-pressed="${key===tab}">${label}</button>`).join('')}</div><div id="practice-content"></div>`;content.querySelectorAll('[data-extra]').forEach(button=>button.onclick=()=>{tab=button.dataset.extra;question=0;render();$('#content [data-extra="'+tab+'"]').focus({preventScroll:true})})}draw();renderBookStudy();updateToolArrows()}
   const empty = message => `<div class="empty"><h3>Belum tersedia</h3><p>${esc(message)}</p></div>`;
   function draw(){let c=chapters[current],host=$('#practice-content') || $('#content');if(!c){host.innerHTML=empty('Bahan bab untuk subjek ini belum ditambah.');return}let cards=c.cards||[],qs=c.quiz||[];

@@ -57,4 +57,5 @@ const chapters=[
       ]}
     ];
     
+window.expandChemistry(chapters);
 window.SUBJECT_DATA = chapters;

@@ -89,6 +89,7 @@
     </main>
     <footer class="footer"><span>MAKMAL KIMIA · TINGKATAN 4</span><span>Isi ulang kaji disimpan pada peranti ini · Buku teks dibaca halaman demi halaman.</span></footer>
   </div>
+  <script src="../shared/chemistry-extra.js"></script>
   <script>
   (()=>{
     const chapters=[
@@ -175,6 +176,7 @@
     function renderBook(c,host){if(bookPage<c.print[0]||bookPage>c.print[1])bookPage=c.print[0];const direction=lastBookPage===null?'page-enter':bookPage>=lastBookPage?'turn-forward':'turn-back';lastBookPage=bookPage;host.innerHTML=`<div class="reader"><div class="book-card"><div><strong>Buku teks Kimia · Bab ${c.n}</strong><p>Selak halaman menggunakan kawalan atau pilih nombor halaman bercetak. Kad imbas dan kuiz kekal di sisi.</p></div><span class="pages">${c.print[0]}–${c.print[1]}</span></div><div class="reader-bar"><div class="page-nav"><button class="round-btn" id="pagePrev" aria-label="Halaman sebelum" ${bookPage<=c.print[0]?'disabled':''}>←</button><label class="page-pick"><span>Halaman bercetak</span><select id="pageSelect" aria-label="Pilih halaman buku teks">${pageOptions(c)}</select></label><button class="round-btn" id="pageNext" aria-label="Halaman seterusnya" ${bookPage>=c.print[1]?'disabled':''}>→</button></div><span class="pages">${bookPage} / ${c.print[1]}</span></div><div class="page-stage ${direction}" aria-live="polite"><img src="${pageImagePath(bookPage)}" alt="Halaman ${bookPage} buku teks Kimia Tingkatan 4, Bab ${c.n}" loading="eager"></div><aside class="book-side"><div class="side-tabs" role="group" aria-label="Alat belajar sambil membaca"><button type="button" data-side="quiz" class="${sideTab==='quiz'?'active':''}">Kuiz ringkas</button><button type="button" data-side="cards" class="${sideTab==='cards'?'active':''}">Kad imbas</button></div><div class="companion" id="companion"></div></aside><div class="book-warning"><strong>Paparan buku teks</strong> · Halaman dipaparkan terus di sini tanpa toolbar atau panel outline PDF.</div></div>`;
       host.querySelector('#pageSelect').addEventListener('change',e=>{bookPage=Number(e.target.value);renderBook(c,host)});host.querySelector('#pagePrev').addEventListener('click',()=>{if(bookPage>c.print[0]){bookPage--;renderBook(c,host)}});host.querySelector('#pageNext').addEventListener('click',()=>{if(bookPage<c.print[1]){bookPage++;renderBook(c,host)}});host.querySelectorAll('[data-side]').forEach(b=>b.addEventListener('click',()=>{sideTab=b.dataset.side;save(store.book,{mode:bookMode,sideTab});renderBook(c,host)}));if(sideTab==='quiz')renderQuiz(c,host.querySelector('#companion'),true);else renderCards(c,host.querySelector('#companion'))}
     function selectChapterAndBook(){setTab('book');$('#content').scrollIntoView({behavior:'smooth',block:'nearest'})}
+    window.expandChemistry(chapters);
     renderChapters();renderHeader();renderContent();
     $$('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
     $$('.switcher button').forEach(b=>b.addEventListener('click',()=>{$$('.switcher button').forEach(x=>x.classList.toggle('active',x===b));mode=b.dataset.mode;renderChapters()}));

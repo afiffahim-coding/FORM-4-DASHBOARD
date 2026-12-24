@@ -97,3 +97,27 @@ window.SUBJECT_DATA = additionalMaths.map((chapter, index) => ({
   desc: chapter.topics.join(' · '),
   faq: chapter.cards.slice(0, 3)
 }));
+
+// Additional worked numerical practice, generated from chapter-specific examples.
+window.SUBJECT_DATA.forEach((chapter,index)=>{
+ for(let i=0;i<12;i++){
+  let n=i+2,question,answer,explanation;
+  switch(index){
+   case 0: question=`Jika f(x) = 2x + 3, cari f(${n}).`;answer=2*n+3;explanation=`Gantikan x dengan ${n}: 2(${n}) + 3 = ${answer}.`;break;
+   case 1: question=`Satu punca x^2 - ${2*n+1}x + ${n*(n+1)} = 0 ialah ${n}. Apakah punca yang satu lagi?`;answer=n+1;explanation=`Pemfaktoran ialah (x - ${n})(x - ${n+1}) = 0.`;break;
+   case 2: question=`Jika x + y = ${2*n+1} dan y = ${n}, cari x.`;answer=n+1;explanation=`x = ${2*n+1} - ${n} = ${answer}.`;break;
+   case 3: question=`Cari nilai 2^${n} / 2^${n-1}.`;answer=2;explanation=`Tolak indeks: 2^(${n} - ${n-1}) = 2.`;break;
+   case 4: question=`Janjang aritmetik bermula dengan ${n} dan beza sepunya 3. Apakah sebutan kedua?`;answer=n+3;explanation=`Sebutan kedua = ${n} + 3 = ${answer}.`;break;
+   case 5: question=`Pada graf y = 2x + ${n}, apakah pintasan paksi-y?`;answer=n;explanation=`Dalam y = mx + c, pintasan paksi-y ialah c = ${n}.`;break;
+   case 6: question=`Cari koordinat-x titik tengah bagi (${n}, 0) dan (${n+4}, 0).`;answer=n+2;explanation=`Purata koordinat-x = (${n} + ${n+4}) / 2 = ${answer}.`;break;
+   case 7: question=`Vektor a = (${n}, 2) dan b = (3, 1). Apakah komponen-x bagi a + b?`;answer=n+3;explanation=`Tambah komponen-x: ${n} + 3 = ${answer}.`;break;
+   case 8: question=`Sebuah segi tiga mempunyai tapak ${2*n} cm dan tinggi ${n} cm. Cari luas dalam cm persegi.`;answer=n*n;explanation=`Luas = 1/2 x ${2*n} x ${n} = ${answer}.`;break;
+   case 9: question=`Harga asas RM${n*10} dan harga semasa RM${n*20}. Cari indeks harga.`;answer=200;explanation=`Indeks = (${n*20} / ${n*10}) x 100 = 200.`;break;
+  }
+  const position=(i+index)%4;
+  // Place the correct result at a varying position while preserving unique distractors.
+  const options=[answer+1,answer+2,answer+3]; options.splice(position,0,answer);
+  chapter.quiz.push([question,options.map(String),position,explanation]);
+  if(chapter.cards.length<15)chapter.cards.push([question,String(answer)+' - '+explanation]);
+ }
+});
