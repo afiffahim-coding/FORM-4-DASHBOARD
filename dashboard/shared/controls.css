@@ -202,3 +202,7 @@ body[data-subject] #tools button.active { background: transparent; color: var(--
 .content .practice-modes button[aria-pressed="false"] {
   color: var(--ink);
 }
+
+/* Show every study tool at once, including on narrow screens. */
+.primary-tool-list { flex-wrap: wrap; overflow: visible; }
+.primary-tools .tool-arrow { display: none !important; }
