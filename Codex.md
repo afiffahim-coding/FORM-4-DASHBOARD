@@ -28,7 +28,7 @@ Kimia and Science open their original dashboards by default; a version switch ab
 
 The shared workspaces for Sejarah, Bahasa Melayu, Physics, Maths, Add Maths, Pendidikan Islam and Sains Komputer use their approved individual designs and animated subject scenes. Subject hero animations play automatically and respect the device reduced-motion setting. Kimia and Science retain their original dashboard designs.
 
-The homepage links to the separately hosted Sains Komputer Study Club at `study-clubs/sains-komputer/`. Its downloaded HTML uses local browser storage; its optional external resources may open third-party websites.
+The homepage and README link to the four original downloaded Study Club video hubs under `study-clubs/` (Sains Komputer, Fizik, Kimia and Matematik Tambahan). Their notes and practice are self-contained; video links open YouTube and optional external resources may open other sites. Progress is stored in the browser.
 
 ## Homepage gallery
 

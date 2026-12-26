@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fizik Tingkatan 4 · Study Club</title>
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6e0ff;--bg3:#d9f0ff;--card:rgba(255,255,255,.72);--tx:#2a2140;--mu:#7a6f95;--ac:#ff5c8a;--ac2:#7b6cff;--ok:#30d158;--no:#ff453f;--bd:rgba(123,108,255,.18);--sp:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d0f33;--bg2:#12163f;--bg3:#0a2236;--card:rgba(40,32,70,.7);--tx:#f6f1ff;--mu:#b3a8d6;--bd:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:2}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate3d(0,-110vh,0) rotate(360deg);opacity:0}}
+.glass{background:var(--card);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 8px 30px rgba(123,108,255,.12)}
+.hero{padding:18px 14px 14px;text-align:center;margin-bottom:12px;overflow:hidden}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:2px 0 8px}
+.gs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:6px}
+.gs svg{width:30%;max-width:130px;animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .3s var(--sp)}
+.gs svg:nth-child(2){animation-delay:-1s;width:34%;max-width:150px}.gs svg:nth-child(3){animation-delay:-2s}
+.gs svg:active{transform:scale(1.12) rotate(-4deg)}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.bub{display:inline-block;background:#fff;color:#2a2140;border-radius:18px;padding:8px 14px;font-weight:600;font-size:.92rem;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.25);animation:pop .5s var(--sp)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lv{padding:14px 16px;margin-bottom:6px}.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .8s var(--sp)}
+.grp{font-size:.85rem;font-weight:700;color:var(--ac2);margin:22px 8px 8px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border:0;border-top:1px solid var(--bd);transition:background .25s,transform .3s var(--sp);width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:first-child{border-top:0}.row:active{transform:scale(.97);background:var(--bd)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;flex:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.row b{flex:1;font-weight:600}.row small{color:var(--mu)}.chev{color:var(--mu);font-size:1.2rem}
+.badge{font-size:.72rem;background:linear-gradient(90deg,#30d158,#2fe0b0);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700}
+#detail{display:none}#detail.on{display:block;animation:in .5s var(--sp)}#home.off{display:none}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;padding:6px 0}
+.dh{display:flex;align-items:center;gap:8px}.dh h1{font-size:1.5rem;margin:0;flex:1;letter-spacing:-.02em}.dh svg{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.vid{padding:14px;margin:12px 0}
+.frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.frame iframe{width:100%;height:100%;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .3s var(--sp)}
+.chip.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;display:inline-block;transition:transform .25s var(--sp)}
+.btn:active{transform:scale(.94)}.btn.g{background:var(--bd);color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hint{color:var(--mu);font-size:.8rem;margin:8px 0 0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--bd);margin:16px 0 14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;transition:transform .45s var(--sp)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:.9rem;padding:10px 0;cursor:pointer}
+.pn{display:none;padding:18px}.pn.on{display:block;animation:in .45s var(--sp)}
+.pn li{margin:0 0 12px}.pn ul{padding-left:20px;margin:0}
+.fc{perspective:1000px;height:210px;cursor:pointer;margin-bottom:12px}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--sp)}.fc.f .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;font-size:1.15rem;font-weight:700;background:var(--card);border:1px solid var(--bd)}
+.fa.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--sp),background .3s}
+.opt:active{transform:scale(.98)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.q{font-size:1.1rem;font-weight:700}.res{text-align:center}.res svg{width:120px;animation:bob 2s ease-in-out infinite}.res h2{font-size:2.4rem;margin:0}
+.cf{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+.glass,.row,.btn,.opt,.chip{will-change:transform}
+.row{animation:rowin .6s var(--sp) backwards;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translate3d(0,16px,0)}}
+.watch{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ac),var(--ac2),#4cc9f0,var(--ac));background-size:300% 100%;animation:shine 8s linear infinite;box-shadow:0 10px 26px rgba(123,108,255,.35);transition:transform .4s var(--sp)}
+.watch:active{transform:scale(.97)}
+@keyframes shine{to{background-position:300% 0}}
+.watch .pl{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ac);display:grid;place-items:center;font-size:1.5rem;flex:none;animation:pulse 2s ease-in-out infinite;padding-left:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0);transform:scale(1.06)}}
+.watch b{display:block;font-size:1.05rem}.watch small{opacity:.9}
+.pn.on,#detail.on{animation-duration:.55s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="home">
+  <div class="glass hero"><h1>Fizik Club ⚡</h1><p class="sub">Fizik Tingkatan 4 · KSSM</p><div class="gs" id="gs"></div><div class="bub" id="bub">Let’s study together! ✨</div></div>
+  <div class="glass lv"><div style="display:flex;justify-content:space-between"><b id="lvl"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div></div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+</div>
+<script>
+const G=["Fizik Tingkatan 4 · KSSM"];
+const GC=["linear-gradient(135deg,#ff7eb3,#ff5c8a)","linear-gradient(135deg,#6a85ff,#6ec6ff)","linear-gradient(135deg,#b392ff,#7b6cff)","linear-gradient(135deg,#34d399,#06b6d4)","linear-gradient(135deg,#fbbf24,#f97316)","linear-gradient(135deg,#f472b6,#a855f7)"];
+const PANDAI=[];
+// d = [emoji, title, YouTube id, video label, YouTube search, summary, flashcards, quiz(question, correct, wrong, wrong)]
+const D=[["📏", "1 Measurement (Pengukuran)", "mSf5apEWJKk", "Cg Sopi: Bab 1 Pengukuran", "Fizik Tingkatan 4 KSSM Bab 1 Pengukuran", ["Physical quantities are base quantities (length, mass, time, temperature, current) or derived quantities (e.g. speed, force, density) made from base ones.", "Scalars have only magnitude (mass, speed); vectors have magnitude and direction (displacement, velocity, force).", "In a scientific investigation, identify the manipulated, responding and fixed variables, then plot a graph and use its gradient to find the relationship."], [["Name some base quantities.", "Length, mass, time, temperature and electric current."], ["SI unit of mass?", "Kilogram (kg)."], ["What is a derived quantity?", "A quantity made by combining base quantities, e.g. speed = distance ÷ time."], ["Scalar vs vector?", "Scalar: magnitude only. Vector: magnitude and direction."], ["Give a vector example.", "Velocity, displacement, force or acceleration."], ["What can you do with a graph’s gradient?", "Find the relationship and calculate a physical quantity."]], [["Which is a base quantity?", "Mass", "Speed", "Force"], ["Which is a vector?", "Displacement", "Distance", "Time"], ["The SI unit of length is…", "Metre (m)", "Centimetre (cm)", "Kilometre (km)"], ["Speed is a…", "Derived quantity", "Base quantity", "Vector"], ["The variable you change on purpose is the…", "Manipulated variable", "Responding variable", "Fixed variable"], ["The variable you measure as the result is the…", "Responding variable", "Manipulated variable", "Fixed variable"]]], ["🚀", "2.1 Equations of Motion", "ZVp1TkE0pQc", "Persamaan Gerakan", "FIZIK KSSM PERSAMAAN GERAKAN", ["Linear motion uses displacement, velocity and acceleration. Acceleration = change in velocity ÷ time.", "For uniform acceleration use v = u + at, s = ut + ½at² and v² = u² + 2as.", "u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement."], [["Equation linking v, u, a and t?", "v = u + at"], ["Displacement equation with u, a and t?", "s = ut + ½at²"], ["Which equation has no time?", "v² = u² + 2as"], ["What does a stand for?", "Acceleration."], ["Speed vs velocity?", "Speed is a scalar; velocity is a vector (speed with direction)."], ["A car starts from rest. What is u?", "0 m/s."]], [["A car starts from rest and accelerates at 2 m/s² for 5 s. Final velocity?", "10 m/s", "7 m/s", "2.5 m/s"], ["Which equation has no t?", "v² = u² + 2as", "v = u + at", "s = ut + ½at²"], ["Initial velocity of an object starting from rest is…", "0 m/s", "1 m/s", "Equal to v"], ["Acceleration is measured in…", "m/s²", "m/s", "m"], ["u = 0, a = 4 m/s², t = 3 s. Displacement s = …", "18 m", "12 m", "36 m"], ["Velocity is…", "Speed in a given direction", "Distance only", "Time per metre"]]], ["💥", "2.2 Momentum", "pCHmNkAXrJk", "Cikgu: Fizik F4 Momentum", "FIZIK F4 MOMENTUM", ["Momentum = mass × velocity (p = mv). It is a vector measured in kg m/s.", "Conservation of momentum: in a closed system with no external force, total momentum before a collision = total momentum after.", "Force = rate of change of momentum: F = (mv − mu) ÷ t."], [["Formula for momentum?", "p = mv"], ["Unit of momentum?", "kg m/s"], ["State the conservation of momentum.", "Total momentum before a collision equals total momentum after, if no external force acts."], ["Force in terms of momentum?", "F = (mv − mu) ÷ t"], ["Elastic collision?", "Momentum and kinetic energy are both conserved."], ["Is momentum a scalar or vector?", "Vector."]], [["A 2 kg ball moves at 3 m/s. Momentum?", "6 kg m/s", "5 kg m/s", "1.5 kg m/s"], ["Momentum is…", "Mass × velocity", "Mass × acceleration", "Force × distance"], ["Conservation of momentum applies when…", "No external force acts", "Objects are heavy", "Objects are fast"], ["Unit of momentum is…", "kg m/s", "N", "J"], ["In an inelastic collision, what is NOT conserved?", "Kinetic energy", "Momentum", "Total energy"], ["Doubling velocity (same mass) makes momentum…", "Double", "Half", "The same"]]], ["🌍", "3 Gravitation (Kegravitian)", "6YBBi5x3reI", "Norazila: Nota Bab 3 (3.1–3.3)", "Fizik Tingkatan 4 KSSM Bab 3 Kegravitian", ["Newton’s Law of Universal Gravitation: F = Gm₁m₂/r². Gravity gets weaker as distance increases.", "Kepler’s laws: planets orbit in ellipses, sweep equal areas in equal times, and T²/r³ is constant for the same central body.", "Satellites stay in orbit because gravity provides the centripetal force."], [["Newton’s gravitation formula?", "F = Gm₁m₂/r²"], ["What happens to gravity if distance doubles?", "It becomes 1/4 as strong."], ["Kepler’s First Law?", "Planets orbit the Sun in ellipses with the Sun at one focus."], ["Kepler’s Third Law?", "T² is directly proportional to r³ (T²/r³ is constant)."], ["What gives a satellite its centripetal force?", "Gravitational force."], ["Approximate g on Earth’s surface?", "9.81 m/s²"]], [["Gravity depends on…", "Masses and distance", "Colour only", "Temperature"], ["If distance between two masses doubles, force becomes…", "1/4", "1/2", "Double"], ["Kepler’s Third Law relates…", "T² and r³", "T and r", "m and g"], ["What keeps a satellite in orbit?", "Gravitational force", "Engine thrust", "Air pressure"], ["The shape of a planet’s orbit is…", "An ellipse", "A square", "A straight line"]]], ["🔥", "4.1 Specific Heat Capacity", "CkKTQ42J3TI", "Mudahnya Fizik: Muatan Haba Tentu", "Fizik Tingkatan 4 KSSM Bab 4 Haba Muatan Haba Tentu", ["Heat flows from a hotter object to a colder one until they reach thermal equilibrium (same temperature).", "Specific heat capacity (c) is the heat needed to raise 1 kg of a substance by 1 °C: Q = mcθ.", "A high specific heat capacity means a material heats up and cools down slowly (e.g. water)."], [["Formula for heat absorbed?", "Q = mcθ"], ["Unit of specific heat capacity?", "J kg⁻¹ °C⁻¹"], ["What is thermal equilibrium?", "Two objects at the same temperature with no net heat flow."], ["Why is water good for cooling engines?", "It has a high specific heat capacity."], ["In Q = mcθ, what is θ?", "The change in temperature."], ["Heat flows from…", "Hotter to colder."]], [["Which formula gives heat energy?", "Q = mcθ", "Q = mv", "Q = F/A"], ["A high specific heat capacity means the material…", "Heats up slowly", "Heats up quickly", "Cannot be heated"], ["At thermal equilibrium, net heat flow is…", "Zero", "Maximum", "Reversed"], ["Unit of specific heat capacity is…", "J kg⁻¹ °C⁻¹", "J", "W"], ["Why is water used in car radiators?", "High specific heat capacity", "Low mass", "It is cheap only"]]], ["🧊", "4.2 Specific Latent Heat", "BmL95ySrwlY", "Mudahnya Fizik: Haba Pendam Tentu", "Fizik Tingkatan 4 KSSM Bab 4 Haba Pendam Tentu", ["Latent heat is the heat absorbed or released during a change of state at constant temperature.", "Specific latent heat (l) is the heat needed to change 1 kg of a substance without changing its temperature: Q = ml.", "Melting and boiling absorb heat; freezing and condensation release heat."], [["Formula for latent heat?", "Q = ml"], ["Does temperature change during melting?", "No, it stays constant."], ["Name two processes that absorb latent heat.", "Melting and boiling."], ["Name two processes that release latent heat.", "Freezing and condensation."], ["Unit of specific latent heat?", "J kg⁻¹"], ["Where does heat go during boiling?", "It breaks the attraction between molecules instead of raising the temperature."]], [["During boiling, the temperature…", "Stays constant", "Keeps rising", "Falls"], ["Q = ml is used for…", "Change of state", "Temperature change", "Pressure"], ["Which releases heat?", "Condensation", "Melting", "Boiling"], ["Unit of specific latent heat is…", "J kg⁻¹", "J kg⁻¹ °C⁻¹", "W"], ["During melting at 0 °C, ice…", "Absorbs heat", "Releases heat", "Gains no heat"]]], ["🌊", "5 Waves (Gelombang)", "YMAxZvE9YyM", "Norazila: Nota Bab 5 (5.1–5.5)", "Fizik Tingkatan 4 KSSM Bab 5 Gelombang", ["A wave transfers energy without transferring matter. Transverse waves vibrate at right angles to travel; longitudinal waves vibrate along it.", "Wave speed v = fλ, and frequency f = 1/T.", "Waves can reflect, refract, diffract and interfere. Resonance happens when a system vibrates at its natural frequency."], [["Wave speed formula?", "v = fλ"], ["Frequency vs period?", "f = 1/T"], ["Example of a transverse wave?", "Water waves or light."], ["Example of a longitudinal wave?", "Sound."], ["What is diffraction?", "Waves spreading as they pass a gap or obstacle."], ["What is resonance?", "Large vibration when a force matches the natural frequency."]], [["v = fλ means speed equals…", "Frequency × wavelength", "Frequency ÷ wavelength", "Period × frequency"], ["Sound is a…", "Longitudinal wave", "Transverse wave", "Light wave"], ["A wave transfers…", "Energy", "Matter", "Colour"], ["Frequency 50 Hz, wavelength 2 m. Speed?", "100 m/s", "25 m/s", "52 m/s"], ["Spreading of waves through a gap is…", "Diffraction", "Reflection", "Resonance"], ["Frequency is the reciprocal of…", "Period", "Wavelength", "Speed"]]], ["🔦", "6.1 Refraction of Light", "AsWbP6WbzZQ", "Mudahnya Fizik: Pembiasan Cahaya", "Fizik Tingkatan 4 KSSM Bab 6 Pembiasan Cahaya", ["Refraction is the bending of light when it enters a different medium because its speed changes.", "Snell’s Law: n = sin i ÷ sin r. Refractive index n = speed of light in vacuum ÷ speed in the medium.", "Real depth ÷ apparent depth = n, so a pool looks shallower than it really is."], [["What is refraction?", "Bending of light as it passes between media of different densities."], ["Snell’s law?", "n = sin i ÷ sin r"], ["Refractive index in terms of speed?", "n = c ÷ v (speed in vacuum ÷ speed in medium)"], ["Light entering glass from air bends…", "Towards the normal."], ["Why does a pool look shallower?", "Refraction makes the apparent depth less than the real depth."], ["Does n have a unit?", "No."]], [["Light going from air into glass bends…", "Towards the normal", "Away from the normal", "Does not bend"], ["Refractive index n = …", "sin i ÷ sin r", "sin r ÷ sin i", "i + r"], ["Refractive index has…", "No unit", "Unit of m/s", "Unit of degrees"], ["A pool looks shallower because of…", "Refraction", "Reflection", "Diffraction"], ["Light slows down when it enters…", "A denser medium", "A vacuum", "Space only"]]], ["💎", "6.2 Total Internal Reflection", "NbsO2ESetcw", "Bab 6.2 Pantulan Dalam Penuh", "Fizik Tingkatan 4 KSSM Bab 6.2 Pantulan Dalam Penuh", ["Total internal reflection happens when light goes from a denser to a less dense medium at an angle greater than the critical angle.", "Critical angle c: sin c = 1 ÷ n.", "Uses: optical fibres, prism periscopes, cat’s eyes and mirages."], [["Conditions for total internal reflection?", "Light goes from dense to less dense medium and angle of incidence > critical angle."], ["Critical angle formula?", "sin c = 1 ÷ n"], ["Name 2 applications.", "Optical fibres and periscopes."], ["At the critical angle, the angle of refraction is…", "90°."], ["What is a mirage?", "An image caused by total internal reflection in hot air layers."], ["Does TIR happen from air into glass?", "No, light must go from a denser to a less dense medium."]], [["TIR can only happen when light goes…", "Dense to less dense", "Less dense to dense", "In a vacuum only"], ["sin c = …", "1 ÷ n", "n", "n²"], ["Which uses TIR?", "Optical fibre", "Plane mirror", "Pinhole"], ["At the critical angle, angle of refraction is…", "90°", "0°", "45°"], ["If i > c, light is…", "Totally reflected", "Refracted out", "Absorbed"]]], ["🔍", "6.3 Lenses & Optics (Revision)", "ASmpx9QB8kE", "Awan Ilmu Fizik: Bab 6 revision", "Fizik Tingkatan 4 KSSM Bab 6.3 Pembentukan imej oleh kanta", ["Convex lenses converge light; concave lenses diverge it.", "Lens formula: 1/f = 1/u + 1/v. Linear magnification m = v ÷ u.", "Convex lens images can be real or virtual depending on object distance; a concave lens always gives a virtual, upright, diminished image."], [["Lens formula?", "1/f = 1/u + 1/v"], ["Magnification formula?", "m = v ÷ u (image height ÷ object height)"], ["Which lens converges light?", "Convex lens."], ["Concave lens image?", "Virtual, upright and diminished."], ["What is focal length?", "Distance from the lens to its focal point."], ["Object inside f of a convex lens gives…", "A virtual, upright, magnified image (magnifying glass)."]], [["Which lens is a magnifying glass?", "Convex", "Concave", "Plane"], ["The lens formula is…", "1/f = 1/u + 1/v", "f = u + v", "f = uv"], ["A concave lens always gives…", "Virtual, diminished image", "Real, magnified image", "No image"], ["Magnification m = …", "v ÷ u", "u ÷ v", "f ÷ u"], ["A convex lens… light.", "Converges", "Diverges", "Absorbs"]]]];
+const T=D.map(d=>({g:0,e:d[0],t:d[1],v:[d[2],d[3]],q:d[4],s:d[5],c:d[6],z:d[7].map(x=>[x[0],x.slice(1),0])}));
+// ---- original anime-style study buddies (SVG) ----
+const GIRLS=[{h:"#2e2a4a",d:"#1d1a33",a:"#7b9cff",ey:"#6a4fd6",t:1,m:["Calm and focused. Let’s go ✨","One step at a time. You’re doing well, good boy 💜","Small progress is still progress.","Good boy! Finish one topic today 📘","Mistakes just mean you’re learning.","I believe in you. Keep going!","Breathe, then try the quiz again 🌙","Proud of you for studying today."]},{h:"#2a1f33",d:"#150f1c",a:"#e5383b",ey:"#a3202b",t:3,m:["Study hard, shine bright 🌹","Good boy! That’s the spirit 👏","Discipline beats motivation. Show up today!","Elegant answers only. You can do it!","Every topic you master is a win 🏆","Good boy, keep that streak alive 🔥","Hard work now makes SPM easier later.","Stand tall. You’re getting better every day."]},{h:"#eaf0fa",d:"#aebbd6",a:"#ff8fb1",ey:"#3a8fd6",t:0,m:["Let’s learn together! ❄️","Good boy! Flip those cards 💫","You’re closer than you think 💙","One more question, then a break!","Smart and hardworking. I like that 🌟","Good boy, you’re leveling up!","Don’t give up, you’re almost there!","Be proud. You showed up today ✨"]}];
+function girl(i){const g=GIRLS[i%3],hair=g.h,dk=g.d;
+ const back=g.t==0?`<ellipse cx="14" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/><ellipse cx="106" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/>`:g.t==1?`<path d="M14 60Q8 124 26 150L42 122L42 60Z M106 60Q112 124 94 150L78 122L78 60Z" fill="${hair}" stroke="${dk}"/>`:`<path d="M82 22Q134 20 118 124Q110 72 90 46Z" fill="${hair}" stroke="${dk}"/>`;
+ const bow=g.t==3?`<path d="M82 24l-14-9v18z M82 24l14-9v18z" fill="${g.a}"/><circle cx="82" cy="24" r="4.5" fill="${g.a}"/>`:"";
+ return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="study buddy">${back}
+ <path d="M30 160Q60 112 90 160Z" fill="#fff" stroke="#e4def7"/><path d="M30 160Q60 112 90 160L84 160Q60 124 36 160Z" fill="${dk}" opacity=".35"/><path d="M52 124L60 138L68 124Z" fill="${g.a}"/>
+ <ellipse cx="60" cy="68" rx="42" ry="40" fill="${hair}" stroke="${dk}"/>
+ <ellipse cx="60" cy="72" rx="37" ry="36" fill="#ffe6d8"/>
+ <path d="M20 70Q18 20 60 18Q102 20 100 70Q90 44 76 46Q66 30 56 46Q38 40 20 70Z" fill="${hair}" stroke="${dk}"/>
+ <path d="M60 18Q62 36 56 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".5"/>
+ <ellipse cx="44" cy="74" rx="7" ry="10" fill="${g.ey}"/><ellipse cx="76" cy="74" rx="7" ry="10" fill="${g.ey}"/>
+ <ellipse cx="44" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/><ellipse cx="76" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/>
+ <circle cx="46.5" cy="70" r="3.2" fill="#fff"/><circle cx="78.5" cy="70" r="3.2" fill="#fff"/><circle cx="42.5" cy="79" r="1.6" fill="#fff"/><circle cx="74.5" cy="79" r="1.6" fill="#fff"/>
+ <ellipse cx="33" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/><ellipse cx="87" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/>
+ <path d="M53 90Q60 97 67 90" stroke="#c4506f" stroke-width="2.2" fill="none" stroke-linecap="round"/>${bow}
+ <path d="M84 30l4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1z" fill="${g.a}" transform="translate(-52 -6) scale(.7)"/></svg>`}
+const $=id=>document.getElementById(id);
+$("gs").innerHTML=[0,1,2].map(i=>girl(i)).join("");
+$("gs").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const i=[...$("gs").children].indexOf(s),m=GIRLS[i].m;const b=$("bub");let r;do{r=m[Math.floor(Math.random()*m.length)]}while(r===b.textContent&&m.length>1);b.textContent=r;b.style.animation="none";void b.offsetWidth;b.style.animation=""};
+// floating hearts & petals
+(function(){const sy=["💗","🌸","✨","💜","🌟"];let h="";for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s">${sy[i%5]}</span>`;document.body.insertAdjacentHTML("beforeend",h)})();
+function confetti(){const sy=["💗","✨","🌸","⭐","💜"];let h="";for(let i=0;i<26;i++)h+=`<span class="cf" style="left:${Math.random()*100}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.6}s">${sy[i%5]}</span>`;const d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+let S={};try{S=JSON.parse(localStorage.getItem("f4phy")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("f4phy",JSON.stringify(S))}catch(e){}};
+const vt=f=>(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?document.startViewTransition(f):f();
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ms=i=>((S[i]||{}).best||0)>=Math.ceil(T[i].z.length*.8);
+function home(){
+  let h="";G.forEach((g,gi)=>{h+=`<div class="grp">${g}</div><div class="glass list">`+T.map((t,i)=>t.g!==gi?"":`<button class="row" data-i="${i}" style="--n:${i}"><span class="ic" style="background:${GC[i%GC.length]}">${t.e}</span><b>${t.t}</b>${ms(i)?'<span class="badge">Mastered ⭐</span>':(S[i]||{}).best!=null?`<small>${S[i].best}/${t.z.length}</small>`:""}<span class="chev">›</span></button>`).join("")+"</div>"});
+  $("list").innerHTML=h;
+  const n=T.filter((t,i)=>ms(i)).length;$("lvl").textContent="Level "+(1+n)+" ⭐";$("pc").textContent=n+"/"+T.length+" mastered";$("pb").style.width=(n/T.length*100)+"%";
+}
+$("list").onclick=e=>{const r=e.target.closest(".row");if(r)openT(+r.dataset.i)};
+function openT(i){vt(()=>{$("home").classList.add("off");$("detail").className="on";render(i);scrollTo(0,0)})}
+function closeT(){vt(()=>{$("detail").className="";$("home").classList.remove("off");home()})}
+const embed=id=>`https://www.youtube-nocookie.com/embed/${id}`;
+const ytLink=id=>`https://www.youtube.com/watch?v=${id}`;
+function render(i){
+  const t=T[i];S[i]=S[i]||{};const has=!!t.v;
+  $("detail").innerHTML=`<button class="back" id="bk">‹ Topics</button>
+  <div class="dh"><h1>${t.e} ${t.t}</h1>${girl(i)}</div>
+  <div class="glass vid"><a class="watch" id="oy" target="_blank" rel="noopener" href="${ytLink(t.v[0])}"><span class="pl">▶</span><span><b>Watch the video</b><small>${t.v[1]} · opens in YouTube</small></span></a>
+    <div class="acts"><a class="btn g" target="_blank" rel="noopener" href="${yt(t.q)}">More videos ↗</a></div>
+    </div>
+  <div class="seg"><i id="pill"></i><button data-p="0">Summary</button><button data-p="1">Flashcards</button><button data-p="2">Quiz</button></div>
+  <div class="glass pn on" id="p0"><ul>${t.s.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pn" id="p1"></div><div class="glass pn" id="p2"></div>`;
+  $("bk").onclick=closeT;
+  document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+b.dataset.p;$("pill").style.transform=`translateX(${p*100}%)`;[0,1,2].forEach(k=>$("p"+k).classList.toggle("on",k===p))};
+  cards(i);quiz(i);
+}
+function cards(i){
+  const C=T[i].c;let k=0;const el=$("p1");
+  const draw=()=>{el.innerHTML=`<div class="fc" id="fc"><div class="fi"><div class="fa">${C[k][0]}</div><div class="fa b">${C[k][1]}</div></div></div><div class="nav"><button class="btn g" id="pv">‹</button><span>${k+1} / ${C.length} · tap card to flip</span><button class="btn g" id="nx">›</button></div>`;
+    $("fc").onclick=()=>$("fc").classList.toggle("f");$("pv").onclick=()=>{k=(k+C.length-1)%C.length;draw()};$("nx").onclick=()=>{k=(k+1)%C.length;draw()}};
+  draw();
+}
+function quiz(i){
+  const el=$("p2");let Q,k,sc,lock;
+  const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+  const start=()=>{Q=shuf(T[i].z).map(q=>{const ix=shuf(q[1].map((_,n)=>n));return[q[0],ix.map(n=>q[1][n]),ix.indexOf(q[2])]});k=0;sc=0;draw()};
+  const draw=()=>{
+    if(k>=Q.length){S[i].best=Math.max(S[i].best||0,sc);save();const pass=sc>=Math.ceil(Q.length*.8);if(pass)confetti();
+      el.innerHTML=`<div class="res">${girl(pass?(i+1):i)}<h2>${sc}/${Q.length}</h2><p>${pass?"Topic mastered! 🎉 You’re amazing 💕":"Nice try! Read the summary, flip the cards, then go again 💪"}</p><p class="hint">Get ${Math.ceil(Q.length*.8)} or more to master a topic.</p><button class="btn" id="rt">Try again</button></div>`;
+      $("rt").onclick=start;return}
+    lock=false;el.innerHTML=`<div class="hint">Question ${k+1} of ${Q.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${k/Q.length*100}%"></i></div><div class="q">${Q[k][0]}</div>`+Q[k][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest(".opt");if(!b||lock)return;lock=true;const j=+b.dataset.j,ok=Q[k][2];
+      b.classList.add(j===ok?"ok":"no");if(j!==ok)el.querySelector(`[data-j="${ok}"]`).classList.add("ok");if(j===ok)sc++;
+      setTimeout(()=>{k++;draw()},1000)}
+  };
+  start();
+}
+
+home();
+</script>
+</body>
+</html>

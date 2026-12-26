@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematik Tambahan Tingkatan 4 · Study Club</title>
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6e0ff;--bg3:#d9f0ff;--card:rgba(255,255,255,.72);--tx:#2a2140;--mu:#7a6f95;--ac:#ff5c8a;--ac2:#7b6cff;--ok:#30d158;--no:#ff453f;--bd:rgba(123,108,255,.18);--sp:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d0f33;--bg2:#12163f;--bg3:#0a2236;--card:rgba(40,32,70,.7);--tx:#f6f1ff;--mu:#b3a8d6;--bd:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:2}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate3d(0,-110vh,0) rotate(360deg);opacity:0}}
+.glass{background:var(--card);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 8px 30px rgba(123,108,255,.12)}
+.hero{padding:18px 14px 14px;text-align:center;margin-bottom:12px;overflow:hidden}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:2px 0 8px}
+.gs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:6px}
+.gs svg{width:30%;max-width:130px;animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .3s var(--sp)}
+.gs svg:nth-child(2){animation-delay:-1s;width:34%;max-width:150px}.gs svg:nth-child(3){animation-delay:-2s}
+.gs svg:active{transform:scale(1.12) rotate(-4deg)}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.bub{display:inline-block;background:#fff;color:#2a2140;border-radius:18px;padding:8px 14px;font-weight:600;font-size:.92rem;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.25);animation:pop .5s var(--sp)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lv{padding:14px 16px;margin-bottom:6px}.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .8s var(--sp)}
+.grp{font-size:.85rem;font-weight:700;color:var(--ac2);margin:22px 8px 8px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border:0;border-top:1px solid var(--bd);transition:background .25s,transform .3s var(--sp);width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:first-child{border-top:0}.row:active{transform:scale(.97);background:var(--bd)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;flex:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.row b{flex:1;font-weight:600}.row small{color:var(--mu)}.chev{color:var(--mu);font-size:1.2rem}
+.badge{font-size:.72rem;background:linear-gradient(90deg,#30d158,#2fe0b0);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700}
+#detail{display:none}#detail.on{display:block;animation:in .5s var(--sp)}#home.off{display:none}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;padding:6px 0}
+.dh{display:flex;align-items:center;gap:8px}.dh h1{font-size:1.5rem;margin:0;flex:1;letter-spacing:-.02em}.dh svg{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.vid{padding:14px;margin:12px 0}
+.frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.frame iframe{width:100%;height:100%;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .3s var(--sp)}
+.chip.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;display:inline-block;transition:transform .25s var(--sp)}
+.btn:active{transform:scale(.94)}.btn.g{background:var(--bd);color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hint{color:var(--mu);font-size:.8rem;margin:8px 0 0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--bd);margin:16px 0 14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;transition:transform .45s var(--sp)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:.9rem;padding:10px 0;cursor:pointer}
+.pn{display:none;padding:18px}.pn.on{display:block;animation:in .45s var(--sp)}
+.pn li{margin:0 0 12px}.pn ul{padding-left:20px;margin:0}
+.fc{perspective:1000px;height:210px;cursor:pointer;margin-bottom:12px}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--sp)}.fc.f .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;font-size:1.15rem;font-weight:700;background:var(--card);border:1px solid var(--bd)}
+.fa.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--sp),background .3s}
+.opt:active{transform:scale(.98)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.q{font-size:1.1rem;font-weight:700}.res{text-align:center}.res svg{width:120px;animation:bob 2s ease-in-out infinite}.res h2{font-size:2.4rem;margin:0}
+.cf{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+.glass,.row,.btn,.opt,.chip{will-change:transform}
+.row{animation:rowin .6s var(--sp) backwards;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translate3d(0,16px,0)}}
+.watch{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ac),var(--ac2),#4cc9f0,var(--ac));background-size:300% 100%;animation:shine 8s linear infinite;box-shadow:0 10px 26px rgba(123,108,255,.35);transition:transform .4s var(--sp)}
+.watch:active{transform:scale(.97)}
+@keyframes shine{to{background-position:300% 0}}
+.watch .pl{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ac);display:grid;place-items:center;font-size:1.5rem;flex:none;animation:pulse 2s ease-in-out infinite;padding-left:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0);transform:scale(1.06)}}
+.watch b{display:block;font-size:1.05rem}.watch small{opacity:.9}
+.pn.on,#detail.on{animation-duration:.55s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="home">
+  <div class="glass hero"><h1>Add Maths Club ➕</h1><p class="sub">Matematik Tambahan Tingkatan 4 · KSSM</p><div class="gs" id="gs"></div><div class="bub" id="bub">Let’s study together! ✨</div></div>
+  <div class="glass lv"><div style="display:flex;justify-content:space-between"><b id="lvl"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div></div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+</div>
+<script>
+const G=["Matematik Tambahan Tingkatan 4 · KSSM"];
+const GC=["linear-gradient(135deg,#ff7eb3,#ff5c8a)","linear-gradient(135deg,#6a85ff,#6ec6ff)","linear-gradient(135deg,#b392ff,#7b6cff)","linear-gradient(135deg,#34d399,#06b6d4)","linear-gradient(135deg,#fbbf24,#f97316)","linear-gradient(135deg,#f472b6,#a855f7)"];
+const PANDAI=[];
+// d = [emoji, title, YouTube id, video label, YouTube search, summary, flashcards, quiz(question, correct, wrong, wrong)]
+const D=[["🔀", "1 Functions (Fungsi)", "iIT324kmNOA", "KSSM Form 4 Add Maths Ch 1: full tutorial", "KSSM Form 4 Add Maths Chapter 1 Functions Fungsi", ["A function maps each object to exactly one image, written f: x → f(x). The domain is the set of objects; the range is the set of images.", "Composite function fg(x) = f(g(x)): apply g first, then f.", "The inverse function f⁻¹ undoes f. Only one-to-one functions have an inverse, and the graph of f⁻¹ is the reflection of f in y = x."], [["What is a function?", "A relation where every object has exactly one image."], ["Domain vs range?", "Domain: set of objects (inputs). Range: set of images (outputs)."], ["What does fg(x) mean?", "f(g(x)): apply g first, then f."], ["Is fg(x) always equal to gf(x)?", "No, they are usually different."], ["How do you find f⁻¹(x)?", "Let y = f(x), make x the subject, then replace y with x."], ["Which functions have an inverse?", "One-to-one functions."], ["Graph of f⁻¹ vs graph of f?", "A reflection in the line y = x."]], [["Given f(x) = 2x + 1 and g(x) = x², fg(x) = …", "2x² + 1", "(2x + 1)²", "2x³ + 1"], ["For f(x) = 3x − 2, f⁻¹(x) = …", "(x + 2) ÷ 3", "(x − 2) ÷ 3", "3x + 2"], ["If f(x) = x + 4, then f(5) = …", "9", "1", "20"], ["A function maps each object to… image(s).", "Exactly one", "Two", "No"], ["The line of reflection between f and f⁻¹ is…", "y = x", "y = 0", "x = 0"], ["In fg(x), which function is applied first?", "g", "f", "Both at once"]]], ["🧮", "2 Quadratic Functions", "dd9I58d-Kmc", "F4 Bab 2 Fungsi Kuadratik (2.1)", "F4 BAB 2 FUNGSI Kuadratik Persamaan dan Ketaksamaan kuadratik KSSM Matematik Tambahan", ["Solve ax² + bx + c = 0 by factorisation, completing the square or the formula x = (−b ± √(b² − 4ac)) ÷ 2a.", "Discriminant b² − 4ac: above 0 gives two different real roots, equal to 0 gives two equal roots, below 0 gives no real roots.", "For f(x) = a(x − p)² + q the turning point is (p, q). The graph opens upward if a > 0 and downward if a < 0. Sum of roots = −b/a and product = c/a."], [["Quadratic formula?", "x = (−b ± √(b² − 4ac)) ÷ 2a"], ["Discriminant?", "b² − 4ac"], ["b² − 4ac > 0 means…", "Two different real roots."], ["b² − 4ac = 0 means…", "Two equal real roots."], ["b² − 4ac < 0 means…", "No real roots."], ["Sum and product of roots?", "Sum = −b/a, product = c/a."], ["Turning point of f(x) = a(x − p)² + q?", "(p, q)"]], [["x² − 5x + 6 = 0 has roots…", "2 and 3", "−2 and −3", "1 and 6"], ["If b² − 4ac < 0, the equation has…", "No real roots", "Two equal roots", "Two different roots"], ["For x² + 4x + 4 = 0, the discriminant is…", "0", "16", "−16"], ["The graph of f(x) = −x² + 3 opens…", "Downward", "Upward", "Sideways"], ["Sum of roots of x² − 7x + 10 = 0?", "7", "−7", "10"], ["Turning point of f(x) = (x − 2)² + 5?", "(2, 5)", "(−2, 5)", "(2, −5)"]]], ["⚖️", "3 Simultaneous Equations (Sistem Persamaan)", "B2zmjXkHdlo", "Norazila Khalid: Nota Bab 3", "Nota Matematik Tambahan T4 KSSM Bab 3 Sistem Persamaan", ["3.1 Three linear equations in three variables: use elimination or substitution to reduce to two variables first.", "3.2 One linear and one non-linear equation: make one variable the subject of the linear equation, substitute it into the non-linear one, and solve the resulting quadratic equation.", "Always substitute back to find the other variable and check every pair (x, y)."], [["Method for one linear and one non-linear equation?", "Substitution: rearrange the linear equation, then substitute."], ["What do you usually get after substituting?", "A quadratic equation."], ["Why can there be two solutions?", "A quadratic equation can have two roots."], ["First step with 3 unknowns?", "Eliminate one variable to get two equations in two variables."], ["What should you do at the end?", "Substitute back and check the answers."], ["Linear vs non-linear?", "Linear has variables to power 1 only; non-linear has powers, products or roots."]], [["Solve x + y = 5 and xy = 6. One solution is…", "x = 2, y = 3", "x = 1, y = 4", "x = 6, y = −1"], ["Best method for one linear and one non-linear equation?", "Substitution", "Guessing", "Graph only"], ["Substituting y = 5 − x into xy = 6 gives…", "A quadratic equation", "A linear equation only", "No equation"], ["Which equation is non-linear?", "xy = 6", "x + y = 5", "2x − y = 1"], ["Three unknowns need…", "Three equations", "One equation", "Two equations only"]]], ["🔢", "4 Indices, Surds & Logarithms", "BtyBZkUfYSI", "Tutor Cemerlang: Bab 4", "TINGKATAN 4 MATEMATIK TAMBAHAN KSSM Bab 4 Indeks Surd Logaritma", ["Laws of indices: aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1 and a⁻ⁿ = 1/aⁿ.", "Surds: √a × √b = √(ab). Rationalise a denominator by multiplying by the surd (or its conjugate).", "Logarithms: log_a x = y means aʸ = x. log(xy) = log x + log y, log(x/y) = log x − log y, log xⁿ = n log x, and log_a b = log_c b ÷ log_c a."], [["aᵐ × aⁿ = ?", "aᵐ⁺ⁿ"], ["a⁻ⁿ = ?", "1/aⁿ"], ["What is a surd?", "An irrational root that can’t be simplified to a rational number, e.g. √2."], ["How do you rationalise 1/√2?", "Multiply top and bottom by √2 to get √2/2."], ["log_a x = y means…", "aʸ = x"], ["log(xy) = ?", "log x + log y"], ["Change of base?", "log_a b = log_c b ÷ log_c a"]], [["2³ × 2⁴ = …", "2⁷", "2¹²", "4⁷"], ["log₂ 8 = …", "3", "4", "2"], ["a⁰ = …", "1", "0", "a"], ["√3 × √12 = …", "6", "√15", "36"], ["log 10 + log 100 (base 10) = …", "3", "1000", "2"], ["Rationalising 1/√3 gives…", "√3/3", "3/√3", "1/3"]]], ["➕", "5.1 Arithmetic Progressions", "RG2Vt7_jZN0", "Tingkatan 4 Add Maths: Janjang Aritmetik", "Tingkatan 4 Matematik Tambahan Bab 5 Janjang Aritmetik", ["An arithmetic progression (AP) has a constant common difference d: Tₙ = a + (n − 1)d.", "Sum of the first n terms: Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l).", "Tₙ = Sₙ − Sₙ₋₁ for n ≥ 2."], [["nth term of an AP?", "Tₙ = a + (n − 1)d"], ["Sum of the first n terms?", "Sₙ = n/2 [2a + (n − 1)d]"], ["What is d?", "The common difference between consecutive terms."], ["Tₙ in terms of sums?", "Tₙ = Sₙ − Sₙ₋₁"], ["AP 3, 7, 11… what is d?", "4"], ["Sum using the last term l?", "Sₙ = n/2 (a + l)"]], [["AP 2, 5, 8, … The 10th term is…", "29", "28", "32"], ["The AP 3, 7, 11 has d = …", "4", "3", "7"], ["S₅ for a = 1, d = 2 is…", "25", "15", "11"], ["Which is an AP?", "5, 9, 13, 17", "2, 4, 8, 16", "1, 4, 9, 16"], ["Tₙ = Sₙ − …", "Sₙ₋₁", "Sₙ₊₁", "Tₙ₋₁"]]], ["✖️", "5.2 Geometric Progressions", "1ungnQmGuHc", "Part 2: Janjang Geometri", "Matematik Tambahan Tingkatan 4 Bab 5 Janjang Geometri KSSM", ["A geometric progression (GP) has a constant common ratio r: Tₙ = arⁿ⁻¹.", "Sum of n terms: Sₙ = a(1 − rⁿ) ÷ (1 − r) when r < 1, or a(rⁿ − 1) ÷ (r − 1) when r > 1.", "Sum to infinity: S∞ = a ÷ (1 − r), only when |r| < 1."], [["nth term of a GP?", "Tₙ = arⁿ⁻¹"], ["How do you find r?", "Divide any term by the previous term."], ["Sum of n terms when r < 1?", "Sₙ = a(1 − rⁿ) ÷ (1 − r)"], ["Sum to infinity?", "S∞ = a ÷ (1 − r)"], ["When does S∞ exist?", "When −1 < r < 1."], ["GP 2, 6, 18. What is r?", "3"]], [["GP 2, 6, 18, … The 4th term is…", "54", "36", "24"], ["GP 4, 2, 1 has r = …", "1/2", "2", "4"], ["S∞ for a = 6, r = 1/2 is…", "12", "6", "3"], ["S∞ exists when…", "|r| < 1", "r > 1", "r = 0 only"], ["Tₙ of a GP is…", "arⁿ⁻¹", "a + (n − 1)d", "arⁿ"]]], ["📈", "6.1 Linear Law: Linear & Non-Linear Relations", "4YNxI95oaUo", "Part 1: Hukum Linear (Cikgu Hasnulfikri)", "Matematik Tambahan Tingkatan 4 Bab 6 Hukum Linear Hubungan Linear dan Tak Linear", ["A linear relation gives a straight line when plotted. A non-linear relation can be changed into the form Y = mX + c.", "Examples: y = ax² + b → plot y against x² (gradient a, intercept b). y = axⁿ → log y = n log x + log a.", "Use the line of best fit to read values and find unknowns."], [["Equation of a straight line?", "Y = mX + c"], ["y = ax² + b: what do you plot?", "y against x² (gradient a, y-intercept b)."], ["How do you linearise y = axⁿ?", "log y = n log x + log a"], ["What is a line of best fit?", "A straight line passing through or near as many points as possible."], ["Gradient m means…", "Change in Y ÷ change in X."], ["What does c represent?", "The Y-intercept."]], [["For y = 2x² + 3, plot y against…", "x²", "x", "1/x"], ["In Y = mX + c, m is the…", "Gradient", "Intercept", "Origin"], ["y = axⁿ becomes linear when you plot log y against…", "log x", "x", "x²"], ["The Y-intercept is…", "c", "m", "X"], ["A line of best fit should…", "Pass near as many points as possible", "Join every point", "Always go through the origin"]]], ["📉", "6.2 Linear Law & Non-Linear Relations", "ELYdS7dFIjg", "Cikgu Syareena: 6.2 Hukum Linear", "MATEMATIK TAMBAHAN T4 BAB 6.2 HUKUM LINEAR DAN HUBUNGAN TAK LINEAR", ["Convert the equation to Y = mX + c, then match Y, X, m and c with the graph.", "y = a/x + b → plot y against 1/x. y = pqˣ → log y = (log q)x + log p. y/x = ax + b → plot y/x against x.", "The gradient and intercept of the line give the unknown constants."], [["How do you linearise y = a/x + b?", "Plot y against 1/x (gradient a, intercept b)."], ["How do you linearise y = pqˣ?", "log y = (log q)x + log p; plot log y against x."], ["Steps of linear law?", "Convert to Y = mX + c, identify Y, X, m and c, then use the graph."], ["After finding m and c, you can…", "Find the unknown constants in the original equation."], ["Why use logarithms?", "To turn an exponential or power relation into a straight line."], ["y = ax² + bx. How to linearise?", "Divide by x: y/x = ax + b, and plot y/x against x."]], [["y = a/x + b: plot y against…", "1/x", "x", "x²"], ["y = pqˣ: plot log y against…", "x", "log x", "y"], ["For y/x = ax + b, the gradient is…", "a", "b", "x"], ["The intercept of Y = mX + c is…", "c", "m", "X"], ["Linear law helps you find…", "Unknown constants", "Only the origin", "Only roots"]]], ["📍", "7 Coordinate Geometry", "rpdT-YXXGqw", "Add Maths Ch 7: Geometri Koordinat (SPM tips)", "Tingkatan 4 Matematik Tambahan Bab 7 Geometri Koordinat", ["Distance between (x₁, y₁) and (x₂, y₂) = √[(x₂ − x₁)² + (y₂ − y₁)²]. Midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2).", "Gradient m = (y₂ − y₁) ÷ (x₂ − x₁). Parallel lines have equal gradients; perpendicular lines have m₁m₂ = −1.", "Area of a polygon uses the shoelace method. A locus is the path of a point moving under a condition."], [["Distance formula?", "√[(x₂ − x₁)² + (y₂ − y₁)²]"], ["Midpoint formula?", "((x₁ + x₂)/2, (y₁ + y₂)/2)"], ["Gradient between two points?", "(y₂ − y₁) ÷ (x₂ − x₁)"], ["Parallel lines?", "Equal gradients."], ["Perpendicular lines?", "m₁ × m₂ = −1"], ["What is a locus?", "The path of a point that moves according to a rule."]], [["Midpoint of (2, 4) and (6, 8)?", "(4, 6)", "(8, 12)", "(2, 2)"], ["Gradient of the line through (1, 2) and (3, 6)?", "2", "1/2", "4"], ["Distance between (0, 0) and (3, 4)?", "5", "7", "25"], ["Two lines are perpendicular if m₁m₂ = …", "−1", "1", "0"], ["Parallel lines have…", "Equal gradients", "Gradients that multiply to −1", "No gradient"]]], ["➡️", "8 Vectors (Vektor)", "a8ysAR1O5BM", "Bab 8 (part 1): Pengenalan Vektor", "Bab 8 Matematik Tambahan Tingkatan 4 Vektor", ["A vector has magnitude and direction, e.g. →AB or a. In component form (x, y) = xi + yj.", "Magnitude |a| = √(x² + y²). Unit vector â = a ÷ |a|.", "Add and subtract vectors by adding or subtracting components. Parallel vectors: a = kb. Three points are collinear if one vector is a multiple of another."], [["What is a vector?", "A quantity with magnitude and direction."], ["Magnitude of (x, y)?", "√(x² + y²)"], ["Unit vector formula?", "â = a ÷ |a|"], ["Parallel vectors?", "One is a scalar multiple of the other: a = kb."], ["When are 3 points collinear?", "When →AB = k→BC."], ["→AB in terms of position vectors?", "→AB = →OB − →OA"]], [["Magnitude of (3, 4)?", "5", "7", "12"], ["→AB = …", "→OB − →OA", "→OA − →OB", "→OA + →OB"], ["Vectors a and 2a are…", "Parallel", "Perpendicular", "Equal"], ["A unit vector has magnitude…", "1", "0", "10"], ["If →AB = k→BC, points A, B and C are…", "Collinear", "Parallel lines", "Perpendicular"]]], ["📐", "9 Solution of Triangles", "u3zJpBhseA4", "Bab 9 (part 2): 9.2 Petua Kosinus", "Bab 9 Matematik Tambahan Tingkatan 4 Penyelesaian Segi Tiga", ["Sine rule: a/sin A = b/sin B = c/sin C. Use it with two angles and a side, or two sides and a non-included angle (the ambiguous case).", "Cosine rule: a² = b² + c² − 2bc cos A. Use it with three sides, or two sides and the included angle.", "Area of a triangle = ½ab sin C."], [["Sine rule?", "a/sin A = b/sin B = c/sin C"], ["Cosine rule?", "a² = b² + c² − 2bc cos A"], ["When do you use the cosine rule?", "Given 3 sides, or 2 sides and the included angle."], ["Area with two sides and the included angle?", "½ab sin C"], ["What is the ambiguous case?", "Two sides and a non-included angle can give two different triangles."], ["Cosine rule to find an angle?", "cos A = (b² + c² − a²) ÷ 2bc"]], [["Area of a triangle with sides 4, 5 and included angle 30°?", "5", "10", "20"], ["Given three sides, find an angle using…", "Cosine rule", "Sine rule", "Pythagoras only"], ["The sine rule is…", "a/sin A = b/sin B", "a sin A = b sin B", "a + b = sin A"], ["Area formula for a triangle is…", "½ab sin C", "ab cos C", "a² + b²"], ["The ambiguous case happens with…", "Two sides and a non-included angle", "Three sides", "Three angles"]]], ["💹", "10 Index Numbers (Nombor Indeks)", "0ZGS-KUltx8", "Norazila Khalid: Nota Bab 10", "Nota Matematik Tambahan T4 KSSM Bab 10 Nombor Indeks", ["Index number I = (Q₁ ÷ Q₀) × 100, where Q₀ is the base-year value and Q₁ is the current value.", "Composite index Ī = ΣIW ÷ ΣW, where W is the weightage of each item.", "Index numbers compare changes in price or quantity over time, e.g. the cost of living."], [["Index number formula?", "I = (Q₁ ÷ Q₀) × 100"], ["What is the base year?", "The year used for comparison (its index = 100)."], ["Composite index formula?", "Ī = ΣIW ÷ ΣW"], ["What is weightage?", "The importance given to each item."], ["Index 120 means…", "20% higher than the base year."], ["Use of index numbers?", "Compare changes in price, cost or quantity over time."]], [["Price was RM10 in the base year and RM12 now. Index?", "120", "12", "83"], ["The index in the base year is…", "100", "0", "1"], ["A composite index uses…", "Weightage", "Only prices", "Only years"], ["Index 150 means a… increase.", "50%", "150%", "15%"], ["Composite index formula is…", "ΣIW ÷ ΣW", "ΣW ÷ ΣI", "I × W"]]]];
+const T=D.map(d=>({g:0,e:d[0],t:d[1],v:[d[2],d[3]],q:d[4],s:d[5],c:d[6],z:d[7].map(x=>[x[0],x.slice(1),0])}));
+// ---- original anime-style study buddies (SVG) ----
+const GIRLS=[{h:"#2e2a4a",d:"#1d1a33",a:"#7b9cff",ey:"#6a4fd6",t:1,m:["Calm and focused. Let’s go ✨","One step at a time. You’re doing well, good boy 💜","Small progress is still progress.","Good boy! Finish one topic today 📘","Mistakes just mean you’re learning.","I believe in you. Keep going!","Breathe, then try the quiz again 🌙","Proud of you for studying today."]},{h:"#2a1f33",d:"#150f1c",a:"#e5383b",ey:"#a3202b",t:3,m:["Study hard, shine bright 🌹","Good boy! That’s the spirit 👏","Discipline beats motivation. Show up today!","Elegant answers only. You can do it!","Every topic you master is a win 🏆","Good boy, keep that streak alive 🔥","Hard work now makes SPM easier later.","Stand tall. You’re getting better every day."]},{h:"#eaf0fa",d:"#aebbd6",a:"#ff8fb1",ey:"#3a8fd6",t:0,m:["Let’s learn together! ❄️","Good boy! Flip those cards 💫","You’re closer than you think 💙","One more question, then a break!","Smart and hardworking. I like that 🌟","Good boy, you’re leveling up!","Don’t give up, you’re almost there!","Be proud. You showed up today ✨"]}];
+function girl(i){const g=GIRLS[i%3],hair=g.h,dk=g.d;
+ const back=g.t==0?`<ellipse cx="14" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/><ellipse cx="106" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/>`:g.t==1?`<path d="M14 60Q8 124 26 150L42 122L42 60Z M106 60Q112 124 94 150L78 122L78 60Z" fill="${hair}" stroke="${dk}"/>`:`<path d="M82 22Q134 20 118 124Q110 72 90 46Z" fill="${hair}" stroke="${dk}"/>`;
+ const bow=g.t==3?`<path d="M82 24l-14-9v18z M82 24l14-9v18z" fill="${g.a}"/><circle cx="82" cy="24" r="4.5" fill="${g.a}"/>`:"";
+ return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="study buddy">${back}
+ <path d="M30 160Q60 112 90 160Z" fill="#fff" stroke="#e4def7"/><path d="M30 160Q60 112 90 160L84 160Q60 124 36 160Z" fill="${dk}" opacity=".35"/><path d="M52 124L60 138L68 124Z" fill="${g.a}"/>
+ <ellipse cx="60" cy="68" rx="42" ry="40" fill="${hair}" stroke="${dk}"/>
+ <ellipse cx="60" cy="72" rx="37" ry="36" fill="#ffe6d8"/>
+ <path d="M20 70Q18 20 60 18Q102 20 100 70Q90 44 76 46Q66 30 56 46Q38 40 20 70Z" fill="${hair}" stroke="${dk}"/>
+ <path d="M60 18Q62 36 56 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".5"/>
+ <ellipse cx="44" cy="74" rx="7" ry="10" fill="${g.ey}"/><ellipse cx="76" cy="74" rx="7" ry="10" fill="${g.ey}"/>
+ <ellipse cx="44" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/><ellipse cx="76" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/>
+ <circle cx="46.5" cy="70" r="3.2" fill="#fff"/><circle cx="78.5" cy="70" r="3.2" fill="#fff"/><circle cx="42.5" cy="79" r="1.6" fill="#fff"/><circle cx="74.5" cy="79" r="1.6" fill="#fff"/>
+ <ellipse cx="33" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/><ellipse cx="87" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/>
+ <path d="M53 90Q60 97 67 90" stroke="#c4506f" stroke-width="2.2" fill="none" stroke-linecap="round"/>${bow}
+ <path d="M84 30l4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1z" fill="${g.a}" transform="translate(-52 -6) scale(.7)"/></svg>`}
+const $=id=>document.getElementById(id);
+$("gs").innerHTML=[0,1,2].map(i=>girl(i)).join("");
+$("gs").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const i=[...$("gs").children].indexOf(s),m=GIRLS[i].m;const b=$("bub");let r;do{r=m[Math.floor(Math.random()*m.length)]}while(r===b.textContent&&m.length>1);b.textContent=r;b.style.animation="none";void b.offsetWidth;b.style.animation=""};
+// floating hearts & petals
+(function(){const sy=["💗","🌸","✨","💜","🌟"];let h="";for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s">${sy[i%5]}</span>`;document.body.insertAdjacentHTML("beforeend",h)})();
+function confetti(){const sy=["💗","✨","🌸","⭐","💜"];let h="";for(let i=0;i<26;i++)h+=`<span class="cf" style="left:${Math.random()*100}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.6}s">${sy[i%5]}</span>`;const d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+let S={};try{S=JSON.parse(localStorage.getItem("f4am")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("f4am",JSON.stringify(S))}catch(e){}};
+const vt=f=>(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?document.startViewTransition(f):f();
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ms=i=>((S[i]||{}).best||0)>=Math.ceil(T[i].z.length*.8);
+function home(){
+  let h="";G.forEach((g,gi)=>{h+=`<div class="grp">${g}</div><div class="glass list">`+T.map((t,i)=>t.g!==gi?"":`<button class="row" data-i="${i}" style="--n:${i}"><span class="ic" style="background:${GC[i%GC.length]}">${t.e}</span><b>${t.t}</b>${ms(i)?'<span class="badge">Mastered ⭐</span>':(S[i]||{}).best!=null?`<small>${S[i].best}/${t.z.length}</small>`:""}<span class="chev">›</span></button>`).join("")+"</div>"});
+  $("list").innerHTML=h;
+  const n=T.filter((t,i)=>ms(i)).length;$("lvl").textContent="Level "+(1+n)+" ⭐";$("pc").textContent=n+"/"+T.length+" mastered";$("pb").style.width=(n/T.length*100)+"%";
+}
+$("list").onclick=e=>{const r=e.target.closest(".row");if(r)openT(+r.dataset.i)};
+function openT(i){vt(()=>{$("home").classList.add("off");$("detail").className="on";render(i);scrollTo(0,0)})}
+function closeT(){vt(()=>{$("detail").className="";$("home").classList.remove("off");home()})}
+const embed=id=>`https://www.youtube-nocookie.com/embed/${id}`;
+const ytLink=id=>`https://www.youtube.com/watch?v=${id}`;
+function render(i){
+  const t=T[i];S[i]=S[i]||{};const has=!!t.v;
+  $("detail").innerHTML=`<button class="back" id="bk">‹ Topics</button>
+  <div class="dh"><h1>${t.e} ${t.t}</h1>${girl(i)}</div>
+  <div class="glass vid"><a class="watch" id="oy" target="_blank" rel="noopener" href="${ytLink(t.v[0])}"><span class="pl">▶</span><span><b>Watch the video</b><small>${t.v[1]} · opens in YouTube</small></span></a>
+    <div class="acts"><a class="btn g" target="_blank" rel="noopener" href="${yt(t.q)}">More videos ↗</a></div>
+    </div>
+  <div class="seg"><i id="pill"></i><button data-p="0">Summary</button><button data-p="1">Flashcards</button><button data-p="2">Quiz</button></div>
+  <div class="glass pn on" id="p0"><ul>${t.s.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pn" id="p1"></div><div class="glass pn" id="p2"></div>`;
+  $("bk").onclick=closeT;
+  document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+b.dataset.p;$("pill").style.transform=`translateX(${p*100}%)`;[0,1,2].forEach(k=>$("p"+k).classList.toggle("on",k===p))};
+  cards(i);quiz(i);
+}
+function cards(i){
+  const C=T[i].c;let k=0;const el=$("p1");
+  const draw=()=>{el.innerHTML=`<div class="fc" id="fc"><div class="fi"><div class="fa">${C[k][0]}</div><div class="fa b">${C[k][1]}</div></div></div><div class="nav"><button class="btn g" id="pv">‹</button><span>${k+1} / ${C.length} · tap card to flip</span><button class="btn g" id="nx">›</button></div>`;
+    $("fc").onclick=()=>$("fc").classList.toggle("f");$("pv").onclick=()=>{k=(k+C.length-1)%C.length;draw()};$("nx").onclick=()=>{k=(k+1)%C.length;draw()}};
+  draw();
+}
+function quiz(i){
+  const el=$("p2");let Q,k,sc,lock;
+  const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+  const start=()=>{Q=shuf(T[i].z).map(q=>{const ix=shuf(q[1].map((_,n)=>n));return[q[0],ix.map(n=>q[1][n]),ix.indexOf(q[2])]});k=0;sc=0;draw()};
+  const draw=()=>{
+    if(k>=Q.length){S[i].best=Math.max(S[i].best||0,sc);save();const pass=sc>=Math.ceil(Q.length*.8);if(pass)confetti();
+      el.innerHTML=`<div class="res">${girl(pass?(i+1):i)}<h2>${sc}/${Q.length}</h2><p>${pass?"Topic mastered! 🎉 You’re amazing 💕":"Nice try! Read the summary, flip the cards, then go again 💪"}</p><p class="hint">Get ${Math.ceil(Q.length*.8)} or more to master a topic.</p><button class="btn" id="rt">Try again</button></div>`;
+      $("rt").onclick=start;return}
+    lock=false;el.innerHTML=`<div class="hint">Question ${k+1} of ${Q.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${k/Q.length*100}%"></i></div><div class="q">${Q[k][0]}</div>`+Q[k][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest(".opt");if(!b||lock)return;lock=true;const j=+b.dataset.j,ok=Q[k][2];
+      b.classList.add(j===ok?"ok":"no");if(j!==ok)el.querySelector(`[data-j="${ok}"]`).classList.add("ok");if(j===ok)sc++;
+      setTimeout(()=>{k++;draw()},1000)}
+  };
+  start();
+}
+
+home();
+</script>
+</body>
+</html>

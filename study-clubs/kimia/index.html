@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimia Tingkatan 4 · Study Club</title>
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6e0ff;--bg3:#d9f0ff;--card:rgba(255,255,255,.72);--tx:#2a2140;--mu:#7a6f95;--ac:#ff5c8a;--ac2:#7b6cff;--ok:#30d158;--no:#ff453f;--bd:rgba(123,108,255,.18);--sp:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d0f33;--bg2:#12163f;--bg3:#0a2236;--card:rgba(40,32,70,.7);--tx:#f6f1ff;--mu:#b3a8d6;--bd:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:2}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate3d(0,-110vh,0) rotate(360deg);opacity:0}}
+.glass{background:var(--card);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 8px 30px rgba(123,108,255,.12)}
+.hero{padding:18px 14px 14px;text-align:center;margin-bottom:12px;overflow:hidden}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:2px 0 8px}
+.gs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:6px}
+.gs svg{width:30%;max-width:130px;animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .3s var(--sp)}
+.gs svg:nth-child(2){animation-delay:-1s;width:34%;max-width:150px}.gs svg:nth-child(3){animation-delay:-2s}
+.gs svg:active{transform:scale(1.12) rotate(-4deg)}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.bub{display:inline-block;background:#fff;color:#2a2140;border-radius:18px;padding:8px 14px;font-weight:600;font-size:.92rem;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.25);animation:pop .5s var(--sp)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lv{padding:14px 16px;margin-bottom:6px}.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .8s var(--sp)}
+.grp{font-size:.85rem;font-weight:700;color:var(--ac2);margin:22px 8px 8px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border:0;border-top:1px solid var(--bd);transition:background .25s,transform .3s var(--sp);width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:first-child{border-top:0}.row:active{transform:scale(.97);background:var(--bd)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;flex:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.row b{flex:1;font-weight:600}.row small{color:var(--mu)}.chev{color:var(--mu);font-size:1.2rem}
+.badge{font-size:.72rem;background:linear-gradient(90deg,#30d158,#2fe0b0);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700}
+#detail{display:none}#detail.on{display:block;animation:in .5s var(--sp)}#home.off{display:none}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;padding:6px 0}
+.dh{display:flex;align-items:center;gap:8px}.dh h1{font-size:1.5rem;margin:0;flex:1;letter-spacing:-.02em}.dh svg{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.vid{padding:14px;margin:12px 0}
+.frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.frame iframe{width:100%;height:100%;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .3s var(--sp)}
+.chip.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;display:inline-block;transition:transform .25s var(--sp)}
+.btn:active{transform:scale(.94)}.btn.g{background:var(--bd);color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hint{color:var(--mu);font-size:.8rem;margin:8px 0 0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--bd);margin:16px 0 14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;transition:transform .45s var(--sp)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:.9rem;padding:10px 0;cursor:pointer}
+.pn{display:none;padding:18px}.pn.on{display:block;animation:in .45s var(--sp)}
+.pn li{margin:0 0 12px}.pn ul{padding-left:20px;margin:0}
+.fc{perspective:1000px;height:210px;cursor:pointer;margin-bottom:12px}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--sp)}.fc.f .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;font-size:1.15rem;font-weight:700;background:var(--card);border:1px solid var(--bd)}
+.fa.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--sp),background .3s}
+.opt:active{transform:scale(.98)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.q{font-size:1.1rem;font-weight:700}.res{text-align:center}.res svg{width:120px;animation:bob 2s ease-in-out infinite}.res h2{font-size:2.4rem;margin:0}
+.cf{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+.glass,.row,.btn,.opt,.chip{will-change:transform}
+.row{animation:rowin .6s var(--sp) backwards;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translate3d(0,16px,0)}}
+.watch{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ac),var(--ac2),#4cc9f0,var(--ac));background-size:300% 100%;animation:shine 8s linear infinite;box-shadow:0 10px 26px rgba(123,108,255,.35);transition:transform .4s var(--sp)}
+.watch:active{transform:scale(.97)}
+@keyframes shine{to{background-position:300% 0}}
+.watch .pl{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ac);display:grid;place-items:center;font-size:1.5rem;flex:none;animation:pulse 2s ease-in-out infinite;padding-left:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0);transform:scale(1.06)}}
+.watch b{display:block;font-size:1.05rem}.watch small{opacity:.9}
+.pn.on,#detail.on{animation-duration:.55s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="home">
+  <div class="glass hero"><h1>Kimia Club 🧪</h1><p class="sub">Kimia Tingkatan 4 · KSSM</p><div class="gs" id="gs"></div><div class="bub" id="bub">Let’s study together! ✨</div></div>
+  <div class="glass lv"><div style="display:flex;justify-content:space-between"><b id="lvl"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div></div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+</div>
+<script>
+const G=["Kimia Tingkatan 4 · KSSM"];
+const GC=["linear-gradient(135deg,#ff7eb3,#ff5c8a)","linear-gradient(135deg,#6a85ff,#6ec6ff)","linear-gradient(135deg,#b392ff,#7b6cff)","linear-gradient(135deg,#34d399,#06b6d4)","linear-gradient(135deg,#fbbf24,#f97316)","linear-gradient(135deg,#f472b6,#a855f7)"];
+const PANDAI=[];
+// d = [emoji, title, YouTube id, video label, YouTube search, summary, flashcards, quiz(question, correct, wrong, wrong)]
+const D=[["🧪", "1 Introduction to Chemistry", "HrWweXQ1RF4", "Kimia T4 KSSM Bab 1 (1.1–1.3)", "Kimia Tingkatan 4 KSSM Bab 1 Pengenalan kepada Kimia", ["Chemistry studies matter, its properties, structure and changes. Chemical technology is used in food, medicine, farming and industry.", "Scientific method: identify the problem, make a hypothesis, plan and carry out an experiment, collect data, analyse, and conclude.", "In the lab, use protective equipment, handle chemicals safely and dispose of waste properly."], [["What is a hypothesis?", "A testable statement that predicts a possible answer."], ["First step of the scientific method?", "Identify the problem."], ["Name 2 pieces of protective equipment.", "Safety goggles and a lab coat."], ["Manipulated variable?", "The variable you change on purpose."], ["Responding variable?", "The variable you measure as the result."], ["What do you do with chemical waste?", "Dispose of it in labelled containers."]], [["A testable prediction is a…", "Hypothesis", "Conclusion", "Result"], ["Which is protective equipment?", "Safety goggles", "Beaker", "Stopwatch"], ["The variable you change is…", "Manipulated", "Responding", "Fixed"], ["Chemistry is the study of…", "Matter and its changes", "Only plants", "Only space"], ["Which comes last?", "Make a conclusion", "Make a hypothesis", "Identify the problem"]]], ["⚛️", "2 Matter & Atomic Structure", "q5Wymlr8PsI", "Sir Thev: Bab 2 Jirim & Struktur Atom", "Kimia Tingkatan 4 Bab 2 Jirim dan Struktur Atom", ["Matter is made of particles (atoms, molecules, ions) in three states: solid, liquid and gas.", "An atom has protons and neutrons in the nucleus and electrons in shells. Proton number = number of protons; nucleon number = protons + neutrons.", "Isotopes are atoms of the same element with the same proton number but different numbers of neutrons."], [["Proton number?", "Number of protons in the nucleus."], ["Nucleon number?", "Protons + neutrons."], ["What are isotopes?", "Atoms of the same element with different numbers of neutrons."], ["Charge of an electron?", "Negative (−1)."], ["Where are neutrons found?", "In the nucleus."], ["Electron arrangement of sodium (Na, 11)?", "2.8.1"]], [["Nucleon number = …", "Protons + neutrons", "Protons only", "Electrons only"], ["Isotopes have different numbers of…", "Neutrons", "Protons", "Shells always"], ["Which particle has no charge?", "Neutron", "Proton", "Electron"], ["Electron arrangement of carbon (6)?", "2.4", "2.2.2", "4.2"], ["Where is most of an atom’s mass?", "Nucleus", "Outer shell", "Empty space"]]], ["🔢", "3.1 The Mole Concept", "CUPLRUz9tJ4", "Cikgu Kwee: Mol atom & molekul", "Kimia Tingkatan 4 KSSM Bab 3 Konsep Mol", ["One mole contains 6.02 × 10²³ particles (Avogadro constant).", "Moles = mass ÷ molar mass = number of particles ÷ 6.02 × 10²³.", "One mole of any gas occupies 24 dm³ at room conditions (22.4 dm³ at STP)."], [["Avogadro constant?", "6.02 × 10²³ per mole."], ["Moles from mass?", "n = mass ÷ molar mass"], ["Molar volume at room conditions?", "24 dm³ per mole."], ["Molar volume at STP?", "22.4 dm³ per mole."], ["Relative atomic mass of carbon?", "12."], ["Moles in 12 g of carbon?", "1 mole."]], [["1 mole contains…", "6.02 × 10²³ particles", "6.02 × 10²⁰ particles", "100 particles"], ["Moles in 36 g of water (M = 18)?", "2", "1", "18"], ["Molar volume of gas at room conditions?", "24 dm³", "22 dm³", "12 dm³"], ["Number of moles = …", "mass ÷ molar mass", "mass × molar mass", "molar mass ÷ mass"], ["Particles in 2 moles?", "12.04 × 10²³", "6.02 × 10²³", "3.01 × 10²³"]]], ["📐", "3.2 Empirical Formula", "f5fVV454Yt4", "Cikgu Kwee: Formula Empirik", "Kimia Tingkatan 4 KSSM Bab 3 Formula Empirik", ["The empirical formula is the simplest whole-number ratio of atoms in a compound. The molecular formula is the actual number of atoms.", "To find it: write the masses, divide by relative atomic mass to get moles, then divide by the smallest number.", "Molecular formula = (empirical formula)ₙ, where n = molar mass ÷ empirical formula mass."], [["Empirical formula meaning?", "Simplest whole-number ratio of atoms."], ["Molecular formula meaning?", "Actual number of atoms of each element in a molecule."], ["Step 1 to find the empirical formula?", "Convert masses to moles."], ["Step 2?", "Divide all moles by the smallest value."], ["Empirical formula of glucose C₆H₁₂O₆?", "CH₂O"], ["How do you get n?", "n = molar mass ÷ empirical formula mass."]], [["Empirical formula of H₂O₂ is…", "HO", "H₂O", "H₂O₂"], ["Which gives the simplest ratio?", "Empirical formula", "Molecular formula", "Structural formula"], ["After finding moles, you…", "Divide by the smallest", "Add them", "Multiply by 6.02"], ["C₂H₄ has the empirical formula…", "CH₂", "C₂H₄", "CH₄"], ["Molecular formula = (empirical formula) × …", "n", "mass", "6.02"]]], ["⚖️", "3.3 Chemical Equations", "Hzca2cS2Wpk", "Cikgu Kwee: Menulis persamaan kimia", "Kimia Tingkatan 4 KSSM Bab 3 Persamaan Kimia", ["A chemical equation shows reactants → products with correct formulae.", "Balance it by putting numbers in front of formulae so each element has the same number of atoms on both sides.", "State symbols: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water."], [["What does (aq) mean?", "Dissolved in water."], ["Reactants vs products?", "Reactants are on the left; products on the right."], ["Why balance an equation?", "Atoms are conserved in a reaction."], ["Balance: H₂ + O₂ → H₂O", "2H₂ + O₂ → 2H₂O"], ["Symbol for gas?", "(g)"], ["Can you change subscripts to balance?", "No, only change the coefficients in front."]], [["2H₂ + O₂ → 2H₂O. How many H atoms on the left?", "4", "2", "6"], ["(s) means…", "Solid", "Solution", "Steam"], ["A balanced equation shows…", "Equal atoms on both sides", "Equal molecules", "Equal colours"], ["Reactants are written…", "On the left", "On the right", "Above the arrow only"], ["To balance you change the…", "Coefficients", "Subscripts", "Arrows"]]], ["🧱", "4 Periodic Table of Elements", "OtPl4hn98h8", "Miss Anis: Bab 4 Jadual Berkala", "Kimia Tingkatan 4 KSSM Bab 4 Jadual Berkala Unsur", ["Elements are arranged by increasing proton number in groups (columns) and periods (rows).", "Group 1 (alkali metals) get more reactive down the group; Group 17 (halogens) get less reactive down the group.", "Group 18 (noble gases) are unreactive because they have stable full outer shells."], [["How is the modern periodic table arranged?", "By increasing proton number."], ["Group 1 name?", "Alkali metals."], ["Group 17 name?", "Halogens."], ["Group 18 name?", "Noble gases."], ["Why are noble gases unreactive?", "They have a full, stable outer shell."], ["Reactivity down Group 1?", "Increases."]], [["Group 18 elements are…", "Unreactive", "Very reactive", "Radioactive only"], ["Down Group 1, reactivity…", "Increases", "Decreases", "Stays the same"], ["Down Group 17, reactivity…", "Decreases", "Increases", "Stays the same"], ["Rows in the periodic table are called…", "Periods", "Groups", "Series"], ["Group 17 elements are called…", "Halogens", "Alkali metals", "Noble gases"]]], ["🔗", "5 Chemical Bonds", "pGnkUHCJIf0", "Cyan Lite: Bab 5 Ikatan Kimia", "Kimia Tingkatan 4 Bab 5 Ikatan Kimia", ["Atoms bond to achieve a stable octet (or duplet) electron arrangement.", "Ionic bond: transfer of electrons from a metal to a non-metal, forming ions. Covalent bond: sharing of electrons between non-metals.", "Ionic compounds have high melting points and conduct electricity when molten or dissolved; covalent compounds usually have low melting points and don’t conduct."], [["Ionic bond?", "Transfer of electrons from a metal to a non-metal."], ["Covalent bond?", "Sharing of electrons between non-metal atoms."], ["Octet rule?", "Atoms aim for 8 electrons in their outer shell."], ["Do solid ionic compounds conduct?", "No, only when molten or dissolved."], ["A metal atom that loses electrons forms…", "A positive ion (cation)."], ["Dative bond?", "A covalent bond where one atom provides both electrons."]], [["NaCl has which bond?", "Ionic", "Covalent", "Metallic only"], ["Sharing of electrons is…", "Covalent bond", "Ionic bond", "Hydrogen bond"], ["Metals tend to…", "Lose electrons", "Gain electrons", "Share electrons"], ["Which has a low melting point?", "Covalent compound", "Ionic compound", "Both the same"], ["Ionic compounds conduct electricity when…", "Molten or dissolved", "Solid", "Never"]]], ["🍋", "6.1 Acids, Bases & pH", "eBi_cHRlqc0", "Cikgu Kwee: Sifat kimia asid", "Kimia Tingkatan 4 KSSM Bab 6 Asid Bes dan Garam", ["Acids produce H⁺ ions in water; alkalis produce OH⁻ ions. pH below 7 is acidic, 7 is neutral and above 7 is alkaline.", "Acid + base → salt + water; acid + metal → salt + hydrogen; acid + carbonate → salt + water + carbon dioxide.", "Strong acids ionise completely in water; weak acids ionise partially."], [["Ion produced by acids in water?", "Hydrogen ion, H⁺"], ["Ion produced by alkalis?", "Hydroxide ion, OH⁻"], ["pH of a neutral solution?", "7"], ["Acid + base gives…", "Salt and water (neutralisation)."], ["Acid + metal gives…", "Salt and hydrogen gas."], ["Acid + carbonate gives…", "Salt, water and carbon dioxide."]], [["pH 3 is…", "Acidic", "Neutral", "Alkaline"], ["Alkalis produce…", "OH⁻ ions", "H⁺ ions", "Cl⁻ ions"], ["Acid + base →", "Salt + water", "Salt + hydrogen", "Gas only"], ["Which gas turns limewater cloudy?", "Carbon dioxide", "Hydrogen", "Oxygen"], ["A strong acid ionises…", "Completely", "Partially", "Not at all"]]], ["🧂", "6.2 Preparing Salts", "tmd7dpa2J60", "Cikgu Norbaya: Penyediaan garam", "Kimia Tingkatan 4 Penyediaan Garam Bab 6", ["Soluble salts are made by reacting an acid with an alkali, metal, metal oxide or carbonate.", "Insoluble salts are made by double decomposition: mix two soluble salt solutions to form a precipitate, then filter.", "Rules: all nitrates and all sodium, potassium and ammonium salts are soluble."], [["How do you make an insoluble salt?", "Double decomposition (precipitation), then filter."], ["Name a soluble salt group.", "Nitrates, or sodium, potassium and ammonium salts."], ["Neutralisation produces…", "Salt and water."], ["Why filter the precipitate?", "To separate the insoluble salt."], ["Is lead(II) chloride soluble in cold water?", "No, it is insoluble."], ["Why wash the precipitate with distilled water?", "To remove impurities."]], [["Insoluble salts are prepared by…", "Double decomposition", "Evaporation only", "Distillation"], ["Which is soluble?", "Sodium nitrate", "Lead(II) sulphate", "Barium sulphate"], ["After the precipitate forms, you…", "Filter it", "Boil it", "Freeze it"], ["Neutralisation gives…", "Salt and water", "Hydrogen", "Oxygen"], ["All nitrates are…", "Soluble", "Insoluble", "Gases"]]], ["⚡", "7.1 Factors Affecting Reaction Rate", "1tvXb79mIWQ", "Nota Kimia T4: Faktor kadar tindak balas", "Kimia Tingkatan 4 KSSM Bab 7.2 Faktor Kadar Tindak Balas", ["Rate of reaction = amount of reactant used (or product formed) ÷ time.", "Factors that increase the rate: smaller particle size, higher concentration, higher temperature, a catalyst, and higher pressure for gases.", "A catalyst speeds up a reaction without being used up."], [["Rate of reaction formula?", "Change in amount ÷ time."], ["Effect of higher temperature?", "Faster reaction."], ["Effect of smaller particles?", "Larger surface area, faster reaction."], ["What is a catalyst?", "A substance that speeds up a reaction and is not used up."], ["Effect of higher concentration?", "More particles per volume, faster reaction."], ["Name 3 factors.", "Temperature, concentration, particle size, catalyst or pressure."]], [["Powdered marble reacts faster than lumps because of…", "Larger surface area", "Lower temperature", "Less acid"], ["A catalyst…", "Speeds up the reaction", "Slows it down", "Is used up"], ["Raising temperature makes the rate…", "Increase", "Decrease", "Stay the same"], ["Which is NOT a factor?", "Colour of the beaker", "Concentration", "Temperature"], ["Higher concentration means…", "More particles per volume", "Fewer particles", "No change"]]], ["💥", "7.2 Collision Theory", "U3NKnuTCYvY", "Nota Kimia T4: 7.4 Teori Perlanggaran", "Kimia Tingkatan 4 KSSM Bab 7 Teori Perlanggaran", ["Reactions happen when particles collide with enough energy (activation energy) and the correct orientation. These are effective collisions.", "More frequent effective collisions mean a faster reaction.", "Temperature, concentration, particle size and catalysts change how often effective collisions happen."], [["What is an effective collision?", "A collision with enough energy and the correct orientation."], ["What is activation energy?", "The minimum energy needed for a reaction to happen."], ["Why does higher temperature raise the rate?", "Particles move faster, so more collisions have enough energy."], ["How does a catalyst work?", "It lowers the activation energy."], ["Does every collision lead to a reaction?", "No, only effective collisions."], ["Higher frequency of effective collisions means…", "A higher rate of reaction."]], [["A collision that leads to a reaction is…", "Effective", "Elastic", "Random"], ["A catalyst… activation energy.", "Lowers", "Raises", "Removes"], ["Higher temperature makes particles…", "Move faster", "Move slower", "Stop"], ["The minimum energy to react is…", "Activation energy", "Kinetic energy", "Heat of solution"], ["More effective collisions give…", "A faster reaction", "A slower reaction", "No reaction"]]], ["🏭", "8 Manufactured Substances in Industry", "niiNGvCMu_Y", "Cikgu Hani: Bab 8 Bahan Buatan", "KSSM KIMIA T4 BAB 8 Bahan Buatan Dalam Industri", ["An alloy is a mixture of a metal with other elements. It is stronger, harder and resists corrosion better than a pure metal.", "Glass is mainly silica (silicon dioxide). Ceramics are hard, brittle, heat-resistant and don’t conduct electricity.", "Composite materials combine two or more materials for better properties (e.g. fibreglass, reinforced concrete)."], [["What is an alloy?", "A mixture of a metal with one or more other elements."], ["Why are alloys harder than pure metals?", "Different-sized atoms stop the layers from sliding easily."], ["Example of an alloy?", "Brass, bronze or steel."], ["Main component of glass?", "Silica (silicon dioxide)."], ["Name a property of ceramics.", "Hard, brittle, heat-resistant, non-conducting."], ["What is a composite material?", "Two or more materials combined for better properties."]], [["Brass is an alloy of…", "Copper and zinc", "Iron and carbon", "Tin and lead"], ["Alloys are usually… than pure metals.", "Harder", "Softer", "More fragile"], ["Main component of glass?", "Silica", "Iron", "Carbon"], ["Reinforced concrete is a…", "Composite", "Pure metal", "Glass"], ["Ceramics are…", "Heat-resistant", "Good conductors", "Soft"]]]];
+const T=D.map(d=>({g:0,e:d[0],t:d[1],v:[d[2],d[3]],q:d[4],s:d[5],c:d[6],z:d[7].map(x=>[x[0],x.slice(1),0])}));
+// ---- original anime-style study buddies (SVG) ----
+const GIRLS=[{h:"#2e2a4a",d:"#1d1a33",a:"#7b9cff",ey:"#6a4fd6",t:1,m:["Calm and focused. Let’s go ✨","One step at a time. You’re doing well, good boy 💜","Small progress is still progress.","Good boy! Finish one topic today 📘","Mistakes just mean you’re learning.","I believe in you. Keep going!","Breathe, then try the quiz again 🌙","Proud of you for studying today."]},{h:"#2a1f33",d:"#150f1c",a:"#e5383b",ey:"#a3202b",t:3,m:["Study hard, shine bright 🌹","Good boy! That’s the spirit 👏","Discipline beats motivation. Show up today!","Elegant answers only. You can do it!","Every topic you master is a win 🏆","Good boy, keep that streak alive 🔥","Hard work now makes SPM easier later.","Stand tall. You’re getting better every day."]},{h:"#eaf0fa",d:"#aebbd6",a:"#ff8fb1",ey:"#3a8fd6",t:0,m:["Let’s learn together! ❄️","Good boy! Flip those cards 💫","You’re closer than you think 💙","One more question, then a break!","Smart and hardworking. I like that 🌟","Good boy, you’re leveling up!","Don’t give up, you’re almost there!","Be proud. You showed up today ✨"]}];
+function girl(i){const g=GIRLS[i%3],hair=g.h,dk=g.d;
+ const back=g.t==0?`<ellipse cx="14" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/><ellipse cx="106" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/>`:g.t==1?`<path d="M14 60Q8 124 26 150L42 122L42 60Z M106 60Q112 124 94 150L78 122L78 60Z" fill="${hair}" stroke="${dk}"/>`:`<path d="M82 22Q134 20 118 124Q110 72 90 46Z" fill="${hair}" stroke="${dk}"/>`;
+ const bow=g.t==3?`<path d="M82 24l-14-9v18z M82 24l14-9v18z" fill="${g.a}"/><circle cx="82" cy="24" r="4.5" fill="${g.a}"/>`:"";
+ return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="study buddy">${back}
+ <path d="M30 160Q60 112 90 160Z" fill="#fff" stroke="#e4def7"/><path d="M30 160Q60 112 90 160L84 160Q60 124 36 160Z" fill="${dk}" opacity=".35"/><path d="M52 124L60 138L68 124Z" fill="${g.a}"/>
+ <ellipse cx="60" cy="68" rx="42" ry="40" fill="${hair}" stroke="${dk}"/>
+ <ellipse cx="60" cy="72" rx="37" ry="36" fill="#ffe6d8"/>
+ <path d="M20 70Q18 20 60 18Q102 20 100 70Q90 44 76 46Q66 30 56 46Q38 40 20 70Z" fill="${hair}" stroke="${dk}"/>
+ <path d="M60 18Q62 36 56 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".5"/>
+ <ellipse cx="44" cy="74" rx="7" ry="10" fill="${g.ey}"/><ellipse cx="76" cy="74" rx="7" ry="10" fill="${g.ey}"/>
+ <ellipse cx="44" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/><ellipse cx="76" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/>
+ <circle cx="46.5" cy="70" r="3.2" fill="#fff"/><circle cx="78.5" cy="70" r="3.2" fill="#fff"/><circle cx="42.5" cy="79" r="1.6" fill="#fff"/><circle cx="74.5" cy="79" r="1.6" fill="#fff"/>
+ <ellipse cx="33" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/><ellipse cx="87" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/>
+ <path d="M53 90Q60 97 67 90" stroke="#c4506f" stroke-width="2.2" fill="none" stroke-linecap="round"/>${bow}
+ <path d="M84 30l4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1z" fill="${g.a}" transform="translate(-52 -6) scale(.7)"/></svg>`}
+const $=id=>document.getElementById(id);
+$("gs").innerHTML=[0,1,2].map(i=>girl(i)).join("");
+$("gs").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const i=[...$("gs").children].indexOf(s),m=GIRLS[i].m;const b=$("bub");let r;do{r=m[Math.floor(Math.random()*m.length)]}while(r===b.textContent&&m.length>1);b.textContent=r;b.style.animation="none";void b.offsetWidth;b.style.animation=""};
+// floating hearts & petals
+(function(){const sy=["💗","🌸","✨","💜","🌟"];let h="";for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s">${sy[i%5]}</span>`;document.body.insertAdjacentHTML("beforeend",h)})();
+function confetti(){const sy=["💗","✨","🌸","⭐","💜"];let h="";for(let i=0;i<26;i++)h+=`<span class="cf" style="left:${Math.random()*100}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.6}s">${sy[i%5]}</span>`;const d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+let S={};try{S=JSON.parse(localStorage.getItem("f4chem")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("f4chem",JSON.stringify(S))}catch(e){}};
+const vt=f=>(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?document.startViewTransition(f):f();
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ms=i=>((S[i]||{}).best||0)>=Math.ceil(T[i].z.length*.8);
+function home(){
+  let h="";G.forEach((g,gi)=>{h+=`<div class="grp">${g}</div><div class="glass list">`+T.map((t,i)=>t.g!==gi?"":`<button class="row" data-i="${i}" style="--n:${i}"><span class="ic" style="background:${GC[i%GC.length]}">${t.e}</span><b>${t.t}</b>${ms(i)?'<span class="badge">Mastered ⭐</span>':(S[i]||{}).best!=null?`<small>${S[i].best}/${t.z.length}</small>`:""}<span class="chev">›</span></button>`).join("")+"</div>"});
+  $("list").innerHTML=h;
+  const n=T.filter((t,i)=>ms(i)).length;$("lvl").textContent="Level "+(1+n)+" ⭐";$("pc").textContent=n+"/"+T.length+" mastered";$("pb").style.width=(n/T.length*100)+"%";
+}
+$("list").onclick=e=>{const r=e.target.closest(".row");if(r)openT(+r.dataset.i)};
+function openT(i){vt(()=>{$("home").classList.add("off");$("detail").className="on";render(i);scrollTo(0,0)})}
+function closeT(){vt(()=>{$("detail").className="";$("home").classList.remove("off");home()})}
+const embed=id=>`https://www.youtube-nocookie.com/embed/${id}`;
+const ytLink=id=>`https://www.youtube.com/watch?v=${id}`;
+function render(i){
+  const t=T[i];S[i]=S[i]||{};const has=!!t.v;
+  $("detail").innerHTML=`<button class="back" id="bk">‹ Topics</button>
+  <div class="dh"><h1>${t.e} ${t.t}</h1>${girl(i)}</div>
+  <div class="glass vid"><a class="watch" id="oy" target="_blank" rel="noopener" href="${ytLink(t.v[0])}"><span class="pl">▶</span><span><b>Watch the video</b><small>${t.v[1]} · opens in YouTube</small></span></a>
+    <div class="acts"><a class="btn g" target="_blank" rel="noopener" href="${yt(t.q)}">More videos ↗</a></div>
+    </div>
+  <div class="seg"><i id="pill"></i><button data-p="0">Summary</button><button data-p="1">Flashcards</button><button data-p="2">Quiz</button></div>
+  <div class="glass pn on" id="p0"><ul>${t.s.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pn" id="p1"></div><div class="glass pn" id="p2"></div>`;
+  $("bk").onclick=closeT;
+  document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+b.dataset.p;$("pill").style.transform=`translateX(${p*100}%)`;[0,1,2].forEach(k=>$("p"+k).classList.toggle("on",k===p))};
+  cards(i);quiz(i);
+}
+function cards(i){
+  const C=T[i].c;let k=0;const el=$("p1");
+  const draw=()=>{el.innerHTML=`<div class="fc" id="fc"><div class="fi"><div class="fa">${C[k][0]}</div><div class="fa b">${C[k][1]}</div></div></div><div class="nav"><button class="btn g" id="pv">‹</button><span>${k+1} / ${C.length} · tap card to flip</span><button class="btn g" id="nx">›</button></div>`;
+    $("fc").onclick=()=>$("fc").classList.toggle("f");$("pv").onclick=()=>{k=(k+C.length-1)%C.length;draw()};$("nx").onclick=()=>{k=(k+1)%C.length;draw()}};
+  draw();
+}
+function quiz(i){
+  const el=$("p2");let Q,k,sc,lock;
+  const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+  const start=()=>{Q=shuf(T[i].z).map(q=>{const ix=shuf(q[1].map((_,n)=>n));return[q[0],ix.map(n=>q[1][n]),ix.indexOf(q[2])]});k=0;sc=0;draw()};
+  const draw=()=>{
+    if(k>=Q.length){S[i].best=Math.max(S[i].best||0,sc);save();const pass=sc>=Math.ceil(Q.length*.8);if(pass)confetti();
+      el.innerHTML=`<div class="res">${girl(pass?(i+1):i)}<h2>${sc}/${Q.length}</h2><p>${pass?"Topic mastered! 🎉 You’re amazing 💕":"Nice try! Read the summary, flip the cards, then go again 💪"}</p><p class="hint">Get ${Math.ceil(Q.length*.8)} or more to master a topic.</p><button class="btn" id="rt">Try again</button></div>`;
+      $("rt").onclick=start;return}
+    lock=false;el.innerHTML=`<div class="hint">Question ${k+1} of ${Q.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${k/Q.length*100}%"></i></div><div class="q">${Q[k][0]}</div>`+Q[k][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest(".opt");if(!b||lock)return;lock=true;const j=+b.dataset.j,ok=Q[k][2];
+      b.classList.add(j===ok?"ok":"no");if(j!==ok)el.querySelector(`[data-j="${ok}"]`).classList.add("ok");if(j===ok)sc++;
+      setTimeout(()=>{k++;draw()},1000)}
+  };
+  start();
+}
+
+home();
+</script>
+</body>
+</html>
