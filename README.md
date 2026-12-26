@@ -8,6 +8,11 @@ On an iPad, tap the link above to open the dashboard in Safari. You can use Safa
 
 ## Study Club
 
+The Add Maths, Physics and Kimia clubs are independent versions based on the dashboard study materials.
+
+- **[Open Add Maths Study Club](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/add-maths/)**
+- **[Open Physics Study Club](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/physics/)**
+- **[Open Kimia Study Club](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/kimia/)**
 - **[Open Sains Komputer T4 Study Club](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/sains-komputer/)** ? opens as a separate website on iPad or computer.
 
 For local development, open [`index.html`](index.html) in a modern browser. The GitHub file link shows the source; use the dashboard link above to study online. The home view links to the Kimia, Sejarah, Science, [Maths](index.html#Maths), and [Physics](index.html#Physics) and [Sains Komputer](index.html#Sains%20Komputer) and [Add Maths](index.html#Add%20Maths) and [Pendidikan Islam](index.html#Pendidikan%20Islam) dashboards; the other subject spaces are prepared for their materials.
