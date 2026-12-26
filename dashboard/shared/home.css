@@ -104,5 +104,3 @@ h1 { font: 500 clamp(42px,5vw,78px)/1.03 Georgia,'Times New Roman',serif; letter
 .study-club-links p { margin:4px 0 0; color:#d3d4e1; }
 .study-club-links a { display:inline-flex; align-items:center; gap:10px; padding:11px 15px; min-height:44px; border-radius:10px; background:#c7eee3; color:#102d2b; font-weight:700; text-decoration:none; }
 .study-club-links a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-
-.study-club-buttons { display:flex; flex-wrap:wrap; gap:8px; }
