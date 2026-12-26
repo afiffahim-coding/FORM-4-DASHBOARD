@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sains Komputer T4 · Study Club</title>
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6e0ff;--bg3:#d9f0ff;--card:rgba(255,255,255,.72);--tx:#2a2140;--mu:#7a6f95;--ac:#ff5c8a;--ac2:#7b6cff;--ok:#30d158;--no:#ff453f;--bd:rgba(123,108,255,.18);--sp:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d0f33;--bg2:#12163f;--bg3:#0a2236;--card:rgba(40,32,70,.7);--tx:#f6f1ff;--mu:#b3a8d6;--bd:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:2}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate3d(0,-110vh,0) rotate(360deg);opacity:0}}
+.glass{background:var(--card);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 8px 30px rgba(123,108,255,.12)}
+.hero{padding:18px 14px 14px;text-align:center;margin-bottom:12px;overflow:hidden}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:2px 0 8px}
+.gs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:6px}
+.gs svg{width:30%;max-width:130px;animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .3s var(--sp)}
+.gs svg:nth-child(2){animation-delay:-1s;width:34%;max-width:150px}.gs svg:nth-child(3){animation-delay:-2s}
+.gs svg:active{transform:scale(1.12) rotate(-4deg)}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.bub{display:inline-block;background:#fff;color:#2a2140;border-radius:18px;padding:8px 14px;font-weight:600;font-size:.92rem;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.25);animation:pop .5s var(--sp)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lv{padding:14px 16px;margin-bottom:6px}.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .8s var(--sp)}
+.grp{font-size:.85rem;font-weight:700;color:var(--ac2);margin:22px 8px 8px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border:0;border-top:1px solid var(--bd);transition:background .25s,transform .3s var(--sp);width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:first-child{border-top:0}.row:active{transform:scale(.97);background:var(--bd)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;flex:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.row b{flex:1;font-weight:600}.row small{color:var(--mu)}.chev{color:var(--mu);font-size:1.2rem}
+.badge{font-size:.72rem;background:linear-gradient(90deg,#30d158,#2fe0b0);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700}
+#detail{display:none}#detail.on{display:block;animation:in .5s var(--sp)}#home.off{display:none}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;padding:6px 0}
+.dh{display:flex;align-items:center;gap:8px}.dh h1{font-size:1.5rem;margin:0;flex:1;letter-spacing:-.02em}.dh svg{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.vid{padding:14px;margin:12px 0}
+.frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.frame iframe{width:100%;height:100%;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .3s var(--sp)}
+.chip.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;display:inline-block;transition:transform .25s var(--sp)}
+.btn:active{transform:scale(.94)}.btn.g{background:var(--bd);color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hint{color:var(--mu);font-size:.8rem;margin:8px 0 0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--bd);margin:16px 0 14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;transition:transform .45s var(--sp)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:.9rem;padding:10px 0;cursor:pointer}
+.pn{display:none;padding:18px}.pn.on{display:block;animation:in .45s var(--sp)}
+.pn li{margin:0 0 12px}.pn ul{padding-left:20px;margin:0}
+.fc{perspective:1000px;height:210px;cursor:pointer;margin-bottom:12px}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--sp)}.fc.f .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;font-size:1.15rem;font-weight:700;background:var(--card);border:1px solid var(--bd)}
+.fa.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--sp),background .3s}
+.opt:active{transform:scale(.98)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.q{font-size:1.1rem;font-weight:700}.res{text-align:center}.res svg{width:120px;animation:bob 2s ease-in-out infinite}.res h2{font-size:2.4rem;margin:0}
+.cf{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+.glass,.row,.btn,.opt,.chip{will-change:transform}
+.row{animation:rowin .6s var(--sp) backwards;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translate3d(0,16px,0)}}
+.watch{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ac),var(--ac2),#4cc9f0,var(--ac));background-size:300% 100%;animation:shine 8s linear infinite;box-shadow:0 10px 26px rgba(123,108,255,.35);transition:transform .4s var(--sp)}
+.watch:active{transform:scale(.97)}
+@keyframes shine{to{background-position:300% 0}}
+.watch .pl{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ac);display:grid;place-items:center;font-size:1.5rem;flex:none;animation:pulse 2s ease-in-out infinite;padding-left:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0);transform:scale(1.06)}}
+.watch b{display:block;font-size:1.05rem}.watch small{opacity:.9}
+.pn.on,#detail.on{animation-duration:.55s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="home">
+  <div class="glass hero"><h1>Study Club 💕</h1><p class="sub">Sains Komputer Tingkatan 4 · KSSM</p><div class="gs" id="gs"></div><div class="bub" id="bub">Let’s study together! ✨</div></div>
+  <div class="glass lv"><div style="display:flex;justify-content:space-between"><b id="lvl"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div></div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+</div>
+<script>
+const G=["Bab 1 · Pengaturcaraan","Bab 2 · Pangkalan Data","Bab 3 · Interaksi Manusia dengan Komputer"];
+const GC=["linear-gradient(135deg,#ff7eb3,#ff5c8a)","linear-gradient(135deg,#6a85ff,#6ec6ff)","linear-gradient(135deg,#b392ff,#7b6cff)"];
+const PANDAI=["https://app.pandai.org/learn/chapter/kssm-f4-sr-01/pengaturcaraan","https://app.pandai.org/learn/chapter/kssm-f4-sr-02/pangkalan-data","https://app.pandai.org/learn/chapter/kssm-f4-sr-03/interaksi-manusia-dan-komputer"];
+// e=emoji, v=[YouTube id, label], q=search fallback, s=summary, c=flashcards, z=quiz
+const T=[
+{g:0,e:"💡",t:"1.1 Problem-Solving Strategies",v:["eiUDtDKkPHo","Bab 1.1 Strategi Penyelesaian Masalah"],q:"Tingkatan 4 Bab 1 Pengaturcaraan 1.1 Strategi Penyelesaian Masalah",s:["Break a big problem into small steps before you write any code.","Computational thinking techniques: decomposition (leraian) splits the problem into parts, pattern recognition (pengecaman corak) spots similarities, abstraction (peniskalaan) keeps only what matters, and an algorithm lists the steps.","Understand the problem first: what is the input, the process and the output?"],c:[["What is decomposition (leraian)?","Breaking a big problem into smaller, easier parts."],["What does abstraction (peniskalaan) mean?","Focusing on the important details and ignoring unnecessary ones."],["Three things to identify in a problem?","Input, process and output."]],z:[["Splitting a canteen system into ordering, payment and stock is…",["Abstraction","Decomposition","Debugging"],1],["Spotting that many problems follow the same steps is…",["Pattern recognition","Decomposition","Testing"],0]]},
+{g:0,e:"🧩",t:"1.2 Algorithms",v:["R6MqorbNCvI","Topik 1.2 Algoritma"],q:"SAINS KOMPUTER TINGKATAN 4 BAB 1 1.2 ALGORITMA",s:["An algorithm is a clear, ordered set of steps that solves a problem.","Show it as pseudocode (pseudokod) or as a flowchart (carta alir).","Flowchart symbols: oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision."],c:[["What is an algorithm?","A step-by-step set of instructions to solve a problem."],["Which flowchart shape is a decision?","Diamond."],["What is pseudocode?","Plain-language steps describing an algorithm, not tied to any programming language."]],z:[["Which shape shows a yes/no question?",["Rectangle","Diamond","Oval"],1],["Which symbol marks the start and end?",["Oval (terminator)","Parallelogram","Diamond"],0]]},
+{g:0,e:"🔤",t:"1.3 Variables, Constants & Data Types",v:["n863rQIFXAc","Kelas SK T4 Ep2 (1.3 & 1.4)"],q:"Topik 1.3 Sains Komputer Tingkatan 4",s:["A variable stores a value that can change while the program runs. A constant never changes (final in Java).","Common data types: int (whole numbers), double (decimals), char (one character), String (text), boolean (true/false).","Declare a variable with its data type and name, e.g. int markah = 85;"],c:[["Variable vs constant?","A variable’s value can change; a constant’s value stays the same."],["Data type of 3.14?","double (a decimal number)."],["Data type of “Ali”?","String."]],z:[["Which type stores true or false?",["String","boolean","int"],1],["The value 3.14159 should be stored as a…",["double","int","boolean"],0]]},
+{g:0,e:"🔁",t:"1.4 Control Structures",v:["n863rQIFXAc","Kelas SK T4 Ep2 (1.3 & 1.4)"],q:"Sains Komputer Tingkatan 4 Algoritma Struktur Kawalan",s:["Three control structures: sequence (steps in order), selection (choose a path with if/else) and repetition (loops).","Use a for loop when you know how many times to repeat; use while to repeat until a condition changes.","Selection uses conditions such as markah >= 50 to decide what runs."],c:[["Name the 3 control structures.","Sequence, selection and repetition."],["When do you use a while loop?","When you repeat while a condition is true and don’t know the number of repeats."],["What does if…else do?","Runs one block if the condition is true, otherwise runs another block."]],z:[["Which structure repeats code?",["Sequence","Selection","Repetition"],2],["if markah >= 50 is an example of…",["Selection","Repetition","Sequence"],0]]},
+{g:0,e:"🛠️",t:"1.5 Programming Best Practices",v:["m4hPsw5Dc3Y","Amalan Terbaik Pengaturcaraan"],q:"Bab 1.5 Amalan Terbaik Pengaturcaraan Sains Komputer T4",s:["Three error types: syntax (breaks language rules, e.g. missing semicolon), runtime (crashes while running, e.g. divide by zero) and logic (runs but gives the wrong answer).","Debug by reading the error message, checking variable values and testing step by step.","Write readable code: add comments, use meaningful names and proper indentation."],c:[["What is a syntax error?","Code that breaks the language rules, so it can’t run."],["What is a logic error?","The program runs but gives a wrong result."],["Three habits for readable code?","Comments, meaningful names and indentation."]],z:[["A program runs but prints the wrong total. This is a…",["Syntax error","Logic error","Runtime error"],1],["Which makes code easier to read?",["Meaningful variable names","Single-letter names","No comments"],0]]},
+{g:0,e:"📦",t:"1.6 Data Structures & Modular",v:["Ub93J6tncpE","Modular program with arrays (Miss Dessy)"],q:"SAINS KOMPUTER TINGKATAN 4 BAB 1 1.6 STRUKTUR DATA DAN MODULAR",s:["An array (tatasusunan) stores many values of the same type under one name. Each item has an index, and the first index is 0.","A function (subatur cara) is a named block of code you can reuse. Modular programming splits a big program into small modules.","Benefits: easier to test, fix and reuse, and easier for teams."],c:[["First index of an array?","0."],["What is a function?","A named, reusable block of code that does one task."],["Why use modular programming?","Easier to read, test, fix and reuse; people can write different modules."]],z:[["In int[] marks = {70, 85, 90}, marks[1] is…",["70","85","90"],1],["A reusable block of code is a…",["Function","Variable","Constant"],0]]},
+{g:0,e:"🚀",t:"1.7 Application Development",v:["IM_OrYXz0rM","1.7.1 Kitaran Hayat Pembangunan Sistem (SDLC)"],q:"SAINS KOMPUTER TINGKATAN 4 BAB 1 1.7 PEMBANGUNAN APLIKASI",s:["Application development turns a problem into a working program in stages (the SDLC).","Typical stages: analyse the problem, design the solution, write the code, test and debug, then document and improve.","Testing with different inputs catches errors before users do."],c:[["First stage of building an app?","Analyse the problem."],["Why test with different inputs?","To find errors and make sure it works in every case."],["What comes after designing the algorithm?","Writing (coding) the program."]],z:[["Which stage comes first?",["Coding","Analysing the problem","Testing"],1],["Finding and fixing errors is called…",["Debugging","Designing","Declaring"],0]]},
+{g:1,e:"🗄️",t:"2.1 Relational Database",v:["QgPAodExVog","Cikgu Ling: 2.1 Pangkalan Data Hubungan"],q:"Sains Komputer Tingkatan 4 Bab 2 Pangkalan Data Hubungan",s:["Databases keep data accurate (integrity), the same everywhere (consistency) and without repeats (redundancy).","Four database models: hierarchical, network, relational and object-oriented.","A relational database stores data in linked tables made of records (rows) and fields (columns).","Identify entities, attributes, relationships and cardinality: one-to-one, one-to-many, many-to-many."],c:[["Name the 4 database models.","Hierarchical, network, relational, object-oriented."],["What is data redundancy?","The same data stored repeatedly in many places."],["Example of one-to-many?","One class has many students."]],z:[["A column in a table is a…",["Record","Field","Key"],1],["One teacher teaches many students. This is…",["One-to-one","One-to-many","Many-to-many"],1]]},
+{g:1,e:"✏️",t:"2.2 Database Design & Normalisation",v:["AL94fVsgBWY","Cikgu Ling: 2.1 & 2.2"],q:"Sains Komputer Tingkatan 4 Reka Bentuk Pangkalan Data Hubungan ERD penormalan",s:["Find the fields, records, tables and keys. A primary key uniquely identifies each record; a foreign key links to another table’s primary key.","Draw an ERD (entity-relationship diagram), then convert it to a relational schema.","Normalisation (penormalan) splits tables step by step (1NF, 2NF, 3NF) to remove redundancy, using full, partial and transitive dependencies."],c:[["Primary key?","A field that uniquely identifies each record."],["Foreign key?","A field that matches the primary key of another table."],["Why normalise to 3NF?","To reduce redundancy and keep data consistent."]],z:[["Best primary key?",["Student name","Student ID","Gender"],1],["Normalisation mainly reduces…",["Redundancy","Screen colours","Typing speed"],0],["A diagram of entities and relationships is an…",["ERD","API","IDE"],0]]},
+{g:1,e:"🧱",t:"2.3 Building the Database",v:["w7Gpfv95ooA","Kelas SK T4 Ep5 (2.3 & 2.4)"],q:"T4 2.3 PEMBANGUNAN PANGKALAN DATA HUBUNGAN",s:["Build tables from the relational schema using database software, then create forms and enter data through them.","Write queries to get information (one table with several criteria, or two tables with one criterion) and generate reports from the results.","Make a simple system with a switchboard menu (forms, reports, exit) and document your work."],c:[["What is a query for?","Searching and filtering data to get specific information."],["What is a form for?","Entering and editing data easily."],["What is a switchboard?","A menu that links the forms and reports of a simple system."]],z:[["Which finds all students scoring above 80?",["Form","Query","Report"],1],["Which prints a neat list of results?",["Report","Query","Table"],0]]},
+{g:1,e:"⚙️",t:"2.4 Database Systems",v:["w7Gpfv95ooA","Kelas SK T4 Ep5 (2.3 & 2.4)"],q:"T4 2.4 PEMBANGUNAN SISTEM PANGKALAN DATA",s:["Developing a database system means putting everything together: normalised (3NF) tables, forms, queries and reports that work as one system.","Follow system-development stages such as analysis, design, building and testing, and keep documentation."],c:[["What makes up a database system?","Tables, forms, queries and reports working together."],["Why test the system?","To find mistakes before real users do."],["Why keep documentation?","So others can understand and maintain the system."]],z:[["Which is part of a database system?",["Forms and reports","Printer ink","Keyboard keys"],0],["Finding errors before users do is…",["Testing","Normalising","Printing"],0]]},
+{g:2,e:"🖱️",t:"3.1 Interaction Design",v:["sscpfBI19mA","Bab 3.1 Reka Bentuk Interaksi"],q:"Sains Komputer Tingkatan 4 Pengenalan Rekabentuk Interaksi",s:["Human-Computer Interaction (HCI) is about designing technology so people can use it safely, effectively and easily.","Evaluate interactive products using five principles: learnability, predictability, feedback, consistency and observability.","Design for the user: who they are, what they need and what device they use."],c:[["What is HCI?","How people interact with computers, and designing that interaction well."],["Name 3 interaction design principles.","e.g. consistency, feedback, learnability."],["Who should design focus on?","The user and their needs."]],z:[["Interaction design should focus mainly on the…",["User","Programmer","Hardware"],0],["Giving a message after you press a button is…",["Feedback","Redundancy","Debugging"],0]]},
+{g:2,e:"📱",t:"3.2 Screen Display & Design",v:["Ysxgj2aWaVY","3.2 Paparan dan Reka Bentuk Skrin"],q:"Sains Komputer Tingkatan 4 Reka Bentuk Skrin Interaksi Manusia Komputer",s:["Screen design affects how easily users find and read things.","Use a consistent layout, readable fonts, good colour contrast and clear navigation, and don’t overload the screen.","Build a prototype first: low-fidelity (rough paper sketch) or high-fidelity (looks like the real thing), then evaluate it."],c:[["Low-fi vs hi-fi prototype?","Low-fi = rough sketch; hi-fi = close to the real software."],["Why good colour contrast?","So text is easy to read."],["Why keep layout consistent?","So users know where things are on every screen."]],z:[["Yellow text on white is bad because of…",["Poor contrast","Too much white space","Consistent layout"],0],["A rough paper sketch of a screen is a…",["Low-fidelity prototype","Final product","Database"],0]]}
+];
+// ---- original anime-style study buddies (SVG) ----
+const GIRLS=[{h:"#2e2a4a",d:"#1d1a33",a:"#7b9cff",ey:"#6a4fd6",t:1,m:["Calm and focused. Let’s go ✨","One step at a time. You’re doing well, good boy 💜","Small progress is still progress.","Good boy! Finish one topic today 📘","Mistakes just mean you’re learning.","I believe in you. Keep going!","Breathe, then try the quiz again 🌙","Proud of you for studying today."]},{h:"#2a1f33",d:"#150f1c",a:"#e5383b",ey:"#a3202b",t:3,m:["Study hard, shine bright 🌹","Good boy! That’s the spirit 👏","Discipline beats motivation. Show up today!","Elegant answers only. You can do it!","Every topic you master is a win 🏆","Good boy, keep that streak alive 🔥","Hard work now makes SPM easier later.","Stand tall. You’re getting better every day."]},{h:"#eaf0fa",d:"#aebbd6",a:"#ff8fb1",ey:"#3a8fd6",t:0,m:["Let’s learn together! ❄️","Good boy! Flip those cards 💫","You’re closer than you think 💙","One more question, then a break!","Smart and hardworking. I like that 🌟","Good boy, you’re leveling up!","Don’t give up, you’re almost there!","Be proud. You showed up today ✨"]}];
+function girl(i){const g=GIRLS[i%3],hair=g.h,dk=g.d;
+ const back=g.t==0?`<ellipse cx="14" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/><ellipse cx="106" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/>`:g.t==1?`<path d="M14 60Q8 124 26 150L42 122L42 60Z M106 60Q112 124 94 150L78 122L78 60Z" fill="${hair}" stroke="${dk}"/>`:`<path d="M82 22Q134 20 118 124Q110 72 90 46Z" fill="${hair}" stroke="${dk}"/>`;
+ const bow=g.t==3?`<path d="M82 24l-14-9v18z M82 24l14-9v18z" fill="${g.a}"/><circle cx="82" cy="24" r="4.5" fill="${g.a}"/>`:"";
+ return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="study buddy">${back}
+ <path d="M30 160Q60 112 90 160Z" fill="#fff" stroke="#e4def7"/><path d="M30 160Q60 112 90 160L84 160Q60 124 36 160Z" fill="${dk}" opacity=".35"/><path d="M52 124L60 138L68 124Z" fill="${g.a}"/>
+ <ellipse cx="60" cy="68" rx="42" ry="40" fill="${hair}" stroke="${dk}"/>
+ <ellipse cx="60" cy="72" rx="37" ry="36" fill="#ffe6d8"/>
+ <path d="M20 70Q18 20 60 18Q102 20 100 70Q90 44 76 46Q66 30 56 46Q38 40 20 70Z" fill="${hair}" stroke="${dk}"/>
+ <path d="M60 18Q62 36 56 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".5"/>
+ <ellipse cx="44" cy="74" rx="7" ry="10" fill="${g.ey}"/><ellipse cx="76" cy="74" rx="7" ry="10" fill="${g.ey}"/>
+ <ellipse cx="44" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/><ellipse cx="76" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/>
+ <circle cx="46.5" cy="70" r="3.2" fill="#fff"/><circle cx="78.5" cy="70" r="3.2" fill="#fff"/><circle cx="42.5" cy="79" r="1.6" fill="#fff"/><circle cx="74.5" cy="79" r="1.6" fill="#fff"/>
+ <ellipse cx="33" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/><ellipse cx="87" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/>
+ <path d="M53 90Q60 97 67 90" stroke="#c4506f" stroke-width="2.2" fill="none" stroke-linecap="round"/>${bow}
+ <path d="M84 30l4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1z" fill="${g.a}" transform="translate(-52 -6) scale(.7)"/></svg>`}
+const $=id=>document.getElementById(id);
+$("gs").innerHTML=[0,1,2].map(i=>girl(i)).join("");
+$("gs").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const i=[...$("gs").children].indexOf(s),m=GIRLS[i].m;const b=$("bub");let r;do{r=m[Math.floor(Math.random()*m.length)]}while(r===b.textContent&&m.length>1);b.textContent=r;b.style.animation="none";void b.offsetWidth;b.style.animation=""};
+// floating hearts & petals
+(function(){const sy=["💗","🌸","✨","💜","🌟"];let h="";for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s">${sy[i%5]}</span>`;document.body.insertAdjacentHTML("beforeend",h)})();
+function confetti(){const sy=["💗","✨","🌸","⭐","💜"];let h="";for(let i=0;i<26;i++)h+=`<span class="cf" style="left:${Math.random()*100}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.6}s">${sy[i%5]}</span>`;const d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+let S={};try{S=JSON.parse(localStorage.getItem("f4app3")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("f4app3",JSON.stringify(S))}catch(e){}};
+const vt=f=>(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?document.startViewTransition(f):f();
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ms=i=>((S[i]||{}).best||0)>=Math.ceil(T[i].z.length*.8);
+function home(){
+  let h="";G.forEach((g,gi)=>{h+=`<div class="grp">${g}</div><div class="glass list">`+T.map((t,i)=>t.g!==gi?"":`<button class="row" data-i="${i}" style="--n:${i}"><span class="ic" style="background:${GC[gi]}">${t.e}</span><b>${t.t}</b>${ms(i)?'<span class="badge">Mastered ⭐</span>':(S[i]||{}).best!=null?`<small>${S[i].best}/${t.z.length}</small>`:""}<span class="chev">›</span></button>`).join("")+"</div>"});
+  $("list").innerHTML=h;
+  const n=T.filter((t,i)=>ms(i)).length;$("lvl").textContent="Level "+(1+n)+" ⭐";$("pc").textContent=n+"/"+T.length+" mastered";$("pb").style.width=(n/T.length*100)+"%";
+}
+$("list").onclick=e=>{const r=e.target.closest(".row");if(r)openT(+r.dataset.i)};
+function openT(i){vt(()=>{$("home").classList.add("off");$("detail").className="on";render(i);scrollTo(0,0)})}
+function closeT(){vt(()=>{$("detail").className="";$("home").classList.remove("off");home()})}
+const embed=id=>`https://www.youtube-nocookie.com/embed/${id}`;
+const ytLink=id=>`https://www.youtube.com/watch?v=${id}`;
+function render(i){
+  const t=T[i];S[i]=S[i]||{};const has=!!t.v;
+  $("detail").innerHTML=`<button class="back" id="bk">‹ Topics</button>
+  <div class="dh"><h1>${t.e} ${t.t}</h1>${girl(i)}</div>
+  <div class="glass vid"><a class="watch" id="oy" target="_blank" rel="noopener" href="${ytLink(t.v[0])}"><span class="pl">▶</span><span><b>Watch the video</b><small>${t.v[1]} · opens in YouTube</small></span></a>
+    <div class="acts"><a class="btn g" target="_blank" rel="noopener" href="${yt(t.q)}">More videos ↗</a><a class="btn g" target="_blank" rel="noopener" href="${PANDAI[t.g]}">Pandai ↗</a></div>
+    </div>
+  <div class="seg"><i id="pill"></i><button data-p="0">Summary</button><button data-p="1">Flashcards</button><button data-p="2">Quiz</button></div>
+  <div class="glass pn on" id="p0"><ul>${t.s.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pn" id="p1"></div><div class="glass pn" id="p2"></div>`;
+  $("bk").onclick=closeT;
+  document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+b.dataset.p;$("pill").style.transform=`translateX(${p*100}%)`;[0,1,2].forEach(k=>$("p"+k).classList.toggle("on",k===p))};
+  cards(i);quiz(i);
+}
+function cards(i){
+  const C=T[i].c;let k=0;const el=$("p1");
+  const draw=()=>{el.innerHTML=`<div class="fc" id="fc"><div class="fi"><div class="fa">${C[k][0]}</div><div class="fa b">${C[k][1]}</div></div></div><div class="nav"><button class="btn g" id="pv">‹</button><span>${k+1} / ${C.length} · tap card to flip</span><button class="btn g" id="nx">›</button></div>`;
+    $("fc").onclick=()=>$("fc").classList.toggle("f");$("pv").onclick=()=>{k=(k+C.length-1)%C.length;draw()};$("nx").onclick=()=>{k=(k+1)%C.length;draw()}};
+  draw();
+}
+function quiz(i){
+  const el=$("p2");let Q,k,sc,lock;
+  const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+  const start=()=>{Q=shuf(T[i].z).map(q=>{const ix=shuf(q[1].map((_,n)=>n));return[q[0],ix.map(n=>q[1][n]),ix.indexOf(q[2])]});k=0;sc=0;draw()};
+  const draw=()=>{
+    if(k>=Q.length){S[i].best=Math.max(S[i].best||0,sc);save();const pass=sc>=Math.ceil(Q.length*.8);if(pass)confetti();
+      el.innerHTML=`<div class="res">${girl(pass?(i+1):i)}<h2>${sc}/${Q.length}</h2><p>${pass?"Topic mastered! 🎉 You’re amazing 💕":"Nice try! Read the summary, flip the cards, then go again 💪"}</p><p class="hint">Get ${Math.ceil(Q.length*.8)} or more to master a topic.</p><button class="btn" id="rt">Try again</button></div>`;
+      $("rt").onclick=start;return}
+    lock=false;el.innerHTML=`<div class="hint">Question ${k+1} of ${Q.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${k/Q.length*100}%"></i></div><div class="q">${Q[k][0]}</div>`+Q[k][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest(".opt");if(!b||lock)return;lock=true;const j=+b.dataset.j,ok=Q[k][2];
+      b.classList.add(j===ok?"ok":"no");if(j!==ok)el.querySelector(`[data-j="${ok}"]`).classList.add("ok");if(j===ok)sc++;
+      setTimeout(()=>{k++;draw()},1000)}
+  };
+  start();
+}
+
+// ---- extra study material ----
+const X=[
+[[["Name 2 features of effective problem solving.","e.g. logical and systematic, saves time, gives a correct result."],["First step of the problem-solving process?","Collect and analyse data."],["What is pattern recognition (pengecaman corak)?","Finding similarities or repeated patterns in problems."],["What does IPO stand for?","Input, Process, Output."]],
+ [["Which step comes right after “Define the problem”?",["Generate ideas and remove obstacles","Implement the solution","Evaluate"],0],["Which is the last step of the problem-solving process?",["Make improvements","Define the problem","Collect data"],0],["IPO analysis helps you identify…",["Input, process and output","Only the output","Only errors"],0],["When calculating a total price, the total is the…",["Output","Input","Process"],0]]],
+[[["Which symbol shows input/output?","Parallelogram."],["Which symbol shows a process?","Rectangle."],["Pseudocode vs flowchart?","Pseudocode uses words; a flowchart uses symbols and arrows."],["What makes a good algorithm?","Clear, finite steps with a start and an end."]],
+ [["A rectangle in a flowchart means…",["Process","Decision","Start"],0],["Which shows information being entered or displayed?",["Parallelogram","Diamond","Oval"],0],["Which is written in words rather than symbols?",["Pseudocode","Flowchart","ERD"],0],["An algorithm must have…",["A clear start and end","Unlimited steps","No order"],0]]],
+[[["How do you declare an integer in Java?","int age = 15;"],["Which keyword makes a constant in Java?","final."],["Data type for a single letter?","char."],["Why choose the right data type?","To store data correctly and use memory wisely."]],
+ [["Which keyword makes a constant in Java?",["final","static","var"],0],["Which type stores a single letter like A?",["char","String","int"],0],["Which type should store a price like RM12.50?",["double","int","char"],0],["String nama = “Aina”; stores…",["Text","A decimal","True or false"],0]]],
+[[["What is sequence?","Steps run one after another in order."],["What is selection?","Choosing which block runs based on a condition."],["What is repetition?","Running a block of code again and again (a loop)."],["What is an infinite loop?","A loop whose condition never becomes false."]],
+ [["A for loop is best when…",["You know how many repeats","You never know","There is no loop"],0],["A loop that never stops is an…",["Infinite loop","Sequence","Selection"],0],["Running statements one after another is…",["Sequence","Selection","Repetition"],0],["if…else if…else is used for…",["Many choices","Looping","Storing arrays"],0]]],
+[[["What is a runtime error?","An error that happens while the program runs, e.g. dividing by zero."],["What does debugging mean?","Finding and fixing errors."],["Why add comments?","To explain the code so it is easier to understand."],["Why use indentation?","To show the structure and keep code readable."]],
+ [["Dividing a number by zero causes a…",["Runtime error","Syntax error","Logic error"],0],["A missing semicolon in Java is a…",["Syntax error","Logic error","Runtime error"],0],["Comments in code are for…",["People reading the code","The computer to run","Printing"],0],["Finding and fixing errors is called…",["Debugging","Declaring","Compiling"],0]]],
+[[["What is a parameter?","A value passed into a function."],["What does return do?","Sends a value back from a function."],["An array has 5 items. Last index?","4."],["What is calling a function?","Using its name to run it."]],
+ [["An array with 5 items has last index…",["4","5","6"],0],["A value passed into a function is a…",["Parameter","Constant","Loop"],0],["return in a function…",["Sends a value back","Starts a loop","Declares an array"],0],["Which is NOT a benefit of modular programming?",["Longer, harder code","Easier testing","Reusing code"],0]]],
+[[["List the SDLC phases.","Analyse, design, implement, test and debug, document."],["What happens in the design phase?","Plan the solution, e.g. algorithm, flowchart and screen layout."],["What is the documentation phase?","Recording how the app works and how to use it."],["What can you build in 1.7?","A mobile app or applet with a graphical user interface (GUI)."]],
+ [["SDLC stands for…",["System Development Life Cycle","Simple Data Link Code","Software Data Layer Cycle"],0],["Which phase writes the code?",["Implement","Analyse","Document"],0],["Writing a user guide belongs to…",["Documentation","Design","Analysis"],0],["A GUI is a…",["Graphical user interface","Game update","General user input"],0]]],
+[[["What is data integrity?","Data that is accurate and reliable."],["What is data consistency?","The same data is the same everywhere."],["What is a relationship?","How two entities are connected."],["Many-to-many example?","Students and subjects."]],
+ [["Students and subjects is an example of…",["Many-to-many","One-to-one","One-to-many"],0],["Repeated data in many places is…",["Redundancy","Integrity","Cardinality"],0],["Accurate, reliable data means good…",["Integrity","Redundancy","Speed"],0],["Which is a database model?",["Relational","Rectangular","Rotational"],0]]],
+[[["What is 1NF?","Each field holds one value, with no repeating groups."],["What is a partial dependency?","A field depends on only part of a composite key."],["What is a transitive dependency?","A non-key field depends on another non-key field."],["What does 3NF remove?","Transitive dependencies."]],
+ [["1NF means…",["One value in each field","No primary key","Only one table"],0],["Depending on only part of a composite key is…",["Partial dependency","Transitive dependency","Full dependency"],0],["A non-key field depending on another non-key field is…",["Transitive dependency","Partial dependency","Full dependency"],0],["A foreign key links to another table’s…",["Primary key","Report","Form"],0],["3NF removes…",["Transitive dependencies","Primary keys","All tables"],0]]],
+[[["What is a report built from?","A table or a query."],["Why enter data through forms?","It is easier and reduces mistakes."],["What is a macro?","A saved set of actions, e.g. open a form from a button."],["In a two-table query, what links the tables?","The relationship (primary and foreign key)."]],
+ [["A macro is…",["Saved actions","A table type","A key"],0],["Reports are usually based on a…",["Query","Keyboard","Mouse"],0],["Entering data through a form is…",["Easier and safer","Always slower","Not possible"],0],["A menu with buttons for forms and reports is a…",["Switchboard","Primary key","Field"],0]]],
+[[["What does 2.4 produce?","A normalised (3NF) database and a working database system."],["What is a GUI in a database system?","Screens (forms and menus) users click instead of typing commands."],["First SDLC phase?","Analysis."],["Why use SDLC for the database?","To build it step by step with fewer mistakes."]],
+ [["A normalised database should be at least in…",["3NF","0NF","ERD"],0],["The first SDLC phase is…",["Analysis","Testing","Documentation"],0],["Screens users click make up a…",["GUI","Cable","Keyboard layout"],0],["Using SDLC helps build the system…",["Step by step","Randomly","Without planning"],0]]],
+[[["What is learnability?","How easy it is to learn to use the product."],["What is consistency?","Similar things look and work the same way."],["What is observability?","The user can see what is happening in the system."],["What is predictability?","Users can guess what will happen when they act."]],
+ [["Buttons that look and behave the same everywhere show…",["Consistency","Feedback","Redundancy"],0],["A “Saved!” message after saving is…",["Feedback","Anticipation","Cardinality"],0],["How easy an app is to learn is…",["Learnability","Predictability","Consistency"],0],["Knowing what will happen before you tap is…",["Predictability","Feedback","Observability"],0]]],
+[[["What is a prototype?","An early model of a screen or product used to test ideas."],["Which fonts are best?","Clear, readable fonts in a suitable size."],["Why limit colours?","Too many colours distract and confuse users."],["What is navigation?","How users move between screens."]],
+ [["Too many colours on a screen can…",["Confuse users","Improve everything","Fix errors"],0],["A hi-fi prototype looks…",["Close to the real product","Like a pencil sketch","Like a database"],0],["Clear menus and buttons help…",["Navigation","Typing speed","Memory"],0],["Readable fonts should be…",["Clear and big enough","Tiny and fancy","All different"],0]]]
+];
+X.forEach((x,i)=>{T[i].c.push(...x[0]);T[i].z.push(...x[1])});
+home();
+</script>
+</body>
+</html>

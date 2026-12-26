@@ -28,6 +28,8 @@ Kimia and Science open their original dashboards by default; a version switch ab
 
 The shared workspaces for Sejarah, Bahasa Melayu, Physics, Maths, Add Maths, Pendidikan Islam and Sains Komputer use their approved individual designs and animated subject scenes. Subject hero animations play automatically and respect the device reduced-motion setting. Kimia and Science retain their original dashboard designs.
 
+The homepage links to the separately hosted Sains Komputer Study Club at `study-clubs/sains-komputer/`. Its downloaded HTML uses local browser storage; its optional external resources may open third-party websites.
+
 ## Homepage gallery
 
 The root homepage opens in **Galeri subjek**, a curved 3D hall with framed illustrations for all nine subjects. Use the same artwork in each subject’s frame and opening scene so the student can recognize it in both places.
