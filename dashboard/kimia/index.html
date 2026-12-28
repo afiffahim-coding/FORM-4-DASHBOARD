@@ -179,7 +179,7 @@
     function selectChapterAndBook(){setTab('book');$('#content').scrollIntoView({behavior:'smooth',block:'nearest'})}
     window.expandChemistry(chapters);
     const savedReading=window.ReadingProgress.get('Kimia');const savedIndex=savedReading?chapters.findIndex(c=>c.n===savedReading.chapter && savedReading.page>=c.print[0] && savedReading.page<=c.print[1]):-1;if(savedIndex>=0){current=savedIndex;bookPage=savedReading.page;tab='book';}
-    renderChapters();renderHeader();renderContent();if(tab==='book')$$('.tab').forEach(x=>{const active=x.dataset.tab==='book';x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});
+    renderChapters();renderHeader();renderContent();if(savedIndex>=0)requestAnimationFrame(()=>$('#content').scrollIntoView({block:'start',behavior:'instant'}));if(tab==='book')$$('.tab').forEach(x=>{const active=x.dataset.tab==='book';x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});
     $$('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
     $$('.switcher button').forEach(b=>b.addEventListener('click',()=>{$$('.switcher button').forEach(x=>x.classList.toggle('active',x===b));mode=b.dataset.mode;renderChapters()}));
     $('#chapterDone').addEventListener('change',e=>{const c=selectedChapter();e.target.checked?done.add(c.n):done.delete(c.n);save(store.progress,[...done]);renderHeader();updateStats();renderChapters()});
