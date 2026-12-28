@@ -37,6 +37,7 @@
     function setZoom(value) {
       zoom = Math.max(50, Math.min(300, value));
       paper.style.setProperty('--reader-width', zoom + '%');
+      host.querySelector('.reader-scroll-view')?.style.setProperty('--reader-width', zoom + '%');
       output.textContent = zoom + '%';
       out.disabled = zoom === 50;
       plus.disabled = zoom === 300;

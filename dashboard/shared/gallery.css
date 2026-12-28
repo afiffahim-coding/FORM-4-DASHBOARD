@@ -26,3 +26,14 @@
 @media(hover:hover){.hall-actions button:hover,.gallery-switch button:hover:not([aria-pressed=true]){background:#524450;color:white;}.hall-actions a:hover{background:#fff0db;}.gallery-switch button:focus-visible{outline-offset:0;}}
 @media(max-width:620px){.gallery-heading{flex-wrap:wrap;}.gallery-heading h1{font-size:32px;}.gallery-switch button{padding:4px 10px;font-size:13px;}.hall-stage{height:clamp(269px,78vw,380px);}.hall-foot{padding:12px;gap:7px;}.hall-actions{gap:4px;}.hall-actions a{padding:0 10px;}.hall-actions button{width:44px;}.hall-foot h2{font-size:23px;}.hall-help{font-size:15px;}}
 @media(max-width:460px){.hall-foot{grid-template-columns:1fr;}.hall-actions a{margin-left:auto;}.gallery-heading h1{font-size:28px;}.gallery-heading{gap:5px;}}
+
+/* Cool neutral controls frame the colourful gallery scene. */
+.gallery-switch{border-color:#69717d;background:#272c35}
+.gallery-switch button{color:#dce1e6}.gallery-switch [aria-pressed="true"]{color:#20262d;background:#e5e9ed}
+.hall{border-color:#606d79;background:#252a32;box-shadow:0 28px 65px #0008,0 1px 0 #ffffff22 inset}
+.hall-foot{border-color:#5b6670;background:#272c32;color:#f5f6f7}
+#hall-info{color:#c9d3dc}.hall-actions button,.hall-actions a{border-color:#87939f;color:#f4f6f8}
+.hall-actions a{background:#e3e9ee;color:#202830;border-color:transparent}
+.hall-help{color:#c7d0d8}.flat-room{background:radial-gradient(ellipse at 50% 26%,#505b6a,#252a32 70%)}
+.flat-room img{border-color:#9aa8b5;box-shadow:0 10px 24px #0b0e14}
+@media(hover:hover){.hall-actions button:hover,.gallery-switch button:hover:not([aria-pressed=true]){background:#46515d;color:#fff}.hall-actions a:hover{background:#fff}}

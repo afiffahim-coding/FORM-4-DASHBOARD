@@ -106,3 +106,23 @@ h1 { font: 500 clamp(42px,5vw,78px)/1.03 Georgia,'Times New Roman',serif; letter
 .study-club-links a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 
 .study-club-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* Neutral homepage chrome; subject icons and cover artwork retain their colours. */
+html,body.library{background:#14161b;color:#f4f5f7}
+body.library{--focus:#a8d7e6}
+.rail{background:#1b1d23;border-color:#393d46}
+.brand-mark{background:#e3e8ed;color:#252a32;box-shadow:inset 4px 0 #9aa7b3}
+.nav-link{color:#d5d9df}.nav-link[aria-current]{background:#333841;border-color:#7a8692;color:#fff}
+.guide,.toolbar{color:#c7cdd5}#start{color:#eef0f3}#crumb::before{color:#969fa9}
+.shelf{border-color:#59616d;background:radial-gradient(ellipse at 60% 85%,#434b57 0%,#303741 48%,#242932 88%)}
+.shelf::after{background:linear-gradient(#a2aab4,#727c88 30%,#40464f 31%,#555e68);box-shadow:0 6px 12px #0b0d10}
+.intro{color:#d3d9df}.jacket{box-shadow:inset 3px 0 3px #0006,inset 8px 0 1px #ffffff20,4px 2px #b7bec5,6px 3px #555d68,8px 6px 14px #0009}
+.directory-link{background:#252a32;border-color:#4b545f}.arrow{color:#cbd2da}
+#subjectFrame{border-color:#4d5661;background:#1b222b}
+#workspace-switch button{background:#252a32;border-color:#68717d;color:#f1f3f6}
+#workspace-switch button[aria-pressed="true"]{background:#e1e7ec;color:#202830;border-color:#e1e7ec}
+.study-club-links{background:#232831;border-color:#515e6e}.study-club-links p{color:#d2d9e0}
+.study-club-links a{background:#e1e7ec;color:#202830}
+@media(hover:hover){.directory-link:hover,.nav-link:hover{background:#353b45;border-color:#84919e;color:#fff}}
+@media(max-width:760px){.rail{border-color:#464d57}}
+@media(max-width:520px){.jacket{box-shadow:inset 2px 0 #ffffff40,2px 1px #bac2ca,4px 4px 6px #0d1015}}

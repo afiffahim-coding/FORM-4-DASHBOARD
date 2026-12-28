@@ -8,7 +8,7 @@ On an iPad, tap the link above to open the dashboard in Safari. You can use Safa
 
 ## Study Club
 
-**[Open the Study Club subject chooser](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/)** to pick Matematik Tambahan, Fizik, Kimia or Sains Komputer and open its original video hub.
+**[Open the Study Club subject chooser](https://afiffahim-coding.github.io/FORM-4-DASHBOARD/study-clubs/)** to pick Matematik Tambahan, Fizik, Kimia, Sains Komputer, Bahasa Melayu, Sains or Matematik and open its original video hub.
 
 For local development, open [`index.html`](index.html) in a modern browser. The GitHub file link shows the source; use the dashboard link above to study online. The home view links to the Kimia, Sejarah, Science, [Maths](index.html#Maths), and [Physics](index.html#Physics) and [Sains Komputer](index.html#Sains%20Komputer) and [Add Maths](index.html#Add%20Maths) and [Pendidikan Islam](index.html#Pendidikan%20Islam) dashboards; the other subject spaces are prepared for their materials.
 

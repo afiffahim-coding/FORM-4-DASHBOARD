@@ -56,6 +56,7 @@
         return;
       }
       reading.innerHTML = '<div class="controls maths-pager"><button type="button" data-prev aria-label="Halaman sebelumnya">← Sebelum</button><label>Halaman bahan <input type="number" min="1" step="1"></label><span class="total"></span><button type="button" data-next aria-label="Halaman seterusnya">Seterusnya →</button></div><button type="button" class="maths-zoom" aria-pressed="false">Besarkan halaman</button><div class="maths-paper" tabindex="0" role="region" aria-label="Pembaca halaman"><img alt=""></div><p class="maths-error" role="status" hidden>Halaman gagal dimuatkan. Cuba buka halaman ini semula.</p>';
+      let view = null;
       const prev = reading.querySelector('[data-prev]');
       const next = reading.querySelector('[data-next]');
       const input = reading.querySelector('input');
@@ -76,6 +77,7 @@
         next.disabled = page === item.pages;
         image.alt = item.title + ' · Halaman bahan ' + page;
         image.src = '../maths/pages/' + item.id + '/' + page + '.webp';
+        if(view)view.sync(page);
         paper.scrollTo(0, 0);
         if (image.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           image.animate([{opacity: .78, transform: 'translateX(4px)'}, {opacity: 1, transform: 'none'}], {duration: 170});
@@ -95,6 +97,7 @@
         zoom.textContent = enabled ? 'Papar halaman penuh' : 'Besarkan halaman';
       };
       go(page);
+      view=window.ReaderModes.mount({host,paper,subject:'Maths',start:1,end:item.pages,page,src:n=>'../maths/pages/'+item.id+'/'+n+'.webp',onPage:go});
     }
     select.onchange = () => { changeResource(chapter, select.value); show(); };
     show();

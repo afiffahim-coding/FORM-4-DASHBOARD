@@ -1,0 +1,12 @@
+/* View and focus controls shared by the textbook readers. */
+.reader-mode-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;grid-column:1/-1}
+.reader-mode-bar button{min-height:44px;padding:8px 14px;border:1px solid var(--line,#888);border-radius:9px;background:var(--panel2,var(--surface,#253b49));color:var(--ink,#fff);font:600 14px/1.3 system-ui,sans-serif;cursor:pointer}
+.reader-mode-bar button[aria-pressed="true"]{background:var(--accent,var(--teal,#6fe4cb));color:var(--on-accent,#102628);border-color:transparent}
+.reader-mode-bar button:focus-visible,.reader-scroll-view:focus-visible{outline:3px solid var(--accent,var(--teal,#6fe4cb));outline-offset:2px}
+.reader-mode-hidden{display:none!important}.reader-scroll-view{position:relative;height:min(75vh,820px);min-height:300px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line,#888);border-radius:10px;background:var(--bg,#111);padding:8px;grid-column:1;scrollbar-gutter:stable}
+.reader-scroll-view figure{width:var(--reader-width,100%);max-width:none;margin:0 auto 16px;background:#fff;color:#222;border-radius:5px;overflow:hidden}
+.reader-scroll-view .reader-page-image{width:100%;aspect-ratio:3 / 4;display:grid;place-items:center;background:#ececec}
+.reader-scroll-view figure img,.content .reader-scroll-view figure img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0}
+.reader-scroll-view figcaption{padding:7px 10px;text-align:center;font:13px/1.3 system-ui,sans-serif;color:#333}
+body.reader-focus #book-study,body.reader-focus .book-side{display:none!important}body.reader-focus .reader{grid-template-columns:1fr!important}
+@media(max-width:700px){.reader-scroll-view{min-height:260px;height:65vh}}

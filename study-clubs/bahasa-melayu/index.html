@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bahasa Melayu Tingkatan 4 · Kelab</title>
+<style>
+:root{--bg1:#ffe3f1;--bg2:#e6e0ff;--bg3:#d9f0ff;--card:rgba(255,255,255,.72);--tx:#2a2140;--mu:#7a6f95;--ac:#ff5c8a;--ac2:#7b6cff;--ok:#30d158;--no:#ff453f;--bd:rgba(123,108,255,.18);--sp:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d0f33;--bg2:#12163f;--bg3:#0a2236;--card:rgba(40,32,70,.7);--tx:#f6f1ff;--mu:#b3a8d6;--bd:rgba(255,255,255,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:2}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate3d(0,-110vh,0) rotate(360deg);opacity:0}}
+.glass{background:var(--card);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 8px 30px rgba(123,108,255,.12)}
+.hero{padding:18px 14px 14px;text-align:center;margin-bottom:12px;overflow:hidden}
+.hero h1{margin:0;font-size:2rem;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:2px 0 8px}
+.gs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:6px}
+.gs svg{width:30%;max-width:130px;animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .3s var(--sp)}
+.gs svg:nth-child(2){animation-delay:-1s;width:34%;max-width:150px}.gs svg:nth-child(3){animation-delay:-2s}
+.gs svg:active{transform:scale(1.12) rotate(-4deg)}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.bub{display:inline-block;background:#fff;color:#2a2140;border-radius:18px;padding:8px 14px;font-weight:600;font-size:.92rem;margin-top:8px;box-shadow:0 4px 14px rgba(255,92,138,.25);animation:pop .5s var(--sp)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lv{padding:14px 16px;margin-bottom:6px}.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .8s var(--sp)}
+.grp{font-size:.85rem;font-weight:700;color:var(--ac2);margin:22px 8px 8px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;border:0;border-top:1px solid var(--bd);transition:background .25s,transform .3s var(--sp);width:100%;background:none;color:inherit;font:inherit;text-align:left}
+.row:first-child{border-top:0}.row:active{transform:scale(.97);background:var(--bd)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;flex:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.row b{flex:1;font-weight:600}.row small{color:var(--mu)}.chev{color:var(--mu);font-size:1.2rem}
+.badge{font-size:.72rem;background:linear-gradient(90deg,#30d158,#2fe0b0);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700}
+#detail{display:none}#detail.on{display:block;animation:in .5s var(--sp)}#home.off{display:none}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;padding:6px 0}
+.dh{display:flex;align-items:center;gap:8px}.dh h1{font-size:1.5rem;margin:0;flex:1;letter-spacing:-.02em}.dh svg{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.vid{padding:14px;margin:12px 0}
+.frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin-bottom:12px}
+.frame iframe{width:100%;height:100%;border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .3s var(--sp)}
+.chip.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;display:inline-block;transition:transform .25s var(--sp)}
+.btn:active{transform:scale(.94)}.btn.g{background:var(--bd);color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hint{color:var(--mu);font-size:.8rem;margin:8px 0 0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--bd);margin:16px 0 14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;transition:transform .45s var(--sp)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:.9rem;padding:10px 0;cursor:pointer}
+.pn{display:none;padding:18px}.pn.on{display:block;animation:in .45s var(--sp)}
+.pn li{margin:0 0 12px}.pn ul{padding-left:20px;margin:0}
+.fc{perspective:1000px;height:210px;cursor:pointer;margin-bottom:12px}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--sp)}.fc.f .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;font-size:1.15rem;font-weight:700;background:var(--card);border:1px solid var(--bd)}
+.fa.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--sp),background .3s}
+.opt:active{transform:scale(.98)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.q{font-size:1.1rem;font-weight:700}.res{text-align:center}.res svg{width:120px;animation:bob 2s ease-in-out infinite}.res h2{font-size:2.4rem;margin:0}
+.cf{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+.glass,.row,.btn,.opt,.chip{will-change:transform}
+.row{animation:rowin .6s var(--sp) backwards;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes rowin{from{opacity:0;transform:translate3d(0,16px,0)}}
+.watch{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ac),var(--ac2),#4cc9f0,var(--ac));background-size:300% 100%;animation:shine 8s linear infinite;box-shadow:0 10px 26px rgba(123,108,255,.35);transition:transform .4s var(--sp)}
+.watch:active{transform:scale(.97)}
+@keyframes shine{to{background-position:300% 0}}
+.watch .pl{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ac);display:grid;place-items:center;font-size:1.5rem;flex:none;animation:pulse 2s ease-in-out infinite;padding-left:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0);transform:scale(1.06)}}
+.watch b{display:block;font-size:1.05rem}.watch small{opacity:.9}
+.pn.on,#detail.on{animation-duration:.55s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="home">
+  <div class="glass hero"><h1>Kelab BM 📚</h1><p class="sub">Bahasa Melayu Tingkatan 4 · KSSM</p><div class="gs" id="gs"></div><div class="bub" id="bub">Let’s study together! ✨</div></div>
+  <div class="glass lv"><div style="display:flex;justify-content:space-between"><b id="lvl"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div></div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+</div>
+<script>
+const G=["Bahasa Melayu Tingkatan 4 · KSSM"];
+const GC=["linear-gradient(135deg,#ff7eb3,#ff5c8a)","linear-gradient(135deg,#6a85ff,#6ec6ff)","linear-gradient(135deg,#b392ff,#7b6cff)","linear-gradient(135deg,#34d399,#06b6d4)","linear-gradient(135deg,#fbbf24,#f97316)","linear-gradient(135deg,#f472b6,#a855f7)"];
+const PANDAI=[];
+// d = [emoji, title, YouTube id, video label, YouTube search, summary, flashcards, quiz(question, correct, wrong, wrong)]
+const D=[["🏷️", "1 Kata Nama", "PyMbF4Zyvz4", "BM T4 & 5: Kata Nama Am (konkrit & abstrak)", "BAHASA MELAYU TINGKATAN 4 & 5 Tatabahasa Kata Nama", ["Kata nama ialah perkataan yang menamakan orang, benda, tempat atau konsep. Ia terbahagi kepada kata nama am dan kata nama khas.", "Kata nama am menamakan secara umum (guru, sungai, kereta). Kata nama khas menamakan sesuatu secara khusus dan huruf pertamanya huruf besar (Cikgu Aina, Sungai Perak).", "Kata nama am boleh jadi konkrit (boleh dilihat atau disentuh, seperti meja) atau abstrak (tidak dapat disentuh, seperti kejujuran)."], [["Apakah kata nama?", "Perkataan yang menamakan orang, benda, tempat atau konsep."], ["Beri contoh kata nama am konkrit.", "Meja, buku, kereta."], ["Beri contoh kata nama am abstrak.", "Kejujuran, kasih sayang, harapan."], ["Apakah ciri kata nama khas?", "Menamakan sesuatu secara khusus dan huruf pertamanya huruf besar."], ["Adakah “Sungai Perak” kata nama khas?", "Ya."], ["Kata nama am menamakan secara…", "Umum."]], [["Yang manakah kata nama khas?", "Gunung Kinabalu", "gunung", "kereta"], ["“Kejujuran” ialah kata nama am…", "Abstrak", "Konkrit", "Khas"], ["“Meja” ialah kata nama am…", "Konkrit", "Abstrak", "Khas"], ["Kata nama menamakan…", "Orang, benda, tempat atau konsep", "Perbuatan sahaja", "Sifat sahaja"], ["Huruf pertama kata nama khas ditulis dengan…", "Huruf besar", "Huruf kecil", "Huruf condong sahaja"]]], ["🔗", "2 Kata Tunggal & Kata Majmuk", "wlLyWrTVvlE", "DidikTV KPM: Kata Tunggal dan Kata Majmuk", "Bahasa Melayu Tingkatan 4 Kata Tunggal dan Kata Majmuk", ["Kata tunggal ialah kata yang terdiri daripada satu kata dasar sahaja, seperti rumah, makan dan indah.", "Kata majmuk ialah gabungan dua kata atau lebih yang membawa satu makna baharu, seperti kereta api dan jalan raya.", "Kebanyakan kata majmuk ditulis terpisah (ibu pejabat, tanah air). Ada yang ditulis rapat, seperti matahari dan jawatankuasa."], [["Apakah kata tunggal?", "Kata yang terdiri daripada satu kata dasar."], ["Apakah kata majmuk?", "Gabungan dua kata atau lebih yang membawa satu makna baharu."], ["Beri dua contoh kata majmuk.", "Kereta api dan ibu pejabat."], ["Beri contoh kata tunggal.", "Rumah, makan, indah."], ["Beri satu kata majmuk yang ditulis rapat.", "Matahari atau jawatankuasa."], ["Kata majmuk membawa…", "Satu makna baharu."]], [["Yang manakah kata majmuk?", "Kereta api", "Berlari", "Cantik"], ["“Makan” ialah kata…", "Tunggal", "Majmuk", "Ganda"], ["Kata majmuk terbentuk daripada…", "Dua kata atau lebih", "Satu kata dasar sahaja", "Imbuhan sahaja"], ["“Ibu pejabat” ialah kata…", "Majmuk", "Tunggal", "Terbitan"], ["Yang manakah ditulis rapat?", "Matahari", "Kereta api", "Tanah air"]]], ["🧩", "3 Kata Terbitan (Imbuhan)", "nrVlioiYOsw", "BM T4 & 5: Kata Terbitan", "BAHASA MELAYU TINGKATAN 4 & 5 Tatabahasa Kata Terbitan", ["Kata terbitan ialah kata yang dibentuk daripada kata dasar dengan imbuhan: awalan, akhiran, apitan atau sisipan.", "Awalan: me-, ber-, ter-, di-, pe-. Akhiran: -an, -kan, -i. Apitan: ke-…-an, pe-…-an, ber-…-an, me-…-kan. Sisipan: -el-, -er-, -em-.", "Imbuhan boleh mengubah golongan kata dan makna. Contoh: baca (kata kerja) menjadi bacaan (kata nama); indah (adjektif) menjadi keindahan (kata nama)."], [["Apakah kata terbitan?", "Kata dasar yang ditambah imbuhan."], ["Beri contoh awalan.", "me-, ber-, ter-, di-, pe-."], ["Beri contoh akhiran.", "-an, -kan, -i."], ["Beri contoh apitan.", "ke-…-an (keindahan), pe-…-an (pembangunan)."], ["Beri contoh sisipan.", "-el- (telunjuk), -em- (gemuruh), -er- (gerigi)."], ["“Bacaan” berasal daripada kata dasar…", "Baca"]], [["“Pembangunan” mengandungi apitan…", "pe-…-an", "ke-…-an", "me-…-kan"], ["“Keindahan” ialah kata…", "Terbitan", "Tunggal", "Majmuk"], ["Yang manakah mengandungi sisipan?", "Telunjuk", "Makan", "Bacaan"], ["Imbuhan boleh mengubah…", "Golongan kata dan makna", "Ejaan sahaja", "Tiada apa-apa"], ["“Berjalan” mengandungi awalan…", "ber-", "pe-", "-an"]]], ["🛠️", "4 Kata Tugas: Kata Bantu", "KZ7AK0Dv8bE", "BM T4 & 5: Kata Bantu", "BAHASA MELAYU TINGKATAN 4 & 5 Tatabahasa Kata Bantu", ["Kata tugas ialah kata yang fungsinya lebih kepada tatabahasa, seperti kata hubung, kata sendi nama, kata penguat dan kata bantu.", "Kata bantu hadir sebelum kata kerja atau kata adjektif untuk menyatakan makna seperti masa atau keharusan, contohnya akan, sedang, telah, mesti dan boleh.", "Kata hubung menghubungkan perkataan atau ayat (dan, atau, tetapi, kerana). Kata penguat menguatkan kata adjektif (sangat, amat, sekali)."], [["Apakah kata tugas?", "Kata yang berfungsi sebagai alat tatabahasa."], ["Beri tiga contoh kata bantu.", "Akan, sedang, telah (juga mesti dan boleh)."], ["Kata bantu hadir di mana?", "Sebelum kata kerja atau kata adjektif."], ["Beri contoh kata hubung.", "Dan, atau, tetapi, kerana."], ["Beri contoh kata penguat.", "Sangat, amat, sekali."], ["Dalam “Dia sedang membaca”, kata bantu ialah…", "Sedang"]], [["Yang manakah kata bantu?", "Telah", "Rumah", "Cantik"], ["“Tetapi” ialah kata…", "Hubung", "Bantu", "Seru"], ["“Sangat” dalam “sangat cantik” ialah kata…", "Penguat", "Bantu", "Nama"], ["Kata bantu hadir sebelum…", "Kata kerja", "Kata nama sahaja", "Tanda baca"], ["Dalam “Dia mesti hadir”, kata bantu ialah…", "Mesti", "Dia", "Hadir"]]], ["✅", "5 Kata Pemeri: Ialah & Adalah", "C6vc16AO_fc", "Tip BM: Kata pemeri (ialah vs adalah)", "KATA PEMERI ialah VS adalah Bahasa Melayu", ["Kata pemeri ialah “ialah” dan “adalah”. Ia menghubungkan subjek dengan predikat.", "“Ialah” digunakan sebelum frasa nama dan mentakrif atau menerangkan subjek. Contoh: Ibu kota Malaysia ialah Kuala Lumpur.", "“Adalah” digunakan sebelum frasa adjektif atau frasa sendi nama. Contoh: Tujuan kami adalah untuk membantu."], [["Apakah kata pemeri?", "Ialah dan adalah."], ["Bila “ialah” digunakan?", "Sebelum frasa nama."], ["Bila “adalah” digunakan?", "Sebelum frasa adjektif atau frasa sendi nama."], ["Betulkan: Ibu kota Malaysia adalah Kuala Lumpur.", "Ibu kota Malaysia ialah Kuala Lumpur."], ["Apakah fungsi kata pemeri?", "Menghubungkan subjek dengan predikat."], ["Bolehkah “adalah” digunakan sebelum frasa nama?", "Tidak, gunakan “ialah”."]], [["Ayat yang betul ialah…", "Pengetua kami ialah Puan Siti.", "Pengetua kami adalah Puan Siti.", "Pengetua kami ialah untuk Puan Siti."], ["“Tujuan kami ___ untuk membantu.”", "adalah", "ialah", "yalah"], ["Kata pemeri ialah…", "Ialah dan adalah", "Dan dan atau", "Sangat dan amat"], ["“Ialah” digunakan sebelum frasa…", "Nama", "Sendi nama", "Adjektif"], ["Kata pemeri menghubungkan…", "Subjek dengan predikat", "Dua ayat sahaja", "Kata kerja dengan tanda baca"]]], ["💬", "6 Peribahasa untuk Karangan", "WyRpQG-_CgI", "Tip BM KSSM: Peribahasa (tema tanggungjawab)", "Peribahasa untuk Karangan Tema Tanggungjawab BM SPM", ["Peribahasa ialah ungkapan yang indah dan padat, termasuk simpulan bahasa, perumpamaan, bidalan dan pepatah.", "Gunakan peribahasa yang tepat dengan konteks dalam karangan untuk menambah mutu bahasa, tetapi jangan terlalu banyak.", "Contoh tema tanggungjawab: “Bagai aur dengan tebing” (saling bergantung) dan “Berat sama dipikul, ringan sama dijinjing” (bekerjasama)."], [["Apakah peribahasa?", "Ungkapan indah dan padat yang menyampaikan nasihat atau pengajaran."], ["Beri satu simpulan bahasa.", "Ringan tulang (rajin) atau kaki ayam (tidak berkasut)."], ["Maksud “Berat sama dipikul, ringan sama dijinjing”?", "Bekerjasama dalam susah dan senang."], ["Maksud “Bagai aur dengan tebing”?", "Saling bergantung dan tolong-menolong."], ["Beri dua jenis peribahasa.", "Perumpamaan dan bidalan (juga pepatah)."], ["Mengapa guna peribahasa dalam karangan?", "Menambah mutu bahasa jika tepat dengan konteks."]], [["“Ringan tulang” bermaksud…", "Rajin", "Malas", "Sakit"], ["“Berat sama dipikul, ringan sama dijinjing” menunjukkan…", "Kerjasama", "Pertengkaran", "Kemalasan"], ["Peribahasa dalam karangan mesti…", "Tepat dengan konteks", "Sebanyak mungkin", "Diubah sesuka hati"], ["Yang manakah simpulan bahasa?", "Kaki ayam", "Bagai aur dengan tebing", "Berat sama dipikul"], ["“Bagai aur dengan tebing” bermaksud…", "Saling bergantung", "Bermusuhan", "Berjauhan"]]], ["🖼️", "7 Karangan Respons Terhad", "UYDCNdBBka4", "Tip BM KSSM: Karangan Respons Terhad", "TIP BM KSSM Teknik Menulis Karangan Respons Terhad A+", ["Karangan respons terhad (Bahagian A) menggunakan bahan rangsangan seperti gambar atau grafik. Panjangnya kira-kira 150 hingga 200 patah perkataan.", "Tafsir bahan rangsangan dan jawab semua aspek yang diminta dalam soalan, contohnya kebaikan dan keburukan.", "Struktur ringkas: pendahuluan, beberapa isi dengan huraian dan contoh, dan penutup. Gunakan penanda wacana seperti selain itu, di samping itu dan kesimpulannya."], [["Berapakah panjang karangan respons terhad?", "Kira-kira 150 hingga 200 patah perkataan."], ["Apakah bahan rangsangan?", "Gambar, grafik atau teks pendek yang menjadi panduan menulis."], ["Apakah struktur karangan?", "Pendahuluan, isi-isi dan penutup."], ["Beri dua penanda wacana.", "Selain itu, di samping itu, kesimpulannya."], ["Mengapa perlu menjawab semua aspek soalan?", "Supaya isi tidak tertinggal dan markah tidak hilang."], ["Apakah formula isi?", "Isi utama + huraian + contoh."]], [["Karangan respons terhad ialah karangan…", "Berpandukan bahan rangsangan", "Bebas tanpa soalan", "Rumusan"], ["Panjangnya kira-kira…", "150 hingga 200 patah perkataan", "50 patah perkataan", "500 patah perkataan"], ["Yang manakah penanda wacana?", "Di samping itu", "Rumah", "Cantik"], ["Soalan meminta kebaikan dan keburukan. Anda perlu…", "Menjawab kedua-duanya", "Menjawab satu sahaja", "Menulis cerita"], ["Penutup karangan biasanya…", "Merumuskan isi", "Memulakan isi baharu", "Mengulang contoh sahaja"]]], ["✍️", "8 Teknik Menulis Karangan", "vU-eRyUka9M", "Tip BM KSSM: Teknik Karangan A+", "Tip BM KSSM Teknik Menulis Karangan A+ dalam SPM Bahasa Melayu", ["Karangan yang baik mempunyai pendahuluan yang menarik, isi yang jelas dan penutup yang kukuh.", "Setiap perenggan isi: satu isi utama + huraian + contoh. Gunakan variasi ayat, peribahasa yang tepat dan penanda wacana.", "Rancang dahulu dengan rangka ringkas, fahami kata kunci soalan, dan semak ejaan serta tanda baca di akhir."], [["Apakah tiga bahagian utama karangan?", "Pendahuluan, isi dan penutup."], ["Apakah formula perenggan isi?", "Isi utama + huraian + contoh."], ["Mengapa perlu membuat rangka?", "Supaya idea tersusun dan tidak tersasar daripada tajuk."], ["Apakah kata kunci soalan?", "Perkataan penting yang menentukan jenis dan kehendak karangan."], ["Apakah yang perlu disemak di akhir?", "Ejaan, tanda baca dan tatabahasa."], ["Beri contoh penanda wacana.", "Justeru, selain itu, seterusnya, kesimpulannya."]], [["Perenggan isi yang baik mengandungi…", "Isi utama, huraian dan contoh", "Contoh sahaja", "Peribahasa sahaja"], ["Sebelum menulis, anda patut…", "Membuat rangka", "Terus menulis tanpa berfikir", "Menyalin soalan"], ["Penanda wacana berfungsi…", "Menghubungkan idea", "Menukar tajuk", "Menambah tanda soal"], ["Penutup yang baik…", "Merumuskan isi", "Memulakan isi baharu", "Mengulang contoh"], ["Yang manakah perlu disemak?", "Ejaan dan tanda baca", "Warna pen", "Saiz kertas"]]], ["📝", "9 Rumusan", "RLXZKCShffk", "Panduan Menjawab Rumusan (format baharu SPM)", "Panduan Menjawab Soalan Rumusan Format Baharu SPM Bahasa Melayu", ["Rumusan (Kertas 2, Bahagian C) ialah ringkasan isi penting daripada bahan yang diberi. Panjangnya tidak melebihi 120 patah perkataan.", "Kenal pasti fokus dalam bahan (contohnya punca, kesan atau langkah). Tulis isi tersurat dengan ayat sendiri tanpa mengubah maksud.", "Struktur: satu ayat pendahuluan yang menyatakan fokus, lapan isi, dan satu ayat kesimpulan. Tulis dalam bentuk esei berperenggan."], [["Berapakah panjang rumusan?", "Tidak melebihi 120 patah perkataan."], ["Berapakah isi yang diperlukan?", "Lapan isi lengkap daripada bahan."], ["Apakah isi tersurat?", "Isi yang dinyatakan terus dalam bahan."], ["Apakah dalam pendahuluan rumusan?", "Satu ayat yang menyatakan semua fokus."], ["Apakah dalam kesimpulan?", "Satu ayat yang menyatakan tema bahan."], ["Rumusan ditulis dalam bentuk…", "Esei berperenggan dengan ayat sendiri."]], [["Panjang maksimum rumusan?", "120 patah perkataan", "300 patah perkataan", "50 patah perkataan"], ["Isi rumusan mestilah…", "Isi tersurat", "Pendapat sendiri", "Isi tersirat sahaja"], ["Pendahuluan rumusan menyatakan…", "Fokus", "Contoh panjang", "Soalan"], ["Rumusan ditulis dengan…", "Ayat sendiri", "Salinan penuh petikan", "Senarai nombor"], ["Rumusan dibuat daripada…", "Bahan yang diberi", "Satu ayat sahaja", "Ingatan sahaja"]]]];
+const T=D.map(d=>({g:0,e:d[0],t:d[1],v:[d[2],d[3]],q:d[4],s:d[5],c:d[6],z:d[7].map(x=>[x[0],x.slice(1),0])}));
+// ---- original anime-style study buddies (SVG) ----
+const GIRLS=[{h:"#2e2a4a",d:"#1d1a33",a:"#7b9cff",ey:"#6a4fd6",t:1,m:["Calm and focused. Let’s go ✨","One step at a time. You’re doing well, good boy 💜","Small progress is still progress.","Good boy! Finish one topic today 📘","Mistakes just mean you’re learning.","I believe in you. Keep going!","Breathe, then try the quiz again 🌙","Proud of you for studying today."]},{h:"#2a1f33",d:"#150f1c",a:"#e5383b",ey:"#a3202b",t:3,m:["Study hard, shine bright 🌹","Good boy! That’s the spirit 👏","Discipline beats motivation. Show up today!","Elegant answers only. You can do it!","Every topic you master is a win 🏆","Good boy, keep that streak alive 🔥","Hard work now makes SPM easier later.","Stand tall. You’re getting better every day."]},{h:"#eaf0fa",d:"#aebbd6",a:"#ff8fb1",ey:"#3a8fd6",t:0,m:["Let’s learn together! ❄️","Good boy! Flip those cards 💫","You’re closer than you think 💙","One more question, then a break!","Smart and hardworking. I like that 🌟","Good boy, you’re leveling up!","Don’t give up, you’re almost there!","Be proud. You showed up today ✨"]}];
+function girl(i){const g=GIRLS[i%3],hair=g.h,dk=g.d;
+ const back=g.t==0?`<ellipse cx="14" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/><ellipse cx="106" cy="92" rx="14" ry="30" fill="${hair}" stroke="${dk}"/>`:g.t==1?`<path d="M14 60Q8 124 26 150L42 122L42 60Z M106 60Q112 124 94 150L78 122L78 60Z" fill="${hair}" stroke="${dk}"/>`:`<path d="M82 22Q134 20 118 124Q110 72 90 46Z" fill="${hair}" stroke="${dk}"/>`;
+ const bow=g.t==3?`<path d="M82 24l-14-9v18z M82 24l14-9v18z" fill="${g.a}"/><circle cx="82" cy="24" r="4.5" fill="${g.a}"/>`:"";
+ return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="study buddy">${back}
+ <path d="M30 160Q60 112 90 160Z" fill="#fff" stroke="#e4def7"/><path d="M30 160Q60 112 90 160L84 160Q60 124 36 160Z" fill="${dk}" opacity=".35"/><path d="M52 124L60 138L68 124Z" fill="${g.a}"/>
+ <ellipse cx="60" cy="68" rx="42" ry="40" fill="${hair}" stroke="${dk}"/>
+ <ellipse cx="60" cy="72" rx="37" ry="36" fill="#ffe6d8"/>
+ <path d="M20 70Q18 20 60 18Q102 20 100 70Q90 44 76 46Q66 30 56 46Q38 40 20 70Z" fill="${hair}" stroke="${dk}"/>
+ <path d="M60 18Q62 36 56 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".5"/>
+ <ellipse cx="44" cy="74" rx="7" ry="10" fill="${g.ey}"/><ellipse cx="76" cy="74" rx="7" ry="10" fill="${g.ey}"/>
+ <ellipse cx="44" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/><ellipse cx="76" cy="76" rx="3.4" ry="5.5" fill="#1d1533"/>
+ <circle cx="46.5" cy="70" r="3.2" fill="#fff"/><circle cx="78.5" cy="70" r="3.2" fill="#fff"/><circle cx="42.5" cy="79" r="1.6" fill="#fff"/><circle cx="74.5" cy="79" r="1.6" fill="#fff"/>
+ <ellipse cx="33" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/><ellipse cx="87" cy="87" rx="7" ry="4" fill="#ff8fb1" opacity=".55"/>
+ <path d="M53 90Q60 97 67 90" stroke="#c4506f" stroke-width="2.2" fill="none" stroke-linecap="round"/>${bow}
+ <path d="M84 30l4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1z" fill="${g.a}" transform="translate(-52 -6) scale(.7)"/></svg>`}
+const $=id=>document.getElementById(id);
+$("gs").innerHTML=[0,1,2].map(i=>girl(i)).join("");
+$("gs").onclick=e=>{const s=e.target.closest("svg");if(!s)return;const i=[...$("gs").children].indexOf(s),m=GIRLS[i].m;const b=$("bub");let r;do{r=m[Math.floor(Math.random()*m.length)]}while(r===b.textContent&&m.length>1);b.textContent=r;b.style.animation="none";void b.offsetWidth;b.style.animation=""};
+// floating hearts & petals
+(function(){const sy=["💗","🌸","✨","💜","🌟"];let h="";for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s">${sy[i%5]}</span>`;document.body.insertAdjacentHTML("beforeend",h)})();
+function confetti(){const sy=["💗","✨","🌸","⭐","💜"];let h="";for(let i=0;i<26;i++)h+=`<span class="cf" style="left:${Math.random()*100}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.6}s">${sy[i%5]}</span>`;const d=document.createElement("div");d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+let S={};try{S=JSON.parse(localStorage.getItem("f4bm")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("f4bm",JSON.stringify(S))}catch(e){}};
+const vt=f=>(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)?document.startViewTransition(f):f();
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ms=i=>((S[i]||{}).best||0)>=Math.ceil(T[i].z.length*.8);
+function home(){
+  let h="";G.forEach((g,gi)=>{h+=`<div class="grp">${g}</div><div class="glass list">`+T.map((t,i)=>t.g!==gi?"":`<button class="row" data-i="${i}" style="--n:${i}"><span class="ic" style="background:${GC[i%GC.length]}">${t.e}</span><b>${t.t}</b>${ms(i)?'<span class="badge">Dikuasai ⭐</span>':(S[i]||{}).best!=null?`<small>${S[i].best}/${t.z.length}</small>`:""}<span class="chev">›</span></button>`).join("")+"</div>"});
+  $("list").innerHTML=h;
+  const n=T.filter((t,i)=>ms(i)).length;$("lvl").textContent="Level "+(1+n)+" ⭐";$("pc").textContent=n+"/"+T.length+" dikuasai";$("pb").style.width=(n/T.length*100)+"%";
+}
+$("list").onclick=e=>{const r=e.target.closest(".row");if(r)openT(+r.dataset.i)};
+function openT(i){vt(()=>{$("home").classList.add("off");$("detail").className="on";render(i);scrollTo(0,0)})}
+function closeT(){vt(()=>{$("detail").className="";$("home").classList.remove("off");home()})}
+const embed=id=>`https://www.youtube-nocookie.com/embed/${id}`;
+const ytLink=id=>`https://www.youtube.com/watch?v=${id}`;
+function render(i){
+  const t=T[i];S[i]=S[i]||{};const has=!!t.v;
+  $("detail").innerHTML=`<button class="back" id="bk">‹ Topik</button>
+  <div class="dh"><h1>${t.e} ${t.t}</h1>${girl(i)}</div>
+  <div class="glass vid"><a class="watch" id="oy" target="_blank" rel="noopener" href="${ytLink(t.v[0])}"><span class="pl">▶</span><span><b>Tonton video</b><small>${t.v[1]} · dibuka di YouTube</small></span></a>
+    <div class="acts"><a class="btn g" target="_blank" rel="noopener" href="${yt(t.q)}">Video lain ↗</a></div>
+    </div>
+  <div class="seg"><i id="pill"></i><button data-p="0">Nota</button><button data-p="1">Kad Imbas</button><button data-p="2">Kuiz</button></div>
+  <div class="glass pn on" id="p0"><ul>${t.s.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pn" id="p1"></div><div class="glass pn" id="p2"></div>`;
+  $("bk").onclick=closeT;
+  document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=+b.dataset.p;$("pill").style.transform=`translateX(${p*100}%)`;[0,1,2].forEach(k=>$("p"+k).classList.toggle("on",k===p))};
+  cards(i);quiz(i);
+}
+function cards(i){
+  const C=T[i].c;let k=0;const el=$("p1");
+  const draw=()=>{el.innerHTML=`<div class="fc" id="fc"><div class="fi"><div class="fa">${C[k][0]}</div><div class="fa b">${C[k][1]}</div></div></div><div class="nav"><button class="btn g" id="pv">‹</button><span>${k+1} / ${C.length} · ketik kad untuk balik</span><button class="btn g" id="nx">›</button></div>`;
+    $("fc").onclick=()=>$("fc").classList.toggle("f");$("pv").onclick=()=>{k=(k+C.length-1)%C.length;draw()};$("nx").onclick=()=>{k=(k+1)%C.length;draw()}};
+  draw();
+}
+function quiz(i){
+  const el=$("p2");let Q,k,sc,lock;
+  const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+  const start=()=>{Q=shuf(T[i].z).map(q=>{const ix=shuf(q[1].map((_,n)=>n));return[q[0],ix.map(n=>q[1][n]),ix.indexOf(q[2])]});k=0;sc=0;draw()};
+  const draw=()=>{
+    if(k>=Q.length){S[i].best=Math.max(S[i].best||0,sc);save();const pass=sc>=Math.ceil(Q.length*.8);if(pass)confetti();
+      el.innerHTML=`<div class="res">${girl(pass?(i+1):i)}<h2>${sc}/${Q.length}</h2><p>${pass?"Topik dikuasai! 🎉 Hebat 💕":"Bagus! Baca nota, ulang kad imbas, kemudian cuba lagi 💪"}</p><p class="hint">Dapatkan ${Math.ceil(Q.length*.8)} atau lebih untuk menguasai topik.</p><button class="btn" id="rt">Cuba lagi</button></div>`;
+      $("rt").onclick=start;return}
+    lock=false;el.innerHTML=`<div class="hint">Soalan ${k+1} daripada ${Q.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${k/Q.length*100}%"></i></div><div class="q">${Q[k][0]}</div>`+Q[k][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+    el.onclick=e=>{const b=e.target.closest(".opt");if(!b||lock)return;lock=true;const j=+b.dataset.j,ok=Q[k][2];
+      b.classList.add(j===ok?"ok":"no");if(j!==ok)el.querySelector(`[data-j="${ok}"]`).classList.add("ok");if(j===ok)sc++;
+      setTimeout(()=>{k++;draw()},1000)}
+  };
+  start();
+}
+
+home();
+</script>
+</body>
+</html>

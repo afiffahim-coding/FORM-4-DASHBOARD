@@ -16,6 +16,7 @@
       resumeReading = false;
     }
     host.innerHTML = '<h3>Buku teks Pendidikan Islam Tingkatan 4</h3><div class="controls maths-pager"><button type="button" data-prev>← Sebelum</button><label>Halaman PDF <input type="number" min="1" max="224" step="1"></label><span>/ 224</span><button type="button" data-next>Seterusnya →</button></div><button type="button" class="maths-zoom" aria-pressed="false">Besarkan halaman</button><div class="maths-paper" role="region" aria-label="Pembaca buku teks" tabindex="0"><img alt=""></div><p class="maths-error" role="status" hidden>Halaman gagal dimuatkan.</p>';
+    let view = null;
     const input = host.querySelector('input');
     const paper = host.querySelector('.maths-paper');
     const img = paper.querySelector('img');
@@ -30,6 +31,7 @@
       host.querySelector('[data-next]').disabled = page === count;
       img.alt = 'Buku teks Pendidikan Islam Tingkatan 4, halaman PDF ' + page;
       img.src = '../pendidikan-islam/pages/' + page + '.webp';
+      if(view)view.sync(page);
       paper.scrollTo(0, 0);
       if (img.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         img.animate([{opacity: .75, transform: 'translateX(4px)'}, {opacity: 1, transform: 'none'}], {duration: 170});
@@ -49,6 +51,7 @@
       event.currentTarget.textContent = enlarged ? 'Papar halaman penuh' : 'Besarkan halaman';
     };
     go(page);
+    view=window.ReaderModes.mount({host,paper,subject:'Pendidikan Islam',start:1,end:count,page,src:n=>'../pendidikan-islam/pages/'+n+'.webp',onPage:go});
   }
   function shortcuts(host) {
     const section = document.createElement('details');

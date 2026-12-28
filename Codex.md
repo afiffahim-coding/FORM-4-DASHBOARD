@@ -28,7 +28,7 @@ Kimia and Science open their original dashboards by default; a version switch ab
 
 The shared workspaces for Sejarah, Bahasa Melayu, Physics, Maths, Add Maths, Pendidikan Islam and Sains Komputer use their approved individual designs and animated subject scenes. Subject hero animations play automatically and respect the device reduced-motion setting. Kimia and Science retain their original dashboard designs.
 
-The homepage and README link to the `study-clubs/` subject chooser, which opens the four original downloaded Study Club video hubs (Sains Komputer, Fizik, Kimia and Matematik Tambahan). Their notes and practice are self-contained; video links open YouTube and optional external resources may open other sites. Progress is stored in the browser.
+The homepage and README link to the `study-clubs/` subject chooser, which opens the seven original downloaded Study Club video hubs (Sains Komputer, Fizik, Kimia, Matematik Tambahan, Bahasa Melayu, Sains and Matematik). Their notes and practice are self-contained; video links open YouTube and optional external resources may open other sites. Progress is stored in the browser.
 
 ## Homepage gallery
 
@@ -85,7 +85,7 @@ The Bahasa Melayu workspace contains five study areas adapted from the local res
 
 ## Textbook zoom
 
-Textbook readers remember the last chapter and page for each subject in local browser storage and reopen that reader on return. Maths also remembers the selected resource. Progress is device- and browser-specific; Bahasa Melayu has no textbook reader yet.
+Textbook readers offer Satu halaman, Skrol and Fokus baca. Scrolling updates the saved reading position, and focus mode hides the companion study panel; preferences are saved per subject. Textbook readers remember the last chapter and page for each subject in local browser storage and reopen that reader on return. Maths also remembers the selected resource. Progress is device- and browser-specific; Bahasa Melayu has no textbook reader yet.
 
 Textbook pages provide zoom in, zoom out, click-to-enlarge and reset controls. A right-click on the page zooms out. The magnified page scrolls within its reader, and the zoom level is retained when turning pages. Mouse users can drag the page to pan in either direction.
 
@@ -130,3 +130,6 @@ The gallery redesign used **Genjutsu Design Pack** for the subject artwork direc
 Other installed design skills include `frontend-design`, `impeccable`, `modern-web-guidance`, `ui-ux-pro-max`, and `gsap-core`.
 
 Sejarah textbook page images are rendered from the supplied PDF at approximately 1083 x 1440 pixels for readable zoom. Keep printed page numbers aligned with the source PDF.
+
+The homepage shell and gallery controls use neutral charcoal, grey and white, keeping subject icons and gallery artwork colourful.
+Kimia textbook images use the physical PDF page number equal to the printed page plus 9.
