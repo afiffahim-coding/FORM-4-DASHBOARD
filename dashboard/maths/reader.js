@@ -5,6 +5,8 @@
   document.head.append(stylesheet);
 
   let chapterNumber, currentId = 'teks-bm', page = 1;
+  const savedReading = window.ReadingProgress.get('Maths');
+  let resumeReading = true;
   function startingPage(chapter, id) {
     if (id === 'teks-bm') return chapter.bookStart[0];
     if (id === 'teks-dlp') return chapter.bookStart[1];
@@ -23,7 +25,10 @@
 
   function reader(host, chapter) {
     if (chapterNumber !== chapter.n) {
-      changeResource(chapter, currentId === 'teks-dlp' ? currentId : 'teks-bm');
+      const savedId=resumeReading && savedReading?.chapter===chapter.n && window.MathsResources.some(r=>r.id===savedReading.resource) ? savedReading.resource : null;
+      changeResource(chapter, savedId || (currentId === 'teks-dlp' ? currentId : 'teks-bm'));
+      if(savedId)page=savedReading.page;
+      resumeReading=false;
     }
     const resources = window.MathsResources;
     host.innerHTML = '<h3>Buku teks dan bahan</h3><label class="maths-source">Pilih bahan bacaan<select id="maths-source"></select></label><div class="maths-reading"></div>';
@@ -46,6 +51,7 @@
     function show() {
       const item = resources.find(r => r.id === currentId);
       if (item.html) {
+        window.ReadingProgress.save('Maths',chapter.n,1,currentId);
         reading.innerHTML = '<iframe class="maths-document" title="Nota Asas Nombor" src="../maths/asas-nombor.html"></iframe>';
         return;
       }
@@ -64,6 +70,7 @@
       function go(number) {
         if (!Number.isFinite(number)) number = page;
         page = Math.max(1, Math.min(item.pages, Math.trunc(number)));
+        window.ReadingProgress.save('Maths',chapter.n,page,currentId);
         input.value = page;
         prev.disabled = page === 1;
         next.disabled = page === item.pages;

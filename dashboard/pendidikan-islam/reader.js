@@ -6,11 +6,14 @@
 
   let page = 11;
   let lastChapter = 0;
+  const savedReading = window.ReadingProgress.get('Pendidikan Islam');
+  let resumeReading = true;
   const count = 224;
   function reader(host, chapter) {
     if (lastChapter !== chapter.n) {
-      page = chapter.print[0];
+      page = resumeReading && savedReading?.chapter === chapter.n ? savedReading.page : chapter.print[0];
       lastChapter = chapter.n;
+      resumeReading = false;
     }
     host.innerHTML = '<h3>Buku teks Pendidikan Islam Tingkatan 4</h3><div class="controls maths-pager"><button type="button" data-prev>← Sebelum</button><label>Halaman PDF <input type="number" min="1" max="224" step="1"></label><span>/ 224</span><button type="button" data-next>Seterusnya →</button></div><button type="button" class="maths-zoom" aria-pressed="false">Besarkan halaman</button><div class="maths-paper" role="region" aria-label="Pembaca buku teks" tabindex="0"><img alt=""></div><p class="maths-error" role="status" hidden>Halaman gagal dimuatkan.</p>';
     const input = host.querySelector('input');
@@ -21,6 +24,7 @@
     img.onerror = () => { error.hidden = false; };
     function go(value) {
       page = Math.max(1, Math.min(count, Math.trunc(value) || page));
+      window.ReadingProgress.save('Pendidikan Islam',chapter.n,page);
       input.value = page;
       host.querySelector('[data-prev]').disabled = page === 1;
       host.querySelector('[data-next]').disabled = page === count;

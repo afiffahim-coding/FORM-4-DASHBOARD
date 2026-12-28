@@ -85,6 +85,8 @@ The Bahasa Melayu workspace contains five study areas adapted from the local res
 
 ## Textbook zoom
 
+Textbook readers remember the last chapter and page for each subject in local browser storage and reopen that reader on return. Maths also remembers the selected resource. Progress is device- and browser-specific; Bahasa Melayu has no textbook reader yet.
+
 Textbook pages provide zoom in, zoom out, click-to-enlarge and reset controls. A right-click on the page zooms out. The magnified page scrolls within its reader, and the zoom level is retained when turning pages. Mouse users can drag the page to pan in either direction.
 
 ## Current structure
